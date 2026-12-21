@@ -70,7 +70,7 @@ struct RootView: View {
                 ForEach(Tab.allCases) { Label($0.title, systemImage: $0.symbol).padding(.vertical, 4).tag($0) }
             }
             .navigationSplitViewColumnWidth(min: 210, ideal: 230)
-            .navigationTitle("G1 Drive Test")
+            .navigationTitle("G1 Driving Test")
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }

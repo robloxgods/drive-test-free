@@ -6,7 +6,7 @@ struct DriveTestFreeApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("Ontario G1 Drive Test Free", id: "main") {
+        Window("Ontario G1 Driving Test", id: "main") {
             RootView().environment(model).frame(minWidth: 720, minHeight: 560)
         }
         .defaultSize(width: 1040, height: 780)

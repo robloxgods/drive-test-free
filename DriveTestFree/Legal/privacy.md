@@ -2,7 +2,7 @@
 
 Last updated: December 21, 2026
 
-This policy explains how Ontario G1 Drive Test Free (the "app") handles your information.
+This policy explains how Ontario G1 Driving Test (the "app") handles your information.
 
 ## The short version
 
