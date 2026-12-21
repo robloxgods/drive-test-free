@@ -1,0 +1,7504 @@
+[
+  {
+    "id": 1,
+    "category": "signs",
+    "question": "What must you do at this sign?",
+    "image": {
+      "name": "sign-stop",
+      "description": "Red eight-sided sign with white letters"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Come to a complete stop and go only when the way is clear"
+      },
+      {
+        "id": 2,
+        "text": "Stop only if other vehicles are waiting"
+      },
+      {
+        "id": 3,
+        "text": "Slow down and go if no one is coming"
+      },
+      {
+        "id": 4,
+        "text": "Stop only when pedestrians are present"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Stop fully at the stop line, crosswalk, sidewalk edge or intersection edge, in that order, and wait until the way is clear."
+  },
+  {
+    "id": 2,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-yield",
+      "description": "White triangle pointing down with a red border"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Let traffic in or close to the intersection go first, stopping if necessary"
+      },
+      {
+        "id": 2,
+        "text": "You have the right-of-way"
+      },
+      {
+        "id": 3,
+        "text": "The road ahead is closed"
+      },
+      {
+        "id": 4,
+        "text": "Come to a complete stop every time"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "At a yield sign, slow down, stop if you need to, and go only when the way is clear."
+  },
+  {
+    "id": 3,
+    "category": "signs",
+    "question": "What does this five-sided sign warn of?",
+    "image": {
+      "name": "sign-school-zone",
+      "description": "Yellow-green five-sided sign with two people walking"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A school zone: slow down and watch for children"
+      },
+      {
+        "id": 2,
+        "text": "A hiking trail entrance"
+      },
+      {
+        "id": 3,
+        "text": "A playground that is closed to traffic"
+      },
+      {
+        "id": 4,
+        "text": "A pedestrian-only street"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The five-sided fluorescent yellow-green sign means you are coming to a school zone."
+  },
+  {
+    "id": 4,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-railway",
+      "description": "White X with a red outline"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A hospital is nearby"
+      },
+      {
+        "id": 2,
+        "text": "The intersection ahead is closed"
+      },
+      {
+        "id": 3,
+        "text": "Railway tracks cross the road"
+      },
+      {
+        "id": 4,
+        "text": "No stopping on this road"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Slow down, look both ways for trains and be prepared to stop."
+  },
+  {
+    "id": 5,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-do-not-enter",
+      "description": "Red circle with a white horizontal bar"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Road work ahead"
+      },
+      {
+        "id": 2,
+        "text": "Stop, then go ahead"
+      },
+      {
+        "id": 3,
+        "text": "No parking"
+      },
+      {
+        "id": 4,
+        "text": "Do not enter this road"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You must not drive into a road marked with this sign. It is often the wrong end of a one-way road or ramp."
+  },
+  {
+    "id": 6,
+    "category": "signs",
+    "question": "What may you do in an area marked by this sign?",
+    "image": {
+      "name": "sign-no-parking",
+      "description": "Letter P in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Park with your hazard lights on"
+      },
+      {
+        "id": 2,
+        "text": "Park for up to 30 minutes"
+      },
+      {
+        "id": 3,
+        "text": "Stop only to load or unload passengers or merchandise"
+      },
+      {
+        "id": 4,
+        "text": "Park if you stay in the vehicle"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "No parking means you may not stop except to load or unload passengers or merchandise."
+  },
+  {
+    "id": 7,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-left-turn",
+      "description": "Left-turn arrow in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Do not turn left at the intersection"
+      },
+      {
+        "id": 2,
+        "text": "Left turns only"
+      },
+      {
+        "id": 3,
+        "text": "No U-turns, but left turns are allowed"
+      },
+      {
+        "id": 4,
+        "text": "The road curves left"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "A red circle with a line through it means the activity shown is not allowed."
+  },
+  {
+    "id": 8,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-right-turn",
+      "description": "Right-turn arrow in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Do not turn right at the intersection"
+      },
+      {
+        "id": 2,
+        "text": "The road curves right"
+      },
+      {
+        "id": 3,
+        "text": "Keep right"
+      },
+      {
+        "id": 4,
+        "text": "Right turns only"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "A red circle with a line through it means the activity shown is not allowed."
+  },
+  {
+    "id": 9,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-straight",
+      "description": "Upward arrow in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "One-way traffic ahead"
+      },
+      {
+        "id": 2,
+        "text": "Do not drive straight through the intersection"
+      },
+      {
+        "id": 3,
+        "text": "Do not pass"
+      },
+      {
+        "id": 4,
+        "text": "Go straight only"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "You must turn instead of driving straight through."
+  },
+  {
+    "id": 10,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-u-turn",
+      "description": "U-shaped arrow in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "No left turn or right turn"
+      },
+      {
+        "id": 2,
+        "text": "Winding road ahead"
+      },
+      {
+        "id": 3,
+        "text": "Do not turn to go in the opposite direction"
+      },
+      {
+        "id": 4,
+        "text": "Roundabout ahead"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "This sign prohibits U-turns."
+  },
+  {
+    "id": 11,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-bicycles",
+      "description": "Bicycle in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Bicycle crossing ahead"
+      },
+      {
+        "id": 2,
+        "text": "Bicycle route"
+      },
+      {
+        "id": 3,
+        "text": "No bicycles allowed on this road"
+      },
+      {
+        "id": 4,
+        "text": "Bicycle parking"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "A red circle with a line through a bicycle means cyclists may not use the road."
+  },
+  {
+    "id": 12,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-pedestrians",
+      "description": "Person walking in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Pedestrian crossover"
+      },
+      {
+        "id": 2,
+        "text": "Watch for pedestrians"
+      },
+      {
+        "id": 3,
+        "text": "School crossing ahead"
+      },
+      {
+        "id": 4,
+        "text": "No pedestrians allowed on this road"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Pedestrians may not walk on a road marked with this sign."
+  },
+  {
+    "id": 13,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-passing",
+      "description": "Two cars side by side in a red circle with a line through them"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "No cars allowed"
+      },
+      {
+        "id": 2,
+        "text": "Keep two car lengths apart"
+      },
+      {
+        "id": 3,
+        "text": "Two lanes of traffic ahead"
+      },
+      {
+        "id": 4,
+        "text": "Do not pass on this road"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You may not overtake other vehicles where this sign is posted."
+  },
+  {
+    "id": 14,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-keep-right",
+      "description": "White sign with an arrow curving to the right of an island"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn right only"
+      },
+      {
+        "id": 2,
+        "text": "The right lane ends"
+      },
+      {
+        "id": 3,
+        "text": "Exit to the right"
+      },
+      {
+        "id": 4,
+        "text": "Keep to the right of the traffic island"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Pass the traffic island on its right side."
+  },
+  {
+    "id": 15,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-one-way",
+      "description": "Black sign with a white arrow pointing right"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Detour to the right"
+      },
+      {
+        "id": 2,
+        "text": "Turn right ahead"
+      },
+      {
+        "id": 3,
+        "text": "Traffic may travel in one direction only"
+      },
+      {
+        "id": 4,
+        "text": "Passing lane on the right"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Traffic on this road moves only in the direction of the arrow."
+  },
+  {
+    "id": 16,
+    "category": "signs",
+    "question": "What does this sign with a green circle mean?",
+    "image": {
+      "name": "sign-bike-route",
+      "description": "Bicycle inside a green circle"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Bicycles are not allowed"
+      },
+      {
+        "id": 2,
+        "text": "The road is an official bicycle route"
+      },
+      {
+        "id": 3,
+        "text": "Bicycles must stop here"
+      },
+      {
+        "id": 4,
+        "text": "Bicycle repair shop"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "A green circle means the activity shown is allowed. Watch for cyclists and share the road."
+  },
+  {
+    "id": 17,
+    "category": "signs",
+    "question": "What does this sign tell you?",
+    "image": {
+      "name": "sign-maximum-speed",
+      "description": "White sign reading Maximum 50"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "The lowest speed allowed"
+      },
+      {
+        "id": 2,
+        "text": "The recommended speed for trucks only"
+      },
+      {
+        "id": 3,
+        "text": "The distance to the next town"
+      },
+      {
+        "id": 4,
+        "text": "The highest speed allowed on this road"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "This is a maximum. Drive slower than the limit in bad weather, heavy traffic or construction zones."
+  },
+  {
+    "id": 18,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-two-way-left",
+      "description": "White sign with two arrows curving left from opposite directions"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "The road divides ahead"
+      },
+      {
+        "id": 2,
+        "text": "Both lanes must turn left"
+      },
+      {
+        "id": 3,
+        "text": "Left turns are not allowed"
+      },
+      {
+        "id": 4,
+        "text": "The lane is only for two-way left turns"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Drivers from both directions use this centre lane to turn left."
+  },
+  {
+    "id": 19,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-lights-ahead",
+      "description": "Yellow diamond with red, yellow and green circles"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Traffic lights ahead: slow down"
+      },
+      {
+        "id": 2,
+        "text": "Railway signals ahead"
+      },
+      {
+        "id": 3,
+        "text": "Stop here and wait for a green light"
+      },
+      {
+        "id": 4,
+        "text": "Traffic lights are out of order"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Warning signs are usually yellow diamonds. This one tells you to be ready for traffic lights."
+  },
+  {
+    "id": 20,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-stop-ahead",
+      "description": "Yellow diamond with a red octagon and an upward arrow"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Road closed ahead"
+      },
+      {
+        "id": 2,
+        "text": "Stop at this sign"
+      },
+      {
+        "id": 3,
+        "text": "Do not enter"
+      },
+      {
+        "id": 4,
+        "text": "Stop sign ahead: slow down"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "This warns of a stop sign further on. Slow down now so you can stop in time."
+  },
+  {
+    "id": 21,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-slippery",
+      "description": "Yellow diamond with a car and wavy tracks"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "The pavement is slippery when wet"
+      },
+      {
+        "id": 2,
+        "text": "Drunk drivers in the area"
+      },
+      {
+        "id": 3,
+        "text": "Winding road ahead"
+      },
+      {
+        "id": 4,
+        "text": "Sharp turn ahead"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow down and drive with caution, especially in rain."
+  },
+  {
+    "id": 22,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-hill",
+      "description": "Yellow diamond with a truck on a slope"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Trucks are not allowed"
+      },
+      {
+        "id": 2,
+        "text": "Steep hill ahead"
+      },
+      {
+        "id": 3,
+        "text": "Truck entrance ahead"
+      },
+      {
+        "id": 4,
+        "text": "Bump ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "You may need to use a lower gear."
+  },
+  {
+    "id": 23,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-bump",
+      "description": "Yellow diamond with two humps"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Narrow bridge ahead"
+      },
+      {
+        "id": 2,
+        "text": "Tunnel ahead"
+      },
+      {
+        "id": 3,
+        "text": "Two hills ahead"
+      },
+      {
+        "id": 4,
+        "text": "Bump or uneven pavement ahead"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Slow down and keep control of your vehicle."
+  },
+  {
+    "id": 24,
+    "category": "signs",
+    "question": "What should you do in the right lane when you see this sign?",
+    "image": {
+      "name": "sign-right-lane-ends",
+      "description": "Yellow diamond with the right line angling in toward the left"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Move onto the shoulder"
+      },
+      {
+        "id": 2,
+        "text": "Speed up and stay in the right lane"
+      },
+      {
+        "id": 3,
+        "text": "Stop at the end of the lane"
+      },
+      {
+        "id": 4,
+        "text": "Merge safely with traffic in the lane to the left"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "The right lane ends ahead, so drivers in it must merge to the left."
+  },
+  {
+    "id": 25,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-winding",
+      "description": "Yellow diamond with an S-shaped arrow"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Road closed"
+      },
+      {
+        "id": 2,
+        "text": "Winding road ahead"
+      },
+      {
+        "id": 3,
+        "text": "Slippery road ahead"
+      },
+      {
+        "id": 4,
+        "text": "U-turn allowed"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Expect a series of curves. Slow down and stay in your lane."
+  },
+  {
+    "id": 26,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-sharp-turn",
+      "description": "Yellow diamond with an arrow turning right at a corner"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Sharp bend or turn in the road ahead"
+      },
+      {
+        "id": 2,
+        "text": "Right turn only"
+      },
+      {
+        "id": 3,
+        "text": "Side road on the right"
+      },
+      {
+        "id": 4,
+        "text": "One-way street to the right"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow down before you reach the turn."
+  },
+  {
+    "id": 27,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-merge",
+      "description": "Yellow diamond with a side line joining an upward arrow"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Two roads going in the same direction are about to join"
+      },
+      {
+        "id": 2,
+        "text": "The right lane ends"
+      },
+      {
+        "id": 3,
+        "text": "The highway divides"
+      },
+      {
+        "id": 4,
+        "text": "A side road crosses the highway"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Drivers on both roads are equally responsible for merging smoothly and safely."
+  },
+  {
+    "id": 28,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-roundabout",
+      "description": "Yellow diamond with three arrows in a circle"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Winding road ahead"
+      },
+      {
+        "id": 2,
+        "text": "Roundabout ahead: reduce speed"
+      },
+      {
+        "id": 3,
+        "text": "Recycling depot"
+      },
+      {
+        "id": 4,
+        "text": "U-turn allowed"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The arrows show that traffic moves counter-clockwise in a roundabout."
+  },
+  {
+    "id": 29,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-pedestrians",
+      "description": "Yellow diamond with a person walking"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "No pedestrians allowed"
+      },
+      {
+        "id": 2,
+        "text": "Watch for pedestrians and share the road with them"
+      },
+      {
+        "id": 3,
+        "text": "School zone begins"
+      },
+      {
+        "id": 4,
+        "text": "Hospital entrance"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Be prepared for people walking on or across the road."
+  },
+  {
+    "id": 30,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-railway-ahead",
+      "description": "Yellow diamond with a railway track crossing a road"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Four-way stop ahead"
+      },
+      {
+        "id": 2,
+        "text": "Bridge ahead"
+      },
+      {
+        "id": 3,
+        "text": "Road closed ahead"
+      },
+      {
+        "id": 4,
+        "text": "Railway crossing ahead"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Be alert for trains. The sign also shows the angle at which the tracks cross the road."
+  },
+  {
+    "id": 31,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-road-work",
+      "description": "Orange diamond with a person digging"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Farm entrance"
+      },
+      {
+        "id": 2,
+        "text": "Pedestrian crossing ahead"
+      },
+      {
+        "id": 3,
+        "text": "School crossing"
+      },
+      {
+        "id": 4,
+        "text": "Road work ahead"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Orange diamond signs warn of temporary conditions such as road work."
+  },
+  {
+    "id": 32,
+    "category": "signs",
+    "question": "What do orange signs like this one tell you?",
+    "image": {
+      "name": "sign-detour",
+      "description": "Orange sign with a black arrow and the word detour"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "There is a temporary detour from the normal route"
+      },
+      {
+        "id": 2,
+        "text": "There is a scenic route"
+      },
+      {
+        "id": 3,
+        "text": "The road is permanently one-way"
+      },
+      {
+        "id": 4,
+        "text": "There is a rest area ahead"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Orange backgrounds are used for temporary conditions. Follow the detour markers until you return to the regular route."
+  },
+  {
+    "id": 33,
+    "category": "signs",
+    "question": "What does this sign on the back of a vehicle mean?",
+    "image": {
+      "name": "sign-slow-moving",
+      "description": "Orange triangle with a red border"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "The vehicle is travelling at 40 km/h or less"
+      },
+      {
+        "id": 2,
+        "text": "The vehicle is carrying dangerous goods"
+      },
+      {
+        "id": 3,
+        "text": "The vehicle must be passed right away"
+      },
+      {
+        "id": 4,
+        "text": "The vehicle has broken down"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Farm tractors, farm machinery and other slow vehicles must display this sign. Slow down and stay well back until it is safe to pass."
+  },
+  {
+    "id": 34,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-trucks",
+      "description": "Truck in a red circle with a line through it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Truck parking is full"
+      },
+      {
+        "id": 2,
+        "text": "Truck entrance ahead"
+      },
+      {
+        "id": 3,
+        "text": "Trucks are not allowed on this road"
+      },
+      {
+        "id": 4,
+        "text": "Trucks must use the right lane"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Truck drivers must choose another route."
+  },
+  {
+    "id": 35,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-no-right-on-red",
+      "description": "Right-turn arrow in a red circle with a line through it, above a traffic light showing red"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Do not turn right while the light is red"
+      },
+      {
+        "id": 2,
+        "text": "The right lane is closed"
+      },
+      {
+        "id": 3,
+        "text": "Turn right only on a red light"
+      },
+      {
+        "id": 4,
+        "text": "The traffic light is out of order"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Wait for the green light before you turn right here."
+  },
+  {
+    "id": 36,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-keep-left",
+      "description": "White sign with an arrow curving to the left of an island"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Keep to the left of the traffic island"
+      },
+      {
+        "id": 2,
+        "text": "The left lane ends"
+      },
+      {
+        "id": 3,
+        "text": "No left turn"
+      },
+      {
+        "id": 4,
+        "text": "Turn left only"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Pass the island or obstacle on its left side."
+  },
+  {
+    "id": 37,
+    "category": "signs",
+    "question": "A green circle surrounds this arrow. What does the sign mean?",
+    "image": {
+      "name": "sign-right-turn-only",
+      "description": "Right-turn arrow inside a green circle"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "You must turn right"
+      },
+      {
+        "id": 2,
+        "text": "The road curves right"
+      },
+      {
+        "id": 3,
+        "text": "Keep left"
+      },
+      {
+        "id": 4,
+        "text": "Right turns are not allowed"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "A green circle marks something you may or must do. Here, you must turn right."
+  },
+  {
+    "id": 38,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-parking-allowed",
+      "description": "Letter P inside a green circle"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Parking is for police only"
+      },
+      {
+        "id": 2,
+        "text": "Parking is allowed between the signs during the posted times"
+      },
+      {
+        "id": 3,
+        "text": "Parking is never allowed"
+      },
+      {
+        "id": 4,
+        "text": "Parking garage closed"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "A green circle around the P means you may park here at the times shown."
+  },
+  {
+    "id": 39,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-hospital",
+      "description": "Blue sign with a white letter H"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Highway entrance ahead"
+      },
+      {
+        "id": 2,
+        "text": "There is a hospital nearby"
+      },
+      {
+        "id": 3,
+        "text": "There is a hotel nearby"
+      },
+      {
+        "id": 4,
+        "text": "Helicopter landing area"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Signs like this one guide you to off-road facilities."
+  },
+  {
+    "id": 40,
+    "category": "signs",
+    "question": "You see this sign facing you on a ramp. What is happening?",
+    "image": {
+      "name": "sign-wrong-way",
+      "description": "Red sign with the words wrong way"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "You have missed your exit"
+      },
+      {
+        "id": 2,
+        "text": "You are in the slow lane"
+      },
+      {
+        "id": 3,
+        "text": "You are driving against the flow of traffic"
+      },
+      {
+        "id": 4,
+        "text": "The ramp is closed for repairs"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Stop, keep clear of oncoming traffic and turn around when it is safe."
+  },
+  {
+    "id": 41,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-bicycle-crossing",
+      "description": "Yellow diamond with a bicycle"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Bicycle parking"
+      },
+      {
+        "id": 2,
+        "text": "Bicycle crossing ahead"
+      },
+      {
+        "id": 3,
+        "text": "Bicycle race today"
+      },
+      {
+        "id": 4,
+        "text": "Bicycles are not allowed"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Slow down and watch for cyclists crossing the road."
+  },
+  {
+    "id": 42,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-crossroad",
+      "description": "Yellow diamond with a black plus shape"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Railway crossing ahead"
+      },
+      {
+        "id": 2,
+        "text": "Road closed ahead"
+      },
+      {
+        "id": 3,
+        "text": "Intersection ahead"
+      },
+      {
+        "id": 4,
+        "text": "Hospital ahead"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Be ready for traffic crossing or turning from either side."
+  },
+  {
+    "id": 43,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-t-intersection",
+      "description": "Yellow diamond with a black letter T shape"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A tow truck zone is ahead"
+      },
+      {
+        "id": 2,
+        "text": "A tunnel is ahead"
+      },
+      {
+        "id": 3,
+        "text": "The road ends ahead and you must turn left or right"
+      },
+      {
+        "id": 4,
+        "text": "The road narrows"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Slow down and be ready to yield to traffic on the other road."
+  },
+  {
+    "id": 44,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-side-road",
+      "description": "Yellow diamond with a vertical line and a shorter line joining from the right"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A road joins from the right ahead"
+      },
+      {
+        "id": 2,
+        "text": "No right turn"
+      },
+      {
+        "id": 3,
+        "text": "You must turn right"
+      },
+      {
+        "id": 4,
+        "text": "The right lane ends"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Watch for vehicles entering from the side road."
+  },
+  {
+    "id": 45,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-narrow-bridge",
+      "description": "Yellow diamond with two lines that bend inward and run close together"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Narrow bridge ahead"
+      },
+      {
+        "id": 2,
+        "text": "Sharp curves ahead"
+      },
+      {
+        "id": 3,
+        "text": "Divided highway ahead"
+      },
+      {
+        "id": 4,
+        "text": "Two lanes join ahead"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow down and check that there is room for oncoming traffic."
+  },
+  {
+    "id": 46,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-pavement-narrows",
+      "description": "Yellow diamond with two lines that move closer together toward the top"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A bridge lifts ahead"
+      },
+      {
+        "id": 2,
+        "text": "The pavement narrows ahead"
+      },
+      {
+        "id": 3,
+        "text": "A passing lane begins"
+      },
+      {
+        "id": 4,
+        "text": "The road gets wider"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Slow down and leave space for vehicles beside you or coming toward you."
+  },
+  {
+    "id": 47,
+    "category": "signs",
+    "question": "Who needs to pay the most attention to this sign?",
+    "image": {
+      "name": "sign-low-clearance",
+      "description": "Yellow diamond reading 3.9 m between two arrowheads, above and below"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Drivers of slow vehicles"
+      },
+      {
+        "id": 2,
+        "text": "Drivers of tall vehicles"
+      },
+      {
+        "id": 3,
+        "text": "Drivers of small cars"
+      },
+      {
+        "id": 4,
+        "text": "Cyclists"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "It shows how much height there is under a bridge or underpass ahead."
+  },
+  {
+    "id": 48,
+    "category": "signs",
+    "question": "What does this sign help you do?",
+    "image": {
+      "name": "sign-chevron",
+      "description": "Yellow sign with a black arrowhead shape pointing right"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Find a passing lane"
+      },
+      {
+        "id": 2,
+        "text": "Find the next exit"
+      },
+      {
+        "id": 3,
+        "text": "Follow a sharp curve in the road"
+      },
+      {
+        "id": 4,
+        "text": "Merge onto a freeway"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "These signs are posted in groups that point around the curve."
+  },
+  {
+    "id": 49,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-slight-curve",
+      "description": "Yellow diamond with an arrow curving gently to the right"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Slight bend or curve in the road ahead"
+      },
+      {
+        "id": 2,
+        "text": "Right turn only"
+      },
+      {
+        "id": 3,
+        "text": "Sharp turn ahead"
+      },
+      {
+        "id": 4,
+        "text": "Merge right"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "A gently curved arrow warns of a slight bend. A square corner warns of a sharp turn."
+  },
+  {
+    "id": 50,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-double-curve",
+      "description": "Yellow diamond with an arrow that bends right and then left"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Change lanes to the right"
+      },
+      {
+        "id": 2,
+        "text": "Keep right of the island"
+      },
+      {
+        "id": 3,
+        "text": "The road ahead bends right and then left"
+      },
+      {
+        "id": 4,
+        "text": "U-turn ahead"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Slow down before the first bend and stay in your lane through both."
+  },
+  {
+    "id": 51,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-two-way-traffic",
+      "description": "Yellow diamond with one arrow pointing down and one pointing up"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "One-way road ahead"
+      },
+      {
+        "id": 2,
+        "text": "You will share the road with oncoming traffic"
+      },
+      {
+        "id": 3,
+        "text": "Two passing lanes ahead"
+      },
+      {
+        "id": 4,
+        "text": "U-turns are allowed"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Keep right and do not drift across the centre of the road."
+  },
+  {
+    "id": 52,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-divided-begins",
+      "description": "Yellow diamond with an island at the top and arrows on each side of it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Roundabout ahead"
+      },
+      {
+        "id": 2,
+        "text": "Divided highway ends"
+      },
+      {
+        "id": 3,
+        "text": "Divided highway begins"
+      },
+      {
+        "id": 4,
+        "text": "Two roads join"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Opposite directions are separated ahead. Keep to the right-hand road."
+  },
+  {
+    "id": 53,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-divided-ends",
+      "description": "Yellow diamond with an island at the bottom and arrows on each side of it"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Narrow bridge ahead"
+      },
+      {
+        "id": 2,
+        "text": "Divided highway ends"
+      },
+      {
+        "id": 3,
+        "text": "Divided highway begins"
+      },
+      {
+        "id": 4,
+        "text": "Road closed ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Traffic in both directions will share one road ahead. Keep right."
+  },
+  {
+    "id": 54,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-truck-entrance",
+      "description": "Yellow diamond with a truck seen from the side"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Truck parking area"
+      },
+      {
+        "id": 2,
+        "text": "Truck entrance ahead"
+      },
+      {
+        "id": 3,
+        "text": "No trucks allowed"
+      },
+      {
+        "id": 4,
+        "text": "Steep hill ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Watch for trucks entering the road from that side."
+  },
+  {
+    "id": 55,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-falling-rock",
+      "description": "Yellow diamond with rocks tumbling down a steep slope"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Watch for fallen rock on the road"
+      },
+      {
+        "id": 2,
+        "text": "Steep hill ahead"
+      },
+      {
+        "id": 3,
+        "text": "Gravel road ahead"
+      },
+      {
+        "id": 4,
+        "text": "Snow removal area"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Be ready to stop or steer around rocks safely."
+  },
+  {
+    "id": 56,
+    "category": "signs",
+    "question": "What does this sign mean?",
+    "image": {
+      "name": "sign-flagger",
+      "description": "Orange diamond with a person holding a sign on a pole"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Traffic control person ahead"
+      },
+      {
+        "id": 2,
+        "text": "Hitchhikers are not allowed"
+      },
+      {
+        "id": 3,
+        "text": "School crossing ahead"
+      },
+      {
+        "id": 4,
+        "text": "Police checkpoint ahead"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow down and follow the person's signals."
+  },
+  {
+    "id": 57,
+    "category": "signs",
+    "question": "What should you do when you see this orange sign?",
+    "image": {
+      "name": "sign-lane-closed",
+      "description": "Orange diamond with the right line angling in toward the left"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Drive around it on the shoulder"
+      },
+      {
+        "id": 2,
+        "text": "Stop until the lane opens"
+      },
+      {
+        "id": 3,
+        "text": "Merge into the open lane when it is safe"
+      },
+      {
+        "id": 4,
+        "text": "Speed up to pass the work area"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The orange background means the lane is closed for road work. Obey the speed limit and merge."
+  },
+  {
+    "id": 58,
+    "category": "signs",
+    "question": "What does the diamond on this sign mean?",
+    "image": {
+      "name": "sign-reserved-lane",
+      "description": "Black sign with a white diamond outline above a downward arrow"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "The lane ends ahead"
+      },
+      {
+        "id": 2,
+        "text": "The lane is slippery"
+      },
+      {
+        "id": 3,
+        "text": "The lane is reserved for certain vehicles"
+      },
+      {
+        "id": 4,
+        "text": "The lane is for passing only"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Reserved lanes are for vehicles such as buses, taxis or cars carrying enough people."
+  },
+  {
+    "id": 59,
+    "category": "signs",
+    "question": "Who may park where this sign is posted?",
+    "image": {
+      "name": "sign-accessible-parking",
+      "description": "White sign with a green letter P above a blue square showing a person in a wheelchair"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Delivery vehicles"
+      },
+      {
+        "id": 2,
+        "text": "Vehicles displaying a valid Accessible Parking Permit"
+      },
+      {
+        "id": 3,
+        "text": "Any vehicle carrying a senior"
+      },
+      {
+        "id": 4,
+        "text": "Anyone, for up to ten minutes"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The permit must belong to the driver or a passenger in the vehicle."
+  },
+  {
+    "id": 60,
+    "category": "signs",
+    "question": "You are in the left lane at an intersection with this sign. What must you do?",
+    "image": {
+      "name": "sign-lane-use",
+      "description": "White sign with a left-turn arrow beside a straight-ahead arrow"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn right"
+      },
+      {
+        "id": 2,
+        "text": "Turn left"
+      },
+      {
+        "id": 3,
+        "text": "Choose any direction"
+      },
+      {
+        "id": 4,
+        "text": "Go straight ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Lane signs tell you which way each lane must go."
+  },
+  {
+    "id": 61,
+    "category": "signs",
+    "question": "What is this driver signalling?",
+    "image": {
+      "name": "sign-hand-left",
+      "description": "Car seen from behind with the driver's left arm straight out"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A right turn"
+      },
+      {
+        "id": 2,
+        "text": "A left turn"
+      },
+      {
+        "id": 3,
+        "text": "Slowing or stopping"
+      },
+      {
+        "id": 4,
+        "text": "Thanks to another driver"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The left arm straight out means a left turn."
+  },
+  {
+    "id": 62,
+    "category": "signs",
+    "question": "What is this driver signalling?",
+    "image": {
+      "name": "sign-hand-right",
+      "description": "Car seen from behind with the driver's left arm bent upward"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A right turn"
+      },
+      {
+        "id": 2,
+        "text": "That you should pass"
+      },
+      {
+        "id": 3,
+        "text": "Slowing or stopping"
+      },
+      {
+        "id": 4,
+        "text": "A left turn"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The left arm bent upward means a right turn."
+  },
+  {
+    "id": 63,
+    "category": "signs",
+    "question": "What is this driver signalling?",
+    "image": {
+      "name": "sign-hand-stop",
+      "description": "Car seen from behind with the driver's left arm bent downward"
+    },
+    "options": [
+      {
+        "id": 1,
+        "text": "A lane change to the left"
+      },
+      {
+        "id": 2,
+        "text": "A right turn"
+      },
+      {
+        "id": 3,
+        "text": "A left turn"
+      },
+      {
+        "id": 4,
+        "text": "Slowing or stopping"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "The left arm bent downward means the vehicle is slowing or stopping."
+  },
+  {
+    "id": 64,
+    "category": "signs",
+    "question": "What does a sign with a red circle and a line through it tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The road ahead is closed"
+      },
+      {
+        "id": 2,
+        "text": "The activity shown is allowed only at night"
+      },
+      {
+        "id": 3,
+        "text": "The activity shown is allowed"
+      },
+      {
+        "id": 4,
+        "text": "The activity shown is not allowed"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "A red circle with a line through it prohibits whatever is pictured inside it."
+  },
+  {
+    "id": 65,
+    "category": "signs",
+    "question": "What does a green circle on a sign tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You must stop"
+      },
+      {
+        "id": 2,
+        "text": "There is a park nearby"
+      },
+      {
+        "id": 3,
+        "text": "You may or must do the activity shown"
+      },
+      {
+        "id": 4,
+        "text": "The activity shown is not allowed"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "A green circle marks an activity that is permitted or required."
+  },
+  {
+    "id": 66,
+    "category": "signs",
+    "question": "What shape and colour are most warning signs?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Yellow diamonds"
+      },
+      {
+        "id": 2,
+        "text": "Red octagons"
+      },
+      {
+        "id": 3,
+        "text": "White squares"
+      },
+      {
+        "id": 4,
+        "text": "Green rectangles"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Warning signs are usually yellow diamonds with black letters or symbols."
+  },
+  {
+    "id": 67,
+    "category": "signs",
+    "question": "What does an orange background on a sign usually mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A temporary condition, such as road work"
+      },
+      {
+        "id": 2,
+        "text": "A hospital route"
+      },
+      {
+        "id": 3,
+        "text": "A permanent speed limit"
+      },
+      {
+        "id": 4,
+        "text": "A tourist attraction"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Orange signs warn of unusual temporary conditions such as construction, detours and lane closures."
+  },
+  {
+    "id": 68,
+    "category": "signs",
+    "question": "What do green rectangular signs with white letters usually show?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Parking rules"
+      },
+      {
+        "id": 2,
+        "text": "Dangers ahead"
+      },
+      {
+        "id": 3,
+        "text": "School zones"
+      },
+      {
+        "id": 4,
+        "text": "Directions and distances to places"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Information and direction signs are usually green with white letters."
+  },
+  {
+    "id": 69,
+    "category": "signs",
+    "question": "A sign is covered in snow, but you can see that it has eight sides. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Come to a complete stop"
+      },
+      {
+        "id": 2,
+        "text": "Slow down and keep going"
+      },
+      {
+        "id": 3,
+        "text": "Look for another sign first"
+      },
+      {
+        "id": 4,
+        "text": "Speed up to clear the intersection"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Only stop signs have eight sides, so you can recognize one by its shape."
+  },
+  {
+    "id": 70,
+    "category": "signs",
+    "question": "What does a number posted under a curve warning sign show?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The maximum safe speed for the curve"
+      },
+      {
+        "id": 2,
+        "text": "The minimum speed for the curve"
+      },
+      {
+        "id": 3,
+        "text": "The distance to the next curve"
+      },
+      {
+        "id": 4,
+        "text": "The length of the curve in metres"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow to the posted speed before you enter the curve."
+  },
+  {
+    "id": 71,
+    "category": "signs",
+    "question": "Which sign lets you stop only long enough to load or unload passengers?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No passing"
+      },
+      {
+        "id": 2,
+        "text": "No stopping"
+      },
+      {
+        "id": 3,
+        "text": "No standing"
+      },
+      {
+        "id": 4,
+        "text": "No entry"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "No standing allows only passengers to be loaded or unloaded. No stopping means you may not stop even for a moment."
+  },
+  {
+    "id": 72,
+    "category": "signs",
+    "question": "What do groups of arrowhead-shaped (chevron) signs guide you around?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A parking area"
+      },
+      {
+        "id": 2,
+        "text": "A sharp curve in the road"
+      },
+      {
+        "id": 3,
+        "text": "A railway crossing"
+      },
+      {
+        "id": 4,
+        "text": "A toll booth"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Chevrons are posted in groups to guide drivers around sharp curves."
+  },
+  {
+    "id": 73,
+    "category": "signs",
+    "question": "What does a community safety zone sign tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Parking is free"
+      },
+      {
+        "id": 2,
+        "text": "Police officers direct all traffic"
+      },
+      {
+        "id": 3,
+        "text": "Fines for traffic offences are increased in the area"
+      },
+      {
+        "id": 4,
+        "text": "The area is closed to traffic"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "These zones mark areas with a special risk to pedestrians, and fines are higher there."
+  },
+  {
+    "id": 74,
+    "category": "signs",
+    "question": "A sign warns of a hidden school bus stop. What should you expect?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Children and a stopped school bus with flashing red lights"
+      },
+      {
+        "id": 2,
+        "text": "A school bus parking lot"
+      },
+      {
+        "id": 3,
+        "text": "A closed school"
+      },
+      {
+        "id": 4,
+        "text": "A bus-only lane"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Slow down, because you may not see the bus until you are close to it."
+  },
+  {
+    "id": 75,
+    "category": "signs",
+    "question": "What does a deer crossing sign tell you to do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn off your high beams"
+      },
+      {
+        "id": 2,
+        "text": "Stop until an animal crosses"
+      },
+      {
+        "id": 3,
+        "text": "Slow down and watch for animals, especially from dusk to dawn"
+      },
+      {
+        "id": 4,
+        "text": "Sound your horn the whole way"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Wild animals are most active between dusk and dawn, and there may be more than one."
+  },
+  {
+    "id": 76,
+    "category": "signs",
+    "question": "What does a no stopping sign mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You may stop to pick up passengers"
+      },
+      {
+        "id": 2,
+        "text": "You may not stop, even for a moment"
+      },
+      {
+        "id": 3,
+        "text": "You may stop for up to five minutes"
+      },
+      {
+        "id": 4,
+        "text": "You may stop to unload goods"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "No stopping is the strictest of the three curb signs. No standing and no parking allow some loading."
+  },
+  {
+    "id": 77,
+    "category": "signs",
+    "question": "What does a sign on the back of a city bus showing it re-entering traffic remind you to do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pass the bus quickly"
+      },
+      {
+        "id": 2,
+        "text": "Yield when the bus signals to leave its stop"
+      },
+      {
+        "id": 3,
+        "text": "Follow the bus closely"
+      },
+      {
+        "id": 4,
+        "text": "Use the bus lane"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "By law, you must let a bus back into the lane once it signals."
+  },
+  {
+    "id": 78,
+    "category": "signs",
+    "question": "Where do you see signs with a white background and black letters, such as a speed limit?",
+    "options": [
+      {
+        "id": 1,
+        "text": "On road work signs"
+      },
+      {
+        "id": 2,
+        "text": "On signs for tourist attractions"
+      },
+      {
+        "id": 3,
+        "text": "On signs that only give advice"
+      },
+      {
+        "id": 4,
+        "text": "On regulatory signs, which you must obey"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Regulatory signs give a direction that must be obeyed."
+  },
+  {
+    "id": 79,
+    "category": "signs",
+    "question": "What do large flashing arrows in a construction zone tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "That the road is closed to all traffic"
+      },
+      {
+        "id": 2,
+        "text": "How fast to drive"
+      },
+      {
+        "id": 3,
+        "text": "Which direction to follow"
+      },
+      {
+        "id": 4,
+        "text": "Where to park"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Follow the arrows and merge into the open lane."
+  },
+  {
+    "id": 80,
+    "category": "signs",
+    "question": "What does a snowmobile inside a green circle mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Snowmobiles are not allowed"
+      },
+      {
+        "id": 2,
+        "text": "Cars must give up the lane to snowmobiles"
+      },
+      {
+        "id": 3,
+        "text": "Snowmobiles are for rent nearby"
+      },
+      {
+        "id": 4,
+        "text": "Snowmobiles may use this road"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "A green circle means the activity shown is allowed."
+  },
+  {
+    "id": 81,
+    "category": "signs",
+    "question": "What should you be ready for when a sign warns of a lift or swing bridge ahead?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stopping while the bridge opens for boats"
+      },
+      {
+        "id": 2,
+        "text": "A steep hill"
+      },
+      {
+        "id": 3,
+        "text": "A sharp turn"
+      },
+      {
+        "id": 4,
+        "text": "A toll booth"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The bridge ahead lifts or swings to let boats pass."
+  },
+  {
+    "id": 82,
+    "category": "signs",
+    "question": "A sign warns that the pavement ends ahead. What should you expect?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A parking lot"
+      },
+      {
+        "id": 2,
+        "text": "A bridge"
+      },
+      {
+        "id": 3,
+        "text": "A dead end"
+      },
+      {
+        "id": 4,
+        "text": "A gravel or unpaved road surface"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Slow down, because loose surfaces give your tires less grip."
+  },
+  {
+    "id": 83,
+    "category": "signs",
+    "question": "What does a 'share the road' sign ask you to do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Carpool with other drivers"
+      },
+      {
+        "id": 2,
+        "text": "Give cyclists and other vehicles safe space"
+      },
+      {
+        "id": 3,
+        "text": "Let other cars use your lane"
+      },
+      {
+        "id": 4,
+        "text": "Drive in the centre of the road"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "It also asks drivers and cyclists to take extra care on that section of road."
+  },
+  {
+    "id": 84,
+    "category": "signs",
+    "question": "A marker with downward-sloping lines stands close to the road. What do the lines show?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The depth of water on the road"
+      },
+      {
+        "id": 2,
+        "text": "The side on which you may safely pass the hazard"
+      },
+      {
+        "id": 3,
+        "text": "Where you may park"
+      },
+      {
+        "id": 4,
+        "text": "The slope of a hill"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "This marks a hazard close to the edge of the road. Pass on the side the lines slope down toward."
+  },
+  {
+    "id": 85,
+    "category": "signs",
+    "question": "What does a construction sign warning of milled or grooved pavement tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The road is closed to motorcycles"
+      },
+      {
+        "id": 2,
+        "text": "The road is ready for higher speeds"
+      },
+      {
+        "id": 3,
+        "text": "Your stopping ability may be affected"
+      },
+      {
+        "id": 4,
+        "text": "Parking is allowed"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Obey the speed limit and take extra care. Motorcycles may have less grip on this surface."
+  },
+  {
+    "id": 86,
+    "category": "signs",
+    "question": "What does a sign on a pilot or pace vehicle in a work zone mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pass on the left only"
+      },
+      {
+        "id": 2,
+        "text": "Follow only if you are lost"
+      },
+      {
+        "id": 3,
+        "text": "The vehicle is for sale"
+      },
+      {
+        "id": 4,
+        "text": "Do not pass the vehicle"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Stay behind the pilot vehicle as it leads traffic through the work zone."
+  },
+  {
+    "id": 87,
+    "category": "signs",
+    "question": "What do the numbers on freeway exit signs tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The distance in kilometres from the start of the freeway"
+      },
+      {
+        "id": 2,
+        "text": "The number of exits left"
+      },
+      {
+        "id": 3,
+        "text": "The speed limit on the ramp"
+      },
+      {
+        "id": 4,
+        "text": "The population of the next town"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Subtract one exit number from another to find the distance between them."
+  },
+  {
+    "id": 88,
+    "category": "signs",
+    "question": "What does a sign warning of a fire truck entrance tell you to do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pull onto the shoulder"
+      },
+      {
+        "id": 2,
+        "text": "Stop and wait for a fire truck"
+      },
+      {
+        "id": 3,
+        "text": "Be ready to yield to fire trucks entering the road"
+      },
+      {
+        "id": 4,
+        "text": "Report a fire"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Fire trucks may enter from the side shown on the sign."
+  },
+  {
+    "id": 89,
+    "category": "signs",
+    "question": "What do signs marking a school bus loading zone mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You must always stop there"
+      },
+      {
+        "id": 2,
+        "text": "Parents may park there"
+      },
+      {
+        "id": 3,
+        "text": "Only school buses may use the road"
+      },
+      {
+        "id": 4,
+        "text": "School buses load there without using red lights or the stop arm"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Watch for children, because the usual flashing red lights are not used in these zones."
+  },
+  {
+    "id": 90,
+    "category": "signs",
+    "question": "What does a sign showing water across the road warn of?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The road is always wet and closed"
+      },
+      {
+        "id": 2,
+        "text": "Water may be flowing over the road"
+      },
+      {
+        "id": 3,
+        "text": "A boat launch is nearby"
+      },
+      {
+        "id": 4,
+        "text": "A car wash is ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Slow down and check the road before you go on."
+  },
+  {
+    "id": 91,
+    "category": "signs",
+    "question": "What does the 'long commercial vehicle' placard on the back of a truck tell you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It has two trailers and can be up to 40 metres long"
+      },
+      {
+        "id": 2,
+        "text": "It must drive on the shoulder"
+      },
+      {
+        "id": 3,
+        "text": "It carries dangerous goods"
+      },
+      {
+        "id": 4,
+        "text": "It is out of service"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "You need much more time and space to pass one of these vehicles."
+  },
+  {
+    "id": 92,
+    "category": "signs",
+    "question": "What should you do where a sign says slower traffic must keep right?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Speed up to stay in the left lane"
+      },
+      {
+        "id": 2,
+        "text": "Use the right lane if you are slower than other traffic"
+      },
+      {
+        "id": 3,
+        "text": "Drive on the right shoulder"
+      },
+      {
+        "id": 4,
+        "text": "Turn right at the next road"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "This leaves the left lane open for passing."
+  },
+  {
+    "id": 93,
+    "category": "signs",
+    "question": "Yellow lights are flashing on a school zone speed limit sign. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn around"
+      },
+      {
+        "id": 2,
+        "text": "Stop and wait"
+      },
+      {
+        "id": 3,
+        "text": "Follow the lower speed limit shown"
+      },
+      {
+        "id": 4,
+        "text": "Follow the usual speed limit"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The lower limit applies when the lights are flashing."
+  },
+  {
+    "id": 94,
+    "category": "rules",
+    "question": "What must your blood-alcohol level be when you drive with a G1 licence?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Zero"
+      },
+      {
+        "id": 2,
+        "text": "Less than 0.08%"
+      },
+      {
+        "id": 3,
+        "text": "Less than 0.05%"
+      },
+      {
+        "id": 4,
+        "text": "Any level, with an accompanying driver"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "G1 and G2 drivers must have a zero blood-alcohol level. So must all drivers aged 21 and under, whatever their licence class."
+  },
+  {
+    "id": 95,
+    "category": "rules",
+    "question": "How much driving experience must a G1 driver's accompanying driver have?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least ten years"
+      },
+      {
+        "id": 2,
+        "text": "At least four years"
+      },
+      {
+        "id": 3,
+        "text": "At least two years"
+      },
+      {
+        "id": 4,
+        "text": "At least one year"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The accompanying driver must hold a valid Class G or higher licence and have at least four years of driving experience."
+  },
+  {
+    "id": 96,
+    "category": "rules",
+    "question": "What must the accompanying driver's blood-alcohol level be?",
+    "options": [
+      {
+        "id": 1,
+        "text": "There is no limit for a passenger"
+      },
+      {
+        "id": 2,
+        "text": "Less than 0.10%"
+      },
+      {
+        "id": 3,
+        "text": "Less than 0.05%"
+      },
+      {
+        "id": 4,
+        "text": "Less than 0.08%"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The accompanying driver must be below 0.05% while accompanying a G1 driver."
+  },
+  {
+    "id": 97,
+    "category": "rules",
+    "question": "Who may sit in the front seat with a G1 driver?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Up to two friends"
+      },
+      {
+        "id": 2,
+        "text": "Only the accompanying driver"
+      },
+      {
+        "id": 3,
+        "text": "Any family member"
+      },
+      {
+        "id": 4,
+        "text": "Any adult"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The accompanying driver must sit in the front passenger seat and is the only person allowed in the front with you."
+  },
+  {
+    "id": 98,
+    "category": "rules",
+    "question": "When may a G1 driver not drive?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Between midnight and 5 a.m."
+      },
+      {
+        "id": 2,
+        "text": "Between 10 p.m. and 6 a.m."
+      },
+      {
+        "id": 3,
+        "text": "After sunset"
+      },
+      {
+        "id": 4,
+        "text": "On weekends"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "G1 drivers must not drive between midnight and 5 a.m."
+  },
+  {
+    "id": 99,
+    "category": "rules",
+    "question": "When may a G1 driver use a 400-series highway with a speed limit over 80 km/h?",
+    "options": [
+      {
+        "id": 1,
+        "text": "After three months of practice"
+      },
+      {
+        "id": 2,
+        "text": "When traffic is light"
+      },
+      {
+        "id": 3,
+        "text": "When the accompanying driver is a driving instructor"
+      },
+      {
+        "id": 4,
+        "text": "During daylight only"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "G1 drivers must stay off these highways unless a driving instructor accompanies them."
+  },
+  {
+    "id": 100,
+    "category": "rules",
+    "question": "How long does Level One (G1) last if you do not take an approved driver education course?",
+    "options": [
+      {
+        "id": 1,
+        "text": "12 months"
+      },
+      {
+        "id": 2,
+        "text": "8 months"
+      },
+      {
+        "id": 3,
+        "text": "24 months"
+      },
+      {
+        "id": 4,
+        "text": "6 months"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "An approved course can shorten Level One from 12 months to eight."
+  },
+  {
+    "id": 101,
+    "category": "rules",
+    "question": "How soon must you report a change of name or address to the Ministry of Transportation?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Within 60 days"
+      },
+      {
+        "id": 2,
+        "text": "Within six days"
+      },
+      {
+        "id": 3,
+        "text": "When you renew your licence"
+      },
+      {
+        "id": 4,
+        "text": "Within 30 days"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "You must tell the ministry within six days."
+  },
+  {
+    "id": 102,
+    "category": "rules",
+    "question": "How many demerit points lead to a suspension for a G1 or G2 driver?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Fifteen"
+      },
+      {
+        "id": 2,
+        "text": "Three"
+      },
+      {
+        "id": 3,
+        "text": "Six"
+      },
+      {
+        "id": 4,
+        "text": "Nine or more"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Level One and Level Two drivers are suspended for 60 days at nine or more points."
+  },
+  {
+    "id": 103,
+    "category": "rules",
+    "question": "How long do demerit points stay on your record?",
+    "options": [
+      {
+        "id": 1,
+        "text": "One year"
+      },
+      {
+        "id": 2,
+        "text": "Five years"
+      },
+      {
+        "id": 3,
+        "text": "Two years from the date of the offence"
+      },
+      {
+        "id": 4,
+        "text": "Six months"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Points stay on your record for two years from the offence date."
+  },
+  {
+    "id": 104,
+    "category": "rules",
+    "question": "How many demerit points are given for failing to stop for a school bus?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Six"
+      },
+      {
+        "id": 2,
+        "text": "Two"
+      },
+      {
+        "id": 3,
+        "text": "Four"
+      },
+      {
+        "id": 4,
+        "text": "Three"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Failing to stop for a school bus is a six-point offence."
+  },
+  {
+    "id": 105,
+    "category": "rules",
+    "question": "How many demerit points are given for failing to remain at the scene of a collision?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Four"
+      },
+      {
+        "id": 2,
+        "text": "Seven"
+      },
+      {
+        "id": 3,
+        "text": "Three"
+      },
+      {
+        "id": 4,
+        "text": "Five"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Failing to remain at the scene and failing to stop for police both carry seven points, the highest in the table."
+  },
+  {
+    "id": 106,
+    "category": "rules",
+    "question": "What is the maximum speed in a city, town or village when no limit is posted?",
+    "options": [
+      {
+        "id": 1,
+        "text": "40 km/h"
+      },
+      {
+        "id": 2,
+        "text": "50 km/h"
+      },
+      {
+        "id": 3,
+        "text": "80 km/h"
+      },
+      {
+        "id": 4,
+        "text": "60 km/h"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Without a posted limit, the maximum is 50 km/h in cities, towns and villages."
+  },
+  {
+    "id": 107,
+    "category": "rules",
+    "question": "What is the maximum speed outside cities, towns and villages when no limit is posted?",
+    "options": [
+      {
+        "id": 1,
+        "text": "80 km/h"
+      },
+      {
+        "id": 2,
+        "text": "90 km/h"
+      },
+      {
+        "id": 3,
+        "text": "60 km/h"
+      },
+      {
+        "id": 4,
+        "text": "100 km/h"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Without a posted limit, the maximum is 80 km/h outside cities, towns and villages."
+  },
+  {
+    "id": 108,
+    "category": "rules",
+    "question": "In ideal conditions, how far should you stay behind the vehicle ahead?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least half a second"
+      },
+      {
+        "id": 2,
+        "text": "One car length at any speed"
+      },
+      {
+        "id": 3,
+        "text": "At least one second"
+      },
+      {
+        "id": 4,
+        "text": "At least two seconds"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Two seconds is the minimum. Leave more in bad weather, behind motorcycles or large trucks, or with a heavy load."
+  },
+  {
+    "id": 109,
+    "category": "rules",
+    "question": "A police officer directs you to go through a red light. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Sound your horn and wait"
+      },
+      {
+        "id": 2,
+        "text": "Turn right instead"
+      },
+      {
+        "id": 3,
+        "text": "Follow the officer's directions"
+      },
+      {
+        "id": 4,
+        "text": "Wait for the green light"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Police directions come before traffic lights and signs."
+  },
+  {
+    "id": 110,
+    "category": "rules",
+    "question": "Two vehicles reach an intersection without signs or lights at the same time. Who goes first?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The larger vehicle"
+      },
+      {
+        "id": 2,
+        "text": "The faster vehicle"
+      },
+      {
+        "id": 3,
+        "text": "The vehicle on the right"
+      },
+      {
+        "id": 4,
+        "text": "The vehicle on the left"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The driver on the left must yield to the driver on the right."
+  },
+  {
+    "id": 111,
+    "category": "rules",
+    "question": "Who goes first at an all-way stop when vehicles arrive at different times?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The first vehicle to come to a complete stop"
+      },
+      {
+        "id": 2,
+        "text": "The vehicle on the busiest road"
+      },
+      {
+        "id": 3,
+        "text": "The last vehicle to arrive"
+      },
+      {
+        "id": 4,
+        "text": "The vehicle turning left"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The first to stop goes first. If two stop at once, the one on the left yields to the one on the right."
+  },
+  {
+    "id": 112,
+    "category": "rules",
+    "question": "You are turning left at a green light. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Go first, because the light is green"
+      },
+      {
+        "id": 2,
+        "text": "Sound your horn and turn"
+      },
+      {
+        "id": 3,
+        "text": "Wait for approaching traffic and for pedestrians in your path"
+      },
+      {
+        "id": 4,
+        "text": "Wait only for large vehicles"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Left-turning drivers must yield to approaching traffic and to pedestrians in or approaching their path."
+  },
+  {
+    "id": 113,
+    "category": "rules",
+    "question": "You are entering a road from a driveway. Who must you yield to?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No one, if you signal"
+      },
+      {
+        "id": 2,
+        "text": "Vehicles on the road and pedestrians on the sidewalk"
+      },
+      {
+        "id": 3,
+        "text": "Only pedestrians"
+      },
+      {
+        "id": 4,
+        "text": "Only vehicles on the road"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "You must yield to both. Signalling does not give you the right-of-way."
+  },
+  {
+    "id": 114,
+    "category": "rules",
+    "question": "Traffic is blocking the intersection ahead and your light is green. You are going straight. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Sound your horn until it clears"
+      },
+      {
+        "id": 2,
+        "text": "Drive around on the shoulder"
+      },
+      {
+        "id": 3,
+        "text": "Move into the intersection and wait"
+      },
+      {
+        "id": 4,
+        "text": "Stop before the intersection and wait until traffic moves on"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Do not enter an intersection that is blocked with traffic, even on a green light."
+  },
+  {
+    "id": 115,
+    "category": "rules",
+    "question": "When may you turn right on a red light?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Whenever no one is coming, without stopping"
+      },
+      {
+        "id": 2,
+        "text": "Only between one-way roads"
+      },
+      {
+        "id": 3,
+        "text": "Never"
+      },
+      {
+        "id": 4,
+        "text": "After a complete stop, when the way is clear and no sign forbids it"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Stop completely first, then turn when it is clear, unless a sign tells you not to."
+  },
+  {
+    "id": 116,
+    "category": "rules",
+    "question": "When may you turn left on a red light?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Never"
+      },
+      {
+        "id": 2,
+        "text": "From any left-turn lane, after stopping"
+      },
+      {
+        "id": 3,
+        "text": "Only when turning into a parking lot"
+      },
+      {
+        "id": 4,
+        "text": "From a one-way road onto a one-way road, after stopping"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Come to a complete stop first and wait until the way is clear."
+  },
+  {
+    "id": 117,
+    "category": "rules",
+    "question": "The light turns yellow as you approach. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Speed up to get through"
+      },
+      {
+        "id": 2,
+        "text": "Always keep going"
+      },
+      {
+        "id": 3,
+        "text": "Change lanes"
+      },
+      {
+        "id": 4,
+        "text": "Stop if you can do so safely"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Yellow means red is about to appear. If you cannot stop safely, go with caution."
+  },
+  {
+    "id": 118,
+    "category": "rules",
+    "question": "What must you do at a flashing red light?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Wait for it to turn green"
+      },
+      {
+        "id": 2,
+        "text": "Slow down and keep going"
+      },
+      {
+        "id": 3,
+        "text": "Stop completely and go only when it is safe"
+      },
+      {
+        "id": 4,
+        "text": "Yield without stopping"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Treat a flashing red light like a stop sign."
+  },
+  {
+    "id": 119,
+    "category": "rules",
+    "question": "What does a flashing yellow light mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The road is closed"
+      },
+      {
+        "id": 2,
+        "text": "The light is about to turn green"
+      },
+      {
+        "id": 3,
+        "text": "Drive with caution"
+      },
+      {
+        "id": 4,
+        "text": "Stop completely"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Drive with caution as you approach and move through the intersection."
+  },
+  {
+    "id": 120,
+    "category": "rules",
+    "question": "What does a flashing green light let you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Go straight only"
+      },
+      {
+        "id": 2,
+        "text": "Turn left, go straight or turn right from the proper lane"
+      },
+      {
+        "id": 3,
+        "text": "Turn left only after stopping"
+      },
+      {
+        "id": 4,
+        "text": "Turn right only"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "This is an advance green. Oncoming traffic still faces a red light."
+  },
+  {
+    "id": 121,
+    "category": "rules",
+    "question": "The traffic lights are not working because of a power failure. How should you treat the intersection?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Like a yield sign"
+      },
+      {
+        "id": 2,
+        "text": "As closed to traffic"
+      },
+      {
+        "id": 3,
+        "text": "Like an all-way stop"
+      },
+      {
+        "id": 4,
+        "text": "Like a green light"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Go cautiously and use it as you would an intersection with all-way stop signs."
+  },
+  {
+    "id": 122,
+    "category": "rules",
+    "question": "How far back must you stop behind a school bus with flashing red lights?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least 10 metres"
+      },
+      {
+        "id": 2,
+        "text": "At least 15 metres"
+      },
+      {
+        "id": 3,
+        "text": "At least 5 metres"
+      },
+      {
+        "id": 4,
+        "text": "At least 20 metres"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Stay stopped until the bus moves, or the red lights stop flashing and the stop arm is no longer out."
+  },
+  {
+    "id": 123,
+    "category": "rules",
+    "question": "You are approaching a school bus from the front on a road without a median. Its red lights are flashing. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Keep going with caution"
+      },
+      {
+        "id": 2,
+        "text": "Stop"
+      },
+      {
+        "id": 3,
+        "text": "Move to the shoulder and keep going"
+      },
+      {
+        "id": 4,
+        "text": "Slow to 20 km/h"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Traffic in both directions must stop unless a median strip divides the road."
+  },
+  {
+    "id": 124,
+    "category": "rules",
+    "question": "A school bus with flashing red lights is stopped on a road with a median strip. Who must stop?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Vehicles in both directions"
+      },
+      {
+        "id": 2,
+        "text": "Only vehicles approaching from the front"
+      },
+      {
+        "id": 3,
+        "text": "Only vehicles approaching from behind the bus"
+      },
+      {
+        "id": 4,
+        "text": "No one"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "With a median strip, only traffic coming from the rear of the bus must stop."
+  },
+  {
+    "id": 125,
+    "category": "rules",
+    "question": "How much space must you leave when passing a cyclist, where practical?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No set distance"
+      },
+      {
+        "id": 2,
+        "text": "At least one metre"
+      },
+      {
+        "id": 3,
+        "text": "At least 30 centimetres"
+      },
+      {
+        "id": 4,
+        "text": "At least half a metre"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Leave at least one metre, and change lanes to pass whenever possible."
+  },
+  {
+    "id": 126,
+    "category": "rules",
+    "question": "When may you drive on after stopping for someone at a pedestrian crossover?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When they reach the centre line"
+      },
+      {
+        "id": 2,
+        "text": "As soon as they wave you through"
+      },
+      {
+        "id": 3,
+        "text": "When they have completely crossed the road"
+      },
+      {
+        "id": 4,
+        "text": "When they pass the front of your vehicle"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Drivers and cyclists must wait until pedestrians have completely crossed."
+  },
+  {
+    "id": 127,
+    "category": "rules",
+    "question": "How far behind a stopped streetcar's rear doors must you stay when there is no passenger island?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least half a metre"
+      },
+      {
+        "id": 2,
+        "text": "At least two metres"
+      },
+      {
+        "id": 3,
+        "text": "At least one metre"
+      },
+      {
+        "id": 4,
+        "text": "You may pass slowly"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Stay at least two metres behind the rear doors where passengers are getting on or off."
+  },
+  {
+    "id": 128,
+    "category": "rules",
+    "question": "A city bus in a bus bay signals left, ready to rejoin traffic. You are in the lane beside it. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Let the bus re-enter traffic"
+      },
+      {
+        "id": 2,
+        "text": "Speed up to pass it"
+      },
+      {
+        "id": 3,
+        "text": "Sound your horn"
+      },
+      {
+        "id": 4,
+        "text": "Move into the bus bay"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "You must let the bus back in when it signals from a bus bay."
+  },
+  {
+    "id": 129,
+    "category": "rules",
+    "question": "How close to a fire hydrant may you park?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No closer than two metres"
+      },
+      {
+        "id": 2,
+        "text": "No closer than three metres"
+      },
+      {
+        "id": 3,
+        "text": "No closer than one metre"
+      },
+      {
+        "id": 4,
+        "text": "Any distance, for five minutes"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Do not park within three metres of a fire hydrant."
+  },
+  {
+    "id": 130,
+    "category": "rules",
+    "question": "How far from an intersection with traffic lights must you park?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least 3 metres"
+      },
+      {
+        "id": 2,
+        "text": "At least 6 metres"
+      },
+      {
+        "id": 3,
+        "text": "At least 15 metres"
+      },
+      {
+        "id": 4,
+        "text": "At least 9 metres"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Keep 15 metres away if there are traffic lights and nine metres if there are not."
+  },
+  {
+    "id": 131,
+    "category": "rules",
+    "question": "How should you turn your front wheels when parking facing downhill?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It does not matter"
+      },
+      {
+        "id": 2,
+        "text": "Toward the curb or right shoulder"
+      },
+      {
+        "id": 3,
+        "text": "Straight ahead"
+      },
+      {
+        "id": 4,
+        "text": "Toward the road"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "If the brakes let go, this keeps the vehicle from rolling into traffic."
+  },
+  {
+    "id": 132,
+    "category": "rules",
+    "question": "How should you turn your front wheels when parking uphill beside a curb?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Straight ahead"
+      },
+      {
+        "id": 2,
+        "text": "To the left, toward the road"
+      },
+      {
+        "id": 3,
+        "text": "It does not matter"
+      },
+      {
+        "id": 4,
+        "text": "To the right, toward the curb"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The tires will catch the curb if the vehicle rolls backward. Without a curb, turn them right."
+  },
+  {
+    "id": 133,
+    "category": "rules",
+    "question": "What does a solid line at the left of your lane mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You may pass if the way is clear"
+      },
+      {
+        "id": 2,
+        "text": "It is unsafe to pass"
+      },
+      {
+        "id": 3,
+        "text": "The lane is ending"
+      },
+      {
+        "id": 4,
+        "text": "The lane is for bicycles"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "A broken line means you may pass if the way is clear."
+  },
+  {
+    "id": 134,
+    "category": "rules",
+    "question": "What do yellow lines on the road separate?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Traffic travelling in opposite directions"
+      },
+      {
+        "id": 2,
+        "text": "The road and the shoulder"
+      },
+      {
+        "id": 3,
+        "text": "Cars and trucks"
+      },
+      {
+        "id": 4,
+        "text": "Traffic travelling in the same direction"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Yellow separates opposite directions. White separates lanes going the same way."
+  },
+  {
+    "id": 135,
+    "category": "rules",
+    "question": "How close to a pedestrian crossover is passing not permitted?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Within 5 metres"
+      },
+      {
+        "id": 2,
+        "text": "Within 15 metres"
+      },
+      {
+        "id": 3,
+        "text": "Within 10 metres"
+      },
+      {
+        "id": 4,
+        "text": "Within 30 metres"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You may not pass within 30 metres of a pedestrian crossover."
+  },
+  {
+    "id": 136,
+    "category": "rules",
+    "question": "When may you drive on the right shoulder to pass?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When the vehicle ahead is turning left and the shoulder is paved"
+      },
+      {
+        "id": 2,
+        "text": "Whenever traffic is slow"
+      },
+      {
+        "id": 3,
+        "text": "When the shoulder is gravel and clear"
+      },
+      {
+        "id": 4,
+        "text": "Never"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "You may use a paved right shoulder only to pass a left-turning vehicle."
+  },
+  {
+    "id": 137,
+    "category": "rules",
+    "question": "Within what distance of an oncoming vehicle must you use low beams?",
+    "options": [
+      {
+        "id": 1,
+        "text": "150 metres"
+      },
+      {
+        "id": 2,
+        "text": "60 metres"
+      },
+      {
+        "id": 3,
+        "text": "100 metres"
+      },
+      {
+        "id": 4,
+        "text": "30 metres"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Use low beams within 150 metres of an oncoming vehicle, or within 60 metres when following one."
+  },
+  {
+    "id": 138,
+    "category": "rules",
+    "question": "Which headlights should you use in fog?",
+    "options": [
+      {
+        "id": 1,
+        "text": "None"
+      },
+      {
+        "id": 2,
+        "text": "High beams"
+      },
+      {
+        "id": 3,
+        "text": "Parking lights only"
+      },
+      {
+        "id": 4,
+        "text": "Low beams"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "High beams reflect off the moisture in fog and make it harder to see."
+  },
+  {
+    "id": 139,
+    "category": "rules",
+    "question": "Your vehicle starts to skid. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn the wheel sharply away from the skid"
+      },
+      {
+        "id": 2,
+        "text": "Brake as hard as you can"
+      },
+      {
+        "id": 3,
+        "text": "Accelerate"
+      },
+      {
+        "id": 4,
+        "text": "Ease off the accelerator or brake and steer where you want to go"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Ease off, look and steer where you want to go, and avoid oversteering."
+  },
+  {
+    "id": 140,
+    "category": "rules",
+    "question": "An emergency vehicle approaches with its lights flashing or siren sounding. What must you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Slow down and keep driving"
+      },
+      {
+        "id": 2,
+        "text": "Pull as near as practical to the right edge of the road and stop"
+      },
+      {
+        "id": 3,
+        "text": "Stop where you are, in your lane"
+      },
+      {
+        "id": 4,
+        "text": "Speed up to stay ahead"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "On a one-way road or divided highway with more than two lanes, move to the closest curb or edge."
+  },
+  {
+    "id": 141,
+    "category": "rules",
+    "question": "How close may you follow a fire vehicle responding to an alarm?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No closer than 100 metres"
+      },
+      {
+        "id": 2,
+        "text": "No closer than 30 metres"
+      },
+      {
+        "id": 3,
+        "text": "No closer than 60 metres"
+      },
+      {
+        "id": 4,
+        "text": "No closer than 150 metres"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "It is illegal to follow within 150 metres."
+  },
+  {
+    "id": 142,
+    "category": "rules",
+    "question": "When may you use a hand-held phone while driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At a red light"
+      },
+      {
+        "id": 2,
+        "text": "Only to call 911 in an emergency"
+      },
+      {
+        "id": 3,
+        "text": "When driving under 40 km/h"
+      },
+      {
+        "id": 4,
+        "text": "When traffic is stopped"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The law applies even when you are stopped in traffic or at a red light."
+  },
+  {
+    "id": 143,
+    "category": "rules",
+    "question": "What do flashing blue lights on a snow plow warn you of?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A road closed to all traffic"
+      },
+      {
+        "id": 2,
+        "text": "A wide, slow-moving vehicle"
+      },
+      {
+        "id": 3,
+        "text": "A police chase"
+      },
+      {
+        "id": 4,
+        "text": "A vehicle you should pass quickly"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Never pass between plows that are staggered across a freeway."
+  },
+  {
+    "id": 144,
+    "category": "rules",
+    "question": "When must your headlights be on?",
+    "options": [
+      {
+        "id": 1,
+        "text": "From sunset to midnight"
+      },
+      {
+        "id": 2,
+        "text": "Only on roads without street lights"
+      },
+      {
+        "id": 3,
+        "text": "Only when it is completely dark"
+      },
+      {
+        "id": 4,
+        "text": "From half an hour before sunset to half an hour after sunrise, and in poor light"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You also need them whenever fog, snow, rain or poor light keeps you from clearly seeing people or vehicles less than 150 metres away."
+  },
+  {
+    "id": 145,
+    "category": "rules",
+    "question": "When following another vehicle at night, when must you use low beams?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only if the driver ahead signals you"
+      },
+      {
+        "id": 2,
+        "text": "Only on city streets"
+      },
+      {
+        "id": 3,
+        "text": "When you are less than 10 metres behind it"
+      },
+      {
+        "id": 4,
+        "text": "When you are less than 60 metres behind it"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Use low beams within 60 metres of a vehicle ahead, unless you are passing it, and within 150 metres of an oncoming one."
+  },
+  {
+    "id": 146,
+    "category": "rules",
+    "question": "What does overdriving your headlights mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Your headlights are aimed too high"
+      },
+      {
+        "id": 2,
+        "text": "You need more distance to stop than you can see ahead"
+      },
+      {
+        "id": 3,
+        "text": "You are driving with one headlight"
+      },
+      {
+        "id": 4,
+        "text": "Your high beams are on in the city"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Slow down at night so that you can stop within the distance your headlights show."
+  },
+  {
+    "id": 147,
+    "category": "rules",
+    "question": "Who is responsible for making sure passengers under 16 are buckled up?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The passengers themselves"
+      },
+      {
+        "id": 2,
+        "text": "The child's parent, wherever they are"
+      },
+      {
+        "id": 3,
+        "text": "The owner of the vehicle"
+      },
+      {
+        "id": 4,
+        "text": "The driver"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Drivers can be fined and get demerit points if passengers under 16 are not properly secured."
+  },
+  {
+    "id": 148,
+    "category": "rules",
+    "question": "What must an infant weighing less than 9 kg travel in?",
+    "options": [
+      {
+        "id": 1,
+        "text": "An adult's arms"
+      },
+      {
+        "id": 2,
+        "text": "A booster seat"
+      },
+      {
+        "id": 3,
+        "text": "A rear-facing child car seat"
+      },
+      {
+        "id": 4,
+        "text": "A forward-facing child car seat"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Infants under 9 kg must be in a rear-facing seat, never in front of an active airbag."
+  },
+  {
+    "id": 149,
+    "category": "rules",
+    "question": "Which of these lets a child move from a booster seat to a seatbelt that fits properly?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turning five years old"
+      },
+      {
+        "id": 2,
+        "text": "Being 120 cm tall"
+      },
+      {
+        "id": 3,
+        "text": "Turning eight years old"
+      },
+      {
+        "id": 4,
+        "text": "Weighing 18 kg"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "A child may use a properly fitting seatbelt at age eight, at 36 kg, or at 145 cm tall. Any one of these is enough."
+  },
+  {
+    "id": 150,
+    "category": "rules",
+    "question": "Where is the safest place in a vehicle for a child under 13?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The front seat with the airbag on"
+      },
+      {
+        "id": 2,
+        "text": "The back seat"
+      },
+      {
+        "id": 3,
+        "text": "The front seat"
+      },
+      {
+        "id": 4,
+        "text": "Any seat with a window"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Children under 13 are safest in the back, away from the front airbags."
+  },
+  {
+    "id": 151,
+    "category": "rules",
+    "question": "How should you wear the lap part of a seatbelt?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Loosely over the thighs"
+      },
+      {
+        "id": 2,
+        "text": "Under one leg"
+      },
+      {
+        "id": 3,
+        "text": "Low over the hips"
+      },
+      {
+        "id": 4,
+        "text": "Across the stomach"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The lap belt goes low over the hips, and the shoulder strap goes over the shoulder, never under the arm."
+  },
+  {
+    "id": 152,
+    "category": "rules",
+    "question": "What is the only sure way to check your blind spots?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn your head and do a shoulder check"
+      },
+      {
+        "id": 2,
+        "text": "Look in the rear-view mirror"
+      },
+      {
+        "id": 3,
+        "text": "Use the side mirrors"
+      },
+      {
+        "id": 4,
+        "text": "Open your window and listen"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Mirrors show only narrow angles, so you must turn your head to look."
+  },
+  {
+    "id": 153,
+    "category": "rules",
+    "question": "How often should you check your mirrors while driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "About every minute"
+      },
+      {
+        "id": 2,
+        "text": "Only when you hear a horn"
+      },
+      {
+        "id": 3,
+        "text": "Only before turning"
+      },
+      {
+        "id": 4,
+        "text": "About every five seconds"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Check them every five seconds or so to keep track of the traffic around you."
+  },
+  {
+    "id": 154,
+    "category": "rules",
+    "question": "What should you do in a freeway acceleration lane?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Speed up to match freeway traffic, then merge"
+      },
+      {
+        "id": 2,
+        "text": "Merge right away without speeding up"
+      },
+      {
+        "id": 3,
+        "text": "Keep to 50 km/h"
+      },
+      {
+        "id": 4,
+        "text": "Stop and wait for a gap"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Signal and match the speed of freeway traffic so that you can merge smoothly."
+  },
+  {
+    "id": 155,
+    "category": "rules",
+    "question": "You miss your exit on a freeway. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop and wait for a gap to turn"
+      },
+      {
+        "id": 2,
+        "text": "Reverse along the shoulder"
+      },
+      {
+        "id": 3,
+        "text": "Take the next exit"
+      },
+      {
+        "id": 4,
+        "text": "Make a U-turn"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Never stop or reverse on a freeway. Continue to the next exit."
+  },
+  {
+    "id": 156,
+    "category": "rules",
+    "question": "When should you slow down to leave a freeway?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Once you are in the deceleration lane"
+      },
+      {
+        "id": 2,
+        "text": "Only at the end of the ramp"
+      },
+      {
+        "id": 3,
+        "text": "Before you signal"
+      },
+      {
+        "id": 4,
+        "text": "As soon as you see the exit sign"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Do not slow down in the freeway lanes. Reduce speed gradually once you are in the deceleration lane."
+  },
+  {
+    "id": 157,
+    "category": "rules",
+    "question": "Which way does traffic move in a roundabout?",
+    "options": [
+      {
+        "id": 1,
+        "text": "In either direction"
+      },
+      {
+        "id": 2,
+        "text": "Clockwise"
+      },
+      {
+        "id": 3,
+        "text": "Counter-clockwise"
+      },
+      {
+        "id": 4,
+        "text": "Straight across the centre"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Always keep to the right of the central island."
+  },
+  {
+    "id": 158,
+    "category": "rules",
+    "question": "Who has the right-of-way at a roundabout?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Traffic already in the roundabout"
+      },
+      {
+        "id": 2,
+        "text": "The largest vehicle"
+      },
+      {
+        "id": 3,
+        "text": "Traffic entering the roundabout"
+      },
+      {
+        "id": 4,
+        "text": "Traffic turning left"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Look left, yield to traffic in the roundabout and enter when there is a safe gap."
+  },
+  {
+    "id": 159,
+    "category": "rules",
+    "question": "You are in the inside lane of a roundabout and miss your exit. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Cut across the outside lane"
+      },
+      {
+        "id": 2,
+        "text": "Continue around until you reach your exit again"
+      },
+      {
+        "id": 3,
+        "text": "Stop and reverse"
+      },
+      {
+        "id": 4,
+        "text": "Stop and wait for a gap"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Do not stop or change lanes in the roundabout. Go around again."
+  },
+  {
+    "id": 160,
+    "category": "rules",
+    "question": "How far must you be able to see in both directions before making a U-turn?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least 150 metres"
+      },
+      {
+        "id": 2,
+        "text": "At least 50 metres"
+      },
+      {
+        "id": 3,
+        "text": "At least 75 metres"
+      },
+      {
+        "id": 4,
+        "text": "At least 25 metres"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "U-turns are also illegal on curves, on or near railway crossings and hilltops, and near bridges or tunnels that block your view."
+  },
+  {
+    "id": 161,
+    "category": "rules",
+    "question": "You are waiting to turn left at an intersection. How should your front wheels point?",
+    "options": [
+      {
+        "id": 1,
+        "text": "To the right"
+      },
+      {
+        "id": 2,
+        "text": "Straight ahead"
+      },
+      {
+        "id": 3,
+        "text": "It does not matter"
+      },
+      {
+        "id": 4,
+        "text": "To the left"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "If you are hit from behind with your wheels turned left, you could be pushed into oncoming traffic."
+  },
+  {
+    "id": 162,
+    "category": "rules",
+    "question": "A train is coming. How far from the nearest rail or gate must you stop?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least one metre"
+      },
+      {
+        "id": 2,
+        "text": "At least two metres"
+      },
+      {
+        "id": 3,
+        "text": "At least five metres"
+      },
+      {
+        "id": 4,
+        "text": "At least three metres"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Stop at least five metres back and wait until you are sure all trains have passed."
+  },
+  {
+    "id": 163,
+    "category": "rules",
+    "question": "A train has passed, but the crossing lights are still flashing. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Cross if you cannot hear a train"
+      },
+      {
+        "id": 2,
+        "text": "Wait until the lights stop flashing"
+      },
+      {
+        "id": 3,
+        "text": "Drive around the gate"
+      },
+      {
+        "id": 4,
+        "text": "Cross quickly"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "A second train may be coming. Wait until the lights stop and any gates are fully up."
+  },
+  {
+    "id": 164,
+    "category": "rules",
+    "question": "Your vehicle stalls on railway tracks. What should you do first?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Get everyone out and away from the tracks"
+      },
+      {
+        "id": 2,
+        "text": "Wait inside for help"
+      },
+      {
+        "id": 3,
+        "text": "Keep trying to start the engine"
+      },
+      {
+        "id": 4,
+        "text": "Push the vehicle off the tracks"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Move at least 30 metres away, then call the emergency number on the blue sign at the crossing, or 911."
+  },
+  {
+    "id": 165,
+    "category": "rules",
+    "question": "Your brakes fail. What should you try first?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Jump out of the vehicle"
+      },
+      {
+        "id": 2,
+        "text": "Turn off your headlights"
+      },
+      {
+        "id": 3,
+        "text": "Speed up to reach a hill"
+      },
+      {
+        "id": 4,
+        "text": "Pump the brake pedal"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Pumping may bring back pressure. If it does not, apply the parking brake gently but firmly."
+  },
+  {
+    "id": 166,
+    "category": "rules",
+    "question": "A tire blows out while you are driving. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Speed up to stay in control"
+      },
+      {
+        "id": 2,
+        "text": "Brake as hard as you can"
+      },
+      {
+        "id": 3,
+        "text": "Let go of the steering wheel"
+      },
+      {
+        "id": 4,
+        "text": "Ease off the gas pedal and steer firmly where you want to go"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Slow down gradually and bring the vehicle to a stop off the road."
+  },
+  {
+    "id": 167,
+    "category": "rules",
+    "question": "Your right wheels drop off the edge of the pavement. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Take your foot off the gas and steer back once you have control"
+      },
+      {
+        "id": 2,
+        "text": "Brake hard"
+      },
+      {
+        "id": 3,
+        "text": "Speed up"
+      },
+      {
+        "id": 4,
+        "text": "Turn sharply back onto the road at once"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Grip the wheel firmly and avoid heavy braking. Steer back when the vehicle is under control."
+  },
+  {
+    "id": 168,
+    "category": "rules",
+    "question": "Your gas pedal sticks and you cannot free it with your foot. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Shift into reverse"
+      },
+      {
+        "id": 2,
+        "text": "Turn on your hazard lights, shift to neutral and stop safely"
+      },
+      {
+        "id": 3,
+        "text": "Turn off your headlights"
+      },
+      {
+        "id": 4,
+        "text": "Reach down and pull it up by hand"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Never reach down with your hands while the vehicle is moving."
+  },
+  {
+    "id": 169,
+    "category": "rules",
+    "question": "When must you report a collision to the police?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When someone is hurt or damage is more than $5,000"
+      },
+      {
+        "id": 2,
+        "text": "Only when a vehicle is towed"
+      },
+      {
+        "id": 3,
+        "text": "Only when the other driver asks"
+      },
+      {
+        "id": 4,
+        "text": "Only when someone is killed"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "By law, you must report any collision with injuries, or with damage of more than $5,000 to vehicles or property."
+  },
+  {
+    "id": 170,
+    "category": "rules",
+    "question": "What should you do with an injured person at a collision if there is no danger of fire?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Help them walk around"
+      },
+      {
+        "id": 2,
+        "text": "Drive them to a hospital"
+      },
+      {
+        "id": 3,
+        "text": "Move them to your vehicle"
+      },
+      {
+        "id": 4,
+        "text": "Leave them where they are until medical help arrives"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Moving an injured person can make injuries worse. Stay with them and keep them warm."
+  },
+  {
+    "id": 171,
+    "category": "rules",
+    "question": "What is hydroplaning?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Brakes locking on dry pavement"
+      },
+      {
+        "id": 2,
+        "text": "Water leaking into the engine"
+      },
+      {
+        "id": 3,
+        "text": "Tires riding on top of water and losing contact with the road"
+      },
+      {
+        "id": 4,
+        "text": "Steam building up on the windshield"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Slow down on wet roads and keep good tread on your tires."
+  },
+  {
+    "id": 172,
+    "category": "rules",
+    "question": "Which parts of a road usually freeze first?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Parking lots"
+      },
+      {
+        "id": 2,
+        "text": "Straight sections in the sun"
+      },
+      {
+        "id": 3,
+        "text": "Bridges, overpasses and shaded areas"
+      },
+      {
+        "id": 4,
+        "text": "Busy intersections"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Watch for black ice in these places when the temperature drops below freezing."
+  },
+  {
+    "id": 173,
+    "category": "rules",
+    "question": "When should you not use cruise control?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When the speed limit is 80 km/h"
+      },
+      {
+        "id": 2,
+        "text": "On wet, icy or slippery roads"
+      },
+      {
+        "id": 3,
+        "text": "On a dry, open highway"
+      },
+      {
+        "id": 4,
+        "text": "In light traffic on a clear day"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Avoid it in bad conditions, in heavy traffic and when you are tired."
+  },
+  {
+    "id": 174,
+    "category": "rules",
+    "question": "You are stuck in your vehicle in a severe snowstorm. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stay with the vehicle and open a window slightly"
+      },
+      {
+        "id": 2,
+        "text": "Keep the engine running with all windows closed"
+      },
+      {
+        "id": 3,
+        "text": "Walk to find help"
+      },
+      {
+        "id": 4,
+        "text": "Fall asleep with the engine running"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Stay for warmth and safety, let in fresh air, run the engine sparingly and use your emergency flashers."
+  },
+  {
+    "id": 175,
+    "category": "rules",
+    "question": "You have anti-lock brakes and need to stop in an emergency. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Tap the pedal lightly"
+      },
+      {
+        "id": 2,
+        "text": "Press the brake pedal hard and keep pressing"
+      },
+      {
+        "id": 3,
+        "text": "Use only the parking brake"
+      },
+      {
+        "id": 4,
+        "text": "Pump the brake pedal"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The system controls the wheels for you. The pedal may pulse, which is normal."
+  },
+  {
+    "id": 176,
+    "category": "rules",
+    "question": "Your eyes keep closing while you are driving. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn up the radio"
+      },
+      {
+        "id": 2,
+        "text": "Drive faster to get home sooner"
+      },
+      {
+        "id": 3,
+        "text": "Stop in a safe place and take a nap"
+      },
+      {
+        "id": 4,
+        "text": "Open the window and keep driving"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Nothing replaces sleep. Caffeine, music and fresh air do not keep a tired driver safe."
+  },
+  {
+    "id": 177,
+    "category": "rules",
+    "question": "Another driver is threatening you on the road. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stay in your vehicle, lock the doors and call police"
+      },
+      {
+        "id": 2,
+        "text": "Block their vehicle"
+      },
+      {
+        "id": 3,
+        "text": "Follow them home"
+      },
+      {
+        "id": 4,
+        "text": "Get out and talk to them"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "If you think you are being followed, drive to a police station or a busy public place, not home."
+  },
+  {
+    "id": 178,
+    "category": "rules",
+    "question": "How many demerit points are given for following too closely?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Two"
+      },
+      {
+        "id": 2,
+        "text": "Three"
+      },
+      {
+        "id": 3,
+        "text": "Six"
+      },
+      {
+        "id": 4,
+        "text": "Four"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Following too closely is a four-point offence."
+  },
+  {
+    "id": 179,
+    "category": "rules",
+    "question": "How many demerit points are given for careless driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Six"
+      },
+      {
+        "id": 2,
+        "text": "Three"
+      },
+      {
+        "id": 3,
+        "text": "Four"
+      },
+      {
+        "id": 4,
+        "text": "Two"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Careless driving carries six points and other tough penalties."
+  },
+  {
+    "id": 180,
+    "category": "rules",
+    "question": "How many demerit points are given for not wearing your seatbelt as a driver?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Three"
+      },
+      {
+        "id": 2,
+        "text": "Four"
+      },
+      {
+        "id": 3,
+        "text": "None"
+      },
+      {
+        "id": 4,
+        "text": "Two"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "A driver who does not wear a seatbelt can be fined and gets two points."
+  },
+  {
+    "id": 181,
+    "category": "rules",
+    "question": "How many demerit points lead to a 30-day suspension for a fully licensed driver?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Six"
+      },
+      {
+        "id": 2,
+        "text": "Fifteen"
+      },
+      {
+        "id": 3,
+        "text": "Twelve"
+      },
+      {
+        "id": 4,
+        "text": "Nine"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "A fully licensed driver is suspended for 30 days at 15 points."
+  },
+  {
+    "id": 182,
+    "category": "rules",
+    "question": "When may you drive if your licence is suspended?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only to work"
+      },
+      {
+        "id": 2,
+        "text": "Only in an emergency"
+      },
+      {
+        "id": 3,
+        "text": "Only with a licensed driver beside you"
+      },
+      {
+        "id": 4,
+        "text": "Never"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You may not drive under any circumstances while your licence is suspended."
+  },
+  {
+    "id": 183,
+    "category": "rules",
+    "question": "What happens if you refuse to give a breath sample when police demand one?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You get a warning letter"
+      },
+      {
+        "id": 2,
+        "text": "Nothing, because the test is optional"
+      },
+      {
+        "id": 3,
+        "text": "You must come back the next day"
+      },
+      {
+        "id": 4,
+        "text": "Your licence is suspended right away and you can be criminally charged"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Refusing brings an immediate 90-day suspension and a charge under the Criminal Code."
+  },
+  {
+    "id": 184,
+    "category": "rules",
+    "question": "A fully licensed driver over 21 is caught with a blood-alcohol level of 0.05 to 0.08 for the first time. How long is the suspension?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Three days"
+      },
+      {
+        "id": 2,
+        "text": "30 days"
+      },
+      {
+        "id": 3,
+        "text": "Seven days"
+      },
+      {
+        "id": 4,
+        "text": "24 hours"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "This is the warn range. A second occurrence brings a seven-day suspension."
+  },
+  {
+    "id": 185,
+    "category": "rules",
+    "question": "What must every vehicle registered in Ontario have?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A spare set of plates"
+      },
+      {
+        "id": 2,
+        "text": "Winter tires all year"
+      },
+      {
+        "id": 3,
+        "text": "Insurance"
+      },
+      {
+        "id": 4,
+        "text": "A dashboard camera"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Automobile insurance is compulsory, and you must show proof of it to register a vehicle."
+  },
+  {
+    "id": 186,
+    "category": "rules",
+    "question": "When may you lend your driver's licence to someone else?",
+    "options": [
+      {
+        "id": 1,
+        "text": "If they have lost theirs"
+      },
+      {
+        "id": 2,
+        "text": "In an emergency"
+      },
+      {
+        "id": 3,
+        "text": "Never"
+      },
+      {
+        "id": 4,
+        "text": "If they are a family member"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "It is illegal to lend your licence or let anyone else use it."
+  },
+  {
+    "id": 187,
+    "category": "rules",
+    "question": "What does a white vertical bar on a traffic signal mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only pedestrians may cross"
+      },
+      {
+        "id": 2,
+        "text": "The lights are being repaired"
+      },
+      {
+        "id": 3,
+        "text": "All vehicles may turn left"
+      },
+      {
+        "id": 4,
+        "text": "Public transit vehicles may go and other traffic must yield"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "This is a transit priority signal. Conflicting traffic faces a red light."
+  },
+  {
+    "id": 188,
+    "category": "rules",
+    "question": "What does a bike box painted at an intersection mean for drivers?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop inside the box at a red light"
+      },
+      {
+        "id": 2,
+        "text": "Stop behind the box at a red light"
+      },
+      {
+        "id": 3,
+        "text": "Park in the box when it is empty"
+      },
+      {
+        "id": 4,
+        "text": "Use the box to turn right"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Bike boxes give cyclists space in front of stopped vehicles."
+  },
+  {
+    "id": 189,
+    "category": "rules",
+    "question": "A truck ahead signals right but swings left first. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pass it quickly on the right"
+      },
+      {
+        "id": 2,
+        "text": "Stay well back until it has finished turning"
+      },
+      {
+        "id": 3,
+        "text": "Sound your horn and pass"
+      },
+      {
+        "id": 4,
+        "text": "Pull up beside it"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Large vehicles make wide turns. A driver who moves into the open space can be squeezed against the curb."
+  },
+  {
+    "id": 190,
+    "category": "rules",
+    "question": "How can you tell that a truck driver probably cannot see you?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The truck's lights are on"
+      },
+      {
+        "id": 2,
+        "text": "The truck is in the right lane"
+      },
+      {
+        "id": 3,
+        "text": "The truck is signalling"
+      },
+      {
+        "id": 4,
+        "text": "You cannot see the driver's face in the side mirror"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Large vehicles have big blind spots on both sides and directly behind."
+  },
+  {
+    "id": 191,
+    "category": "rules",
+    "question": "A car is trying to pass you. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop on the road"
+      },
+      {
+        "id": 2,
+        "text": "Move right in your lane and be ready to slow down"
+      },
+      {
+        "id": 3,
+        "text": "Speed up"
+      },
+      {
+        "id": 4,
+        "text": "Move toward the centre line"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Speeding up while being passed is unlawful and dangerous."
+  },
+  {
+    "id": 192,
+    "category": "rules",
+    "question": "You must drive with your headlights on in heavy snow. Which beams should you use?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Parking lights only"
+      },
+      {
+        "id": 2,
+        "text": "Low beams"
+      },
+      {
+        "id": 3,
+        "text": "High beams"
+      },
+      {
+        "id": 4,
+        "text": "Interior lights"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "High beams reflect off the snow and make it harder to see."
+  },
+  {
+    "id": 193,
+    "category": "rules",
+    "question": "How old must you be to get a G1 licence?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least 18"
+      },
+      {
+        "id": 2,
+        "text": "At least 14"
+      },
+      {
+        "id": 3,
+        "text": "At least 16"
+      },
+      {
+        "id": 4,
+        "text": "At least 15"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "You must also pass a vision test and a knowledge test."
+  },
+  {
+    "id": 194,
+    "category": "rules",
+    "question": "What is the shortest time it takes to go from a G1 to a full G licence?",
+    "options": [
+      {
+        "id": 1,
+        "text": "36 months"
+      },
+      {
+        "id": 2,
+        "text": "20 months"
+      },
+      {
+        "id": 3,
+        "text": "8 months"
+      },
+      {
+        "id": 4,
+        "text": "12 months"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "That is eight months at G1 with an approved course, plus 12 months at G2."
+  },
+  {
+    "id": 195,
+    "category": "rules",
+    "question": "You move to Ontario with a valid licence from another province. How long may you keep using it?",
+    "options": [
+      {
+        "id": 1,
+        "text": "60 days"
+      },
+      {
+        "id": 2,
+        "text": "10 days"
+      },
+      {
+        "id": 3,
+        "text": "One year"
+      },
+      {
+        "id": 4,
+        "text": "30 days"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "After 60 days, you need an Ontario licence."
+  },
+  {
+    "id": 196,
+    "category": "rules",
+    "question": "A G2 driver aged 19 or under has had the licence for four months. How many passengers aged 19 or under may they carry after midnight?",
+    "options": [
+      {
+        "id": 1,
+        "text": "As many as there are seatbelts"
+      },
+      {
+        "id": 2,
+        "text": "One"
+      },
+      {
+        "id": 3,
+        "text": "Three"
+      },
+      {
+        "id": 4,
+        "text": "None"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The limit is one for the first six months, then three. It applies from midnight to 5 a.m., and immediate family members do not count."
+  },
+  {
+    "id": 197,
+    "category": "rules",
+    "question": "What must every person riding with a G1 or G2 driver have?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A driver's licence"
+      },
+      {
+        "id": 2,
+        "text": "A working seatbelt"
+      },
+      {
+        "id": 3,
+        "text": "Written permission from a parent"
+      },
+      {
+        "id": 4,
+        "text": "A first-aid kit"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Novice drivers may carry only as many people as there are working seatbelts."
+  },
+  {
+    "id": 198,
+    "category": "rules",
+    "question": "A G1 driver breaks one of the graduated licensing rules. How long is the first suspension?",
+    "options": [
+      {
+        "id": 1,
+        "text": "30 days"
+      },
+      {
+        "id": 2,
+        "text": "Seven days"
+      },
+      {
+        "id": 3,
+        "text": "One year"
+      },
+      {
+        "id": 4,
+        "text": "24 hours"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Penalties become more severe with each repeat violation."
+  },
+  {
+    "id": 199,
+    "category": "rules",
+    "question": "Which drivers must have a blood-alcohol level of zero?",
+    "options": [
+      {
+        "id": 1,
+        "text": "All novice drivers and everyone aged 21 or under"
+      },
+      {
+        "id": 2,
+        "text": "Only G1 drivers"
+      },
+      {
+        "id": 3,
+        "text": "Only drivers of large trucks"
+      },
+      {
+        "id": 4,
+        "text": "Only drivers under 18"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The rule covers G1 and G2 drivers of any age, and all drivers 21 and under."
+  },
+  {
+    "id": 200,
+    "category": "rules",
+    "question": "How long is the licence suspension for a first Criminal Code driving conviction, such as impaired driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Six months"
+      },
+      {
+        "id": 2,
+        "text": "One year"
+      },
+      {
+        "id": 3,
+        "text": "90 days"
+      },
+      {
+        "id": 4,
+        "text": "30 days"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Later convictions bring much longer suspensions, up to a lifetime ban."
+  },
+  {
+    "id": 201,
+    "category": "rules",
+    "question": "Can you be charged with impaired driving if your vehicle is not moving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only if there is a collision"
+      },
+      {
+        "id": 2,
+        "text": "No, the vehicle must be moving"
+      },
+      {
+        "id": 3,
+        "text": "Yes, if you are impaired behind the wheel"
+      },
+      {
+        "id": 4,
+        "text": "Only on a freeway"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "You can be charged even if you have not started to drive."
+  },
+  {
+    "id": 202,
+    "category": "rules",
+    "question": "What should you do before driving after taking cold or allergy medicine?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Drink coffee first"
+      },
+      {
+        "id": 2,
+        "text": "Drive only on side streets"
+      },
+      {
+        "id": 3,
+        "text": "Nothing, because it needs no prescription"
+      },
+      {
+        "id": 4,
+        "text": "Check the label and ask a doctor or pharmacist about side effects"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Some over-the-counter medicines cause drowsiness, dizziness or blurred vision."
+  },
+  {
+    "id": 203,
+    "category": "rules",
+    "question": "How many demerit points are given for using a hand-held phone while driving, for a fully licensed driver?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Two"
+      },
+      {
+        "id": 2,
+        "text": "One"
+      },
+      {
+        "id": 3,
+        "text": "Three"
+      },
+      {
+        "id": 4,
+        "text": "None"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Using a hand-held device is a three-point offence, and there are also fines and suspensions."
+  },
+  {
+    "id": 204,
+    "category": "rules",
+    "question": "How many demerit points are given for failing to stop for police?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Four"
+      },
+      {
+        "id": 2,
+        "text": "Three"
+      },
+      {
+        "id": 3,
+        "text": "Two"
+      },
+      {
+        "id": 4,
+        "text": "Seven"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "It also brings a suspension of at least five years."
+  },
+  {
+    "id": 205,
+    "category": "rules",
+    "question": "What must you do when a police officer signals you to pull over?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Drive home and call the police"
+      },
+      {
+        "id": 2,
+        "text": "Slow down and turn on your hazard lights"
+      },
+      {
+        "id": 3,
+        "text": "Pull over to the right as far as is safe and stop"
+      },
+      {
+        "id": 4,
+        "text": "Stop in your lane"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Stay in your vehicle and wait for the officer."
+  },
+  {
+    "id": 206,
+    "category": "rules",
+    "question": "Which documents must you hand to a police officer who asks?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only your driver's licence"
+      },
+      {
+        "id": 2,
+        "text": "Any photo identification"
+      },
+      {
+        "id": 3,
+        "text": "Passport and birth certificate"
+      },
+      {
+        "id": 4,
+        "text": "Driver's licence, vehicle permit and proof of insurance"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You must show them right away. There is no 24-hour grace period."
+  },
+  {
+    "id": 207,
+    "category": "rules",
+    "question": "How should you turn your front wheels when parking uphill where there is no curb?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It does not matter"
+      },
+      {
+        "id": 2,
+        "text": "To the right"
+      },
+      {
+        "id": 3,
+        "text": "Straight ahead"
+      },
+      {
+        "id": 4,
+        "text": "To the left"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "If the vehicle rolls, it will go off the road instead of into traffic."
+  },
+  {
+    "id": 208,
+    "category": "rules",
+    "question": "How far from an intersection without traffic lights must you park?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least one metre"
+      },
+      {
+        "id": 2,
+        "text": "At least three metres"
+      },
+      {
+        "id": 3,
+        "text": "At least nine metres"
+      },
+      {
+        "id": 4,
+        "text": "At least five metres"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The distance is nine metres, or 15 metres if there are traffic lights."
+  },
+  {
+    "id": 209,
+    "category": "rules",
+    "question": "How far from the nearest rail of a level railway crossing must you park?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least three metres"
+      },
+      {
+        "id": 2,
+        "text": "At least nine metres"
+      },
+      {
+        "id": 3,
+        "text": "At least five metres"
+      },
+      {
+        "id": 4,
+        "text": "At least 15 metres"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Do not park within 15 metres of the nearest rail."
+  },
+  {
+    "id": 210,
+    "category": "rules",
+    "question": "How far must you have a clear view in both directions where you park on a road?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At least 30 metres"
+      },
+      {
+        "id": 2,
+        "text": "At least 125 metres"
+      },
+      {
+        "id": 3,
+        "text": "At least 15 metres"
+      },
+      {
+        "id": 4,
+        "text": "At least 60 metres"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Never park on a curve or hill where you cannot see at least 125 metres both ways."
+  },
+  {
+    "id": 211,
+    "category": "rules",
+    "question": "What should you do before opening your door beside traffic?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn on your high beams"
+      },
+      {
+        "id": 2,
+        "text": "Open it quickly"
+      },
+      {
+        "id": 3,
+        "text": "Check for vehicles and cyclists"
+      },
+      {
+        "id": 4,
+        "text": "Sound your horn"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Reaching across with your right hand makes you turn and look over your shoulder."
+  },
+  {
+    "id": 212,
+    "category": "rules",
+    "question": "What is the right order for a safe lane change?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Signal, brake, then move over quickly"
+      },
+      {
+        "id": 2,
+        "text": "Check your blind spot after you move over"
+      },
+      {
+        "id": 3,
+        "text": "Move over, then signal"
+      },
+      {
+        "id": 4,
+        "text": "Check mirrors and blind spot, signal, check again, then move over gradually"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Keep the same speed or speed up gently as you move over."
+  },
+  {
+    "id": 213,
+    "category": "rules",
+    "question": "When may you pass another vehicle on the right?",
+    "options": [
+      {
+        "id": 1,
+        "text": "On any two-lane road"
+      },
+      {
+        "id": 2,
+        "text": "Never"
+      },
+      {
+        "id": 3,
+        "text": "Whenever the shoulder is wide"
+      },
+      {
+        "id": 4,
+        "text": "On a multi-lane or one-way road, or when it is turning left"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Passing on the right is more dangerous than on the left, so check carefully."
+  },
+  {
+    "id": 214,
+    "category": "rules",
+    "question": "On which side do you normally pass a streetcar on a two-way road?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You may never pass one"
+      },
+      {
+        "id": 2,
+        "text": "Either side"
+      },
+      {
+        "id": 3,
+        "text": "The right"
+      },
+      {
+        "id": 4,
+        "text": "The left"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Pass on the right unless you are on a one-way road."
+  },
+  {
+    "id": 215,
+    "category": "rules",
+    "question": "When may you pass a moving snow plow?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When its blue lights are flashing"
+      },
+      {
+        "id": 2,
+        "text": "When you have winter tires"
+      },
+      {
+        "id": 3,
+        "text": "Never"
+      },
+      {
+        "id": 4,
+        "text": "On the right shoulder"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Plows are wide and throw up snow, so stay well behind them."
+  },
+  {
+    "id": 216,
+    "category": "rules",
+    "question": "Where must you not pass because you cannot see oncoming traffic?",
+    "options": [
+      {
+        "id": 1,
+        "text": "On a road with broken lines"
+      },
+      {
+        "id": 2,
+        "text": "In a passing lane"
+      },
+      {
+        "id": 3,
+        "text": "On a straight, level road"
+      },
+      {
+        "id": 4,
+        "text": "Near the top of a hill or on a curve"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Pass only when you can see enough clear road ahead."
+  },
+  {
+    "id": 217,
+    "category": "rules",
+    "question": "When may you drive back into your lane after passing a vehicle?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When you can see its whole front in your inside mirror"
+      },
+      {
+        "id": 2,
+        "text": "When its driver waves"
+      },
+      {
+        "id": 3,
+        "text": "As soon as your rear bumper passes it"
+      },
+      {
+        "id": 4,
+        "text": "After counting to one"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Signal first, and do not cut in front of the vehicle."
+  },
+  {
+    "id": 218,
+    "category": "rules",
+    "question": "How much of the lane does a motorcycle have the right to use?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The full lane"
+      },
+      {
+        "id": 2,
+        "text": "The left half"
+      },
+      {
+        "id": 3,
+        "text": "The right half"
+      },
+      {
+        "id": 4,
+        "text": "Only the edge"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Treat a motorcycle like any other vehicle, and change lanes to pass it."
+  },
+  {
+    "id": 219,
+    "category": "rules",
+    "question": "You approach a horse-drawn vehicle. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Sound your horn to warn the horse"
+      },
+      {
+        "id": 2,
+        "text": "Pass closely and quickly"
+      },
+      {
+        "id": 3,
+        "text": "Slow down and leave plenty of space when passing"
+      },
+      {
+        "id": 4,
+        "text": "Flash your high beams"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Passing too close or making noise can startle the horse."
+  },
+  {
+    "id": 220,
+    "category": "rules",
+    "question": "What must you do when approaching a stopped emergency vehicle with its lights flashing?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Sound your horn as you pass"
+      },
+      {
+        "id": 2,
+        "text": "Stop beside it"
+      },
+      {
+        "id": 3,
+        "text": "Keep your speed and stay in your lane"
+      },
+      {
+        "id": 4,
+        "text": "Slow down, and move over a lane if you can do so safely"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "The rule also covers tow trucks with flashing amber lights."
+  },
+  {
+    "id": 221,
+    "category": "rules",
+    "question": "A private vehicle behind you shows a flashing green light. Who is probably driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A road work crew"
+      },
+      {
+        "id": 2,
+        "text": "A tow truck driver"
+      },
+      {
+        "id": 3,
+        "text": "A volunteer firefighter or medical responder"
+      },
+      {
+        "id": 4,
+        "text": "A police officer"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Yield so that they can reach the emergency quickly."
+  },
+  {
+    "id": 222,
+    "category": "rules",
+    "question": "A school crossing guard is in the road. When may you drive on?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When the children pass your lane"
+      },
+      {
+        "id": 2,
+        "text": "When no one is in front of your vehicle"
+      },
+      {
+        "id": 3,
+        "text": "When the guard and everyone crossing are off the road"
+      },
+      {
+        "id": 4,
+        "text": "When the guard turns away"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Stop and wait until everyone, including the guard, is safely on the sidewalk."
+  },
+  {
+    "id": 223,
+    "category": "rules",
+    "question": "What does a flashing or steady hand on a pedestrian signal mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Cross with care"
+      },
+      {
+        "id": 2,
+        "text": "Cross quickly"
+      },
+      {
+        "id": 3,
+        "text": "Wait for a crossing guard"
+      },
+      {
+        "id": 4,
+        "text": "Do not start crossing"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "People already crossing should finish, and they still have the right-of-way."
+  },
+  {
+    "id": 224,
+    "category": "rules",
+    "question": "The light turns green while people are still crossing in front of you. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Drive around them"
+      },
+      {
+        "id": 2,
+        "text": "Move forward slowly"
+      },
+      {
+        "id": 3,
+        "text": "Sound your horn"
+      },
+      {
+        "id": 4,
+        "text": "Wait until they have finished crossing"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Pedestrians who have started crossing have the right-of-way."
+  },
+  {
+    "id": 225,
+    "category": "rules",
+    "question": "What do white lines on the road separate?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Traffic going in the same direction"
+      },
+      {
+        "id": 2,
+        "text": "Cars and bicycles only"
+      },
+      {
+        "id": 3,
+        "text": "The road and private property"
+      },
+      {
+        "id": 4,
+        "text": "Traffic going in opposite directions"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "White lines divide lanes going the same way. Yellow lines divide opposite directions."
+  },
+  {
+    "id": 226,
+    "category": "rules",
+    "question": "What does a broken line on the left side of your lane mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The road is ending"
+      },
+      {
+        "id": 2,
+        "text": "You may never pass"
+      },
+      {
+        "id": 3,
+        "text": "You may pass if the way is clear"
+      },
+      {
+        "id": 4,
+        "text": "The lane is for turning only"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Make sure there is enough space to finish the pass safely."
+  },
+  {
+    "id": 227,
+    "category": "rules",
+    "question": "What do wide, closely spaced broken lines on your left usually mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Bicycles only"
+      },
+      {
+        "id": 2,
+        "text": "A railway crossing is ahead"
+      },
+      {
+        "id": 3,
+        "text": "You may park there"
+      },
+      {
+        "id": 4,
+        "text": "Your lane is ending or exiting"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Change lanes if you want to continue in the same direction."
+  },
+  {
+    "id": 228,
+    "category": "rules",
+    "question": "Who may use the carpool (HOV) lane on a provincial highway?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Any vehicle that wants to pass"
+      },
+      {
+        "id": 2,
+        "text": "Large trucks"
+      },
+      {
+        "id": 3,
+        "text": "Vehicles carrying at least two people"
+      },
+      {
+        "id": 4,
+        "text": "Any vehicle outside rush hour"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Buses, taxis, motorcycles, emergency vehicles and green-plate vehicles may also use it."
+  },
+  {
+    "id": 229,
+    "category": "rules",
+    "question": "Where may you move into or out of an HOV lane?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Only at the marked entry and exit zones"
+      },
+      {
+        "id": 2,
+        "text": "Only at the end of the highway"
+      },
+      {
+        "id": 3,
+        "text": "Across the striped buffer"
+      },
+      {
+        "id": 4,
+        "text": "Anywhere, if you signal"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Crossing the striped buffer is illegal and unsafe."
+  },
+  {
+    "id": 230,
+    "category": "rules",
+    "question": "Your vehicle has trouble on a freeway. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Raise the hood and stand in front of it"
+      },
+      {
+        "id": 2,
+        "text": "Stop in your lane"
+      },
+      {
+        "id": 3,
+        "text": "Turn on your hazard lights and pull onto the nearest shoulder"
+      },
+      {
+        "id": 4,
+        "text": "Reverse to the last exit"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Then stay inside with the doors locked and call for help."
+  },
+  {
+    "id": 231,
+    "category": "rules",
+    "question": "Your headlights go out while driving at night. What should you do first?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn off your engine"
+      },
+      {
+        "id": 2,
+        "text": "Check the headlight switch"
+      },
+      {
+        "id": 3,
+        "text": "Follow another car closely"
+      },
+      {
+        "id": 4,
+        "text": "Speed up to get home"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "If they stay out, turn on your hazard lights, stop off the road and call for help."
+  },
+  {
+    "id": 232,
+    "category": "rules",
+    "question": "An oncoming vehicle's bright headlights are dazzling you at night. Where should you look?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Ahead and slightly to the right"
+      },
+      {
+        "id": 2,
+        "text": "Down at the dashboard"
+      },
+      {
+        "id": 3,
+        "text": "Directly at the lights"
+      },
+      {
+        "id": 4,
+        "text": "To the left"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Looking slightly right keeps you in your lane without staring into the lights."
+  },
+  {
+    "id": 233,
+    "category": "rules",
+    "question": "What should you do after driving through deep water?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Test your brakes when it is safe"
+      },
+      {
+        "id": 2,
+        "text": "Speed up to dry the engine"
+      },
+      {
+        "id": 3,
+        "text": "Turn off your headlights"
+      },
+      {
+        "id": 4,
+        "text": "Let some air out of your tires"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Wet brakes may not work well. Braking firmly when it is safe helps dry them."
+  },
+  {
+    "id": 234,
+    "category": "rules",
+    "question": "How should you go down a long, steep hill?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Shift to a lower gear before you start down"
+      },
+      {
+        "id": 2,
+        "text": "Keep your foot off all the pedals"
+      },
+      {
+        "id": 3,
+        "text": "Turn off the engine"
+      },
+      {
+        "id": 4,
+        "text": "Shift to neutral"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "A lower gear helps control your speed, so you need less braking."
+  },
+  {
+    "id": 235,
+    "category": "rules",
+    "question": "A large animal is standing on the road ahead. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Turn off your headlights"
+      },
+      {
+        "id": 2,
+        "text": "Slow down, sound your horn and be ready to stop"
+      },
+      {
+        "id": 3,
+        "text": "Drive around it quickly"
+      },
+      {
+        "id": 4,
+        "text": "Get out and chase it away"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Animals are unpredictable, so do not try to drive around it."
+  },
+  {
+    "id": 236,
+    "category": "rules",
+    "question": "When you double your speed, what happens to your braking distance?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It stays the same"
+      },
+      {
+        "id": 2,
+        "text": "It becomes twice as long"
+      },
+      {
+        "id": 3,
+        "text": "It becomes half as long"
+      },
+      {
+        "id": 4,
+        "text": "It becomes about four times longer"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Braking distance grows much faster than speed, so small increases matter."
+  },
+  {
+    "id": 237,
+    "category": "rules",
+    "question": "How far ahead should you look when driving on a freeway?",
+    "options": [
+      {
+        "id": 1,
+        "text": "15 to 20 seconds ahead"
+      },
+      {
+        "id": 2,
+        "text": "About five seconds ahead"
+      },
+      {
+        "id": 3,
+        "text": "One to two seconds ahead"
+      },
+      {
+        "id": 4,
+        "text": "Only at the vehicle in front"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Looking well ahead gives you time to react at higher speeds."
+  },
+  {
+    "id": 238,
+    "category": "rules",
+    "question": "When does the law let you reverse on a divided highway with a limit over 80 km/h?",
+    "options": [
+      {
+        "id": 1,
+        "text": "On the shoulder"
+      },
+      {
+        "id": 2,
+        "text": "When you miss an exit"
+      },
+      {
+        "id": 3,
+        "text": "Only to help someone in trouble"
+      },
+      {
+        "id": 4,
+        "text": "When traffic is light"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Reversing there is otherwise illegal, including on the shoulder."
+  },
+  {
+    "id": 239,
+    "category": "rules",
+    "question": "What must you do with your licence plates when you sell your vehicle in Ontario?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Throw them away on the road"
+      },
+      {
+        "id": 2,
+        "text": "Give them to the police"
+      },
+      {
+        "id": 3,
+        "text": "Leave them for the buyer"
+      },
+      {
+        "id": 4,
+        "text": "Remove them, because they belong to you"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Plates stay with the owner, not the vehicle."
+  },
+  {
+    "id": 240,
+    "category": "rules",
+    "question": "Where may passengers ride while you are driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Inside the vehicle, buckled in"
+      },
+      {
+        "id": 2,
+        "text": "In the back of a pickup truck"
+      },
+      {
+        "id": 3,
+        "text": "Anywhere, at low speed"
+      },
+      {
+        "id": 4,
+        "text": "In a trailer you are towing"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "It is not safe to ride outside a vehicle or in a towed trailer."
+  },
+  {
+    "id": 241,
+    "category": "rules",
+    "question": "Why should you never use a lap belt alone with a booster seat?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Lap belts are illegal in Ontario"
+      },
+      {
+        "id": 2,
+        "text": "It is only allowed for infants"
+      },
+      {
+        "id": 3,
+        "text": "A booster needs both a lap and a shoulder belt to protect the child"
+      },
+      {
+        "id": 4,
+        "text": "It makes the seat too low"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "A booster seat works only with a lap and shoulder belt combination."
+  },
+  {
+    "id": 242,
+    "category": "rules",
+    "question": "What should you check first when deciding whether to make a U-turn?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Whether the road is wide enough"
+      },
+      {
+        "id": 2,
+        "text": "Whether other drivers are watching"
+      },
+      {
+        "id": 3,
+        "text": "How high the curb is"
+      },
+      {
+        "id": 4,
+        "text": "Whether it is legal there"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Look for signs that forbid it, then make sure you can see well in both directions."
+  },
+  {
+    "id": 243,
+    "category": "rules",
+    "question": "Why is it more dangerous to drive at the speed limit at night than during the day?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Other vehicles are wider at night"
+      },
+      {
+        "id": 2,
+        "text": "Your brakes are weaker at night"
+      },
+      {
+        "id": 3,
+        "text": "The speed limit is lower at night"
+      },
+      {
+        "id": 4,
+        "text": "You cannot see as far ahead"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Slow down so that you can stop within the distance you can see."
+  },
+  {
+    "id": 244,
+    "category": "rules",
+    "question": "What speed is safe in any conditions?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Always the posted limit"
+      },
+      {
+        "id": 2,
+        "text": "10 km/h over the limit"
+      },
+      {
+        "id": 3,
+        "text": "One that lets you stop within a safe distance"
+      },
+      {
+        "id": 4,
+        "text": "The speed of the fastest vehicle"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Conditions change, so choose a speed that always leaves you room to stop."
+  },
+  {
+    "id": 245,
+    "category": "rules",
+    "question": "What are the three main ideas behind defensive driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Speed, power and control"
+      },
+      {
+        "id": 2,
+        "text": "Brakes, tires and lights"
+      },
+      {
+        "id": 3,
+        "text": "Horn, mirrors and radio"
+      },
+      {
+        "id": 4,
+        "text": "Visibility, space and communication"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "See and be seen, keep space around your vehicle, and let others know what you plan to do."
+  },
+  {
+    "id": 246,
+    "category": "rules",
+    "question": "Where should you place your hands on the steering wheel?",
+    "options": [
+      {
+        "id": 1,
+        "text": "At nine o'clock and three o'clock"
+      },
+      {
+        "id": 2,
+        "text": "Both at twelve o'clock"
+      },
+      {
+        "id": 3,
+        "text": "One hand at six o'clock"
+      },
+      {
+        "id": 4,
+        "text": "At twelve o'clock and six o'clock"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "This position gives you smooth, precise control."
+  },
+  {
+    "id": 247,
+    "category": "rules",
+    "question": "How high should your headrest be?",
+    "options": [
+      {
+        "id": 1,
+        "text": "With its middle directly behind the back of your head"
+      },
+      {
+        "id": 2,
+        "text": "Below your neck"
+      },
+      {
+        "id": 3,
+        "text": "Level with your shoulders"
+      },
+      {
+        "id": 4,
+        "text": "As low as it goes"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The right height helps protect you in a collision."
+  },
+  {
+    "id": 248,
+    "category": "rules",
+    "question": "When may you take off your seatbelt while driving?",
+    "options": [
+      {
+        "id": 1,
+        "text": "In slow traffic"
+      },
+      {
+        "id": 2,
+        "text": "When you have an airbag"
+      },
+      {
+        "id": 3,
+        "text": "While backing up"
+      },
+      {
+        "id": 4,
+        "text": "On short trips"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "You may remove it if you need to turn your body to see. Buckle up again before you move forward."
+  },
+  {
+    "id": 249,
+    "category": "rules",
+    "question": "Your turn signals are not working. What should you do when you want to turn?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Use hand and arm signals"
+      },
+      {
+        "id": 2,
+        "text": "Flash your headlights"
+      },
+      {
+        "id": 3,
+        "text": "Sound your horn"
+      },
+      {
+        "id": 4,
+        "text": "Turn without signalling"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Use your left arm: straight out for left, up for right and down for stopping."
+  },
+  {
+    "id": 250,
+    "category": "rules",
+    "question": "A cyclist holds their right arm straight out. What are they signalling?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A stop"
+      },
+      {
+        "id": 2,
+        "text": "A left turn"
+      },
+      {
+        "id": 3,
+        "text": "A right turn"
+      },
+      {
+        "id": 4,
+        "text": "That you should pass"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Cyclists may signal a right turn this way."
+  },
+  {
+    "id": 251,
+    "category": "rules",
+    "question": "What does a bicycle symbol with two chevrons painted on the lane mean?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The lane is for bicycles only"
+      },
+      {
+        "id": 2,
+        "text": "Bicycles must stop here"
+      },
+      {
+        "id": 3,
+        "text": "Bicycles are not allowed"
+      },
+      {
+        "id": 4,
+        "text": "Cyclists and drivers share the lane"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "This marking is called a sharrow. Watch for cyclists in the lane."
+  },
+  {
+    "id": 252,
+    "category": "rules",
+    "question": "A vehicle ahead is stopped at a crosswalk. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pass it on the left"
+      },
+      {
+        "id": 2,
+        "text": "Sound your horn"
+      },
+      {
+        "id": 3,
+        "text": "Pass it on the right"
+      },
+      {
+        "id": 4,
+        "text": "Stay behind it, because someone may be crossing"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Never pass a vehicle stopped at a crosswalk."
+  },
+  {
+    "id": 253,
+    "category": "rules",
+    "question": "There is no stop line, crosswalk or sidewalk at a stop sign. Where should you stop?",
+    "options": [
+      {
+        "id": 1,
+        "text": "20 metres before the sign"
+      },
+      {
+        "id": 2,
+        "text": "You do not need to stop"
+      },
+      {
+        "id": 3,
+        "text": "In the middle of the intersection"
+      },
+      {
+        "id": 4,
+        "text": "At the edge of the intersection"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Stop before entering the intersection and wait until the way is clear."
+  },
+  {
+    "id": 254,
+    "category": "rules",
+    "question": "You are turning left behind a motorcycle. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Pass it before the turn"
+      },
+      {
+        "id": 2,
+        "text": "Sound your horn"
+      },
+      {
+        "id": 3,
+        "text": "Stay behind it and turn when the way is clear"
+      },
+      {
+        "id": 4,
+        "text": "Pull up beside it and turn together"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Give motorcycles and bicycles a full lane when turning."
+  },
+  {
+    "id": 255,
+    "category": "rules",
+    "question": "An oncoming motorcycle has its turn signal on. Why should you wait before turning left in front of it?",
+    "options": [
+      {
+        "id": 1,
+        "text": "The signal means it is stopping"
+      },
+      {
+        "id": 2,
+        "text": "The rider may have forgotten to turn the signal off"
+      },
+      {
+        "id": 3,
+        "text": "Motorcycles cannot turn"
+      },
+      {
+        "id": 4,
+        "text": "Motorcycles always go first"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Many motorcycle signals do not shut off by themselves, so be sure it is really turning."
+  },
+  {
+    "id": 256,
+    "category": "rules",
+    "question": "The left-turn green arrow changes to a yellow arrow before you start your turn. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Do not start the turn, and stop if it is safe"
+      },
+      {
+        "id": 2,
+        "text": "Turn right instead"
+      },
+      {
+        "id": 3,
+        "text": "Turn quickly"
+      },
+      {
+        "id": 4,
+        "text": "Reverse"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "The yellow arrow means the light is about to change."
+  },
+  {
+    "id": 257,
+    "category": "rules",
+    "question": "You are in the intersection waiting to turn left when the light turns red. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Complete the turn when it is safe"
+      },
+      {
+        "id": 2,
+        "text": "Go straight instead"
+      },
+      {
+        "id": 3,
+        "text": "Reverse out of the intersection"
+      },
+      {
+        "id": 4,
+        "text": "Stay there until the next green"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Clear the intersection as soon as it is safe to do so."
+  },
+  {
+    "id": 258,
+    "category": "rules",
+    "question": "What must you not use a two-way left-turn lane for?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Waiting to turn left"
+      },
+      {
+        "id": 2,
+        "text": "Passing other vehicles"
+      },
+      {
+        "id": 3,
+        "text": "Slowing down before a left turn"
+      },
+      {
+        "id": 4,
+        "text": "Turning into a driveway on the left"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Vehicles from both directions use this lane, so passing in it is dangerous."
+  },
+  {
+    "id": 259,
+    "category": "rules",
+    "question": "How do you signal when leaving a roundabout?",
+    "options": [
+      {
+        "id": 1,
+        "text": "With your right-turn signal, after passing the exit before yours"
+      },
+      {
+        "id": 2,
+        "text": "With your hazard lights"
+      },
+      {
+        "id": 3,
+        "text": "With your left-turn signal"
+      },
+      {
+        "id": 4,
+        "text": "You do not need to signal"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Signal your exit and watch for pedestrians."
+  },
+  {
+    "id": 260,
+    "category": "rules",
+    "question": "You are in a roundabout when an emergency vehicle approaches. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Drive onto the centre island"
+      },
+      {
+        "id": 2,
+        "text": "Leave at your exit, then pull over past the island"
+      },
+      {
+        "id": 3,
+        "text": "Reverse out"
+      },
+      {
+        "id": 4,
+        "text": "Stop inside the roundabout"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Do not block the roundabout. If you have not entered yet, pull over and wait."
+  },
+  {
+    "id": 261,
+    "category": "rules",
+    "question": "You are about to turn at an intersection when an emergency vehicle approaches. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop in the intersection"
+      },
+      {
+        "id": 2,
+        "text": "Reverse out of the intersection"
+      },
+      {
+        "id": 3,
+        "text": "Finish the turn quickly"
+      },
+      {
+        "id": 4,
+        "text": "Go straight through when it is safe, then pull right and stop"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "This clears the intersection for the emergency vehicle."
+  },
+  {
+    "id": 262,
+    "category": "rules",
+    "question": "Why should you not stop on the shoulder of a freeway when an emergency vehicle approaches?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Emergency vehicles may be using the shoulder"
+      },
+      {
+        "id": 2,
+        "text": "The shoulder is too soft"
+      },
+      {
+        "id": 3,
+        "text": "The shoulder is only for trucks"
+      },
+      {
+        "id": 4,
+        "text": "Stopping is never required"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Keep the shoulder clear, especially when all lanes are blocked."
+  },
+  {
+    "id": 263,
+    "category": "rules",
+    "question": "What must school buses do at every railway crossing?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop"
+      },
+      {
+        "id": 2,
+        "text": "Speed up"
+      },
+      {
+        "id": 3,
+        "text": "Let all cars pass first"
+      },
+      {
+        "id": 4,
+        "text": "Turn on their red lights and stop arm"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Be ready to stop behind them. They do not use their flashing red lights for these stops."
+  },
+  {
+    "id": 264,
+    "category": "rules",
+    "question": "Your lane is full of slow traffic near railway tracks. When may you cross?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When the driver behind signals"
+      },
+      {
+        "id": 2,
+        "text": "When the vehicle ahead starts to move"
+      },
+      {
+        "id": 3,
+        "text": "When no train is in sight"
+      },
+      {
+        "id": 4,
+        "text": "When there is room for your whole vehicle on the other side"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Never stop on the tracks."
+  },
+  {
+    "id": 265,
+    "category": "rules",
+    "question": "The crossing lights start flashing when you are already on the tracks. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Stop and reverse"
+      },
+      {
+        "id": 2,
+        "text": "Keep going until you are fully clear"
+      },
+      {
+        "id": 3,
+        "text": "Get out of the vehicle"
+      },
+      {
+        "id": 4,
+        "text": "Stop where you are"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Do not stop on the tracks."
+  },
+  {
+    "id": 266,
+    "category": "rules",
+    "question": "What must you do before turning across light rail (LRT) tracks?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Listen for a train horn only"
+      },
+      {
+        "id": 2,
+        "text": "Look both ways for a train"
+      },
+      {
+        "id": 3,
+        "text": "Drive along the tracks"
+      },
+      {
+        "id": 4,
+        "text": "Stop on the tracks to check"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Light rail trains are quiet and need a long distance to stop."
+  },
+  {
+    "id": 267,
+    "category": "rules",
+    "question": "How many demerit points are given for going 50 km/h or more over the limit?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Three"
+      },
+      {
+        "id": 2,
+        "text": "Four"
+      },
+      {
+        "id": 3,
+        "text": "Two"
+      },
+      {
+        "id": 4,
+        "text": "Six"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Six points also apply at 40 km/h or more over where the limit is under 80 km/h."
+  },
+  {
+    "id": 268,
+    "category": "rules",
+    "question": "How many demerit points are given for going 16 to 29 km/h over the limit?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Six"
+      },
+      {
+        "id": 2,
+        "text": "One"
+      },
+      {
+        "id": 3,
+        "text": "None"
+      },
+      {
+        "id": 4,
+        "text": "Three"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Going 30 to 49 km/h over brings four points."
+  },
+  {
+    "id": 269,
+    "category": "rules",
+    "question": "How many demerit points are given for failing to stop at a pedestrian crossover?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Three"
+      },
+      {
+        "id": 2,
+        "text": "Two"
+      },
+      {
+        "id": 3,
+        "text": "Four"
+      },
+      {
+        "id": 4,
+        "text": "One"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "You must stop and wait until people have completely crossed."
+  },
+  {
+    "id": 270,
+    "category": "rules",
+    "question": "How many demerit points are given for not obeying a stop sign or traffic light?",
+    "options": [
+      {
+        "id": 1,
+        "text": "None"
+      },
+      {
+        "id": 2,
+        "text": "Two"
+      },
+      {
+        "id": 3,
+        "text": "One"
+      },
+      {
+        "id": 4,
+        "text": "Three"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "The same number applies to railway crossing signals."
+  },
+  {
+    "id": 271,
+    "category": "rules",
+    "question": "How many demerit points are given for failing to signal?",
+    "options": [
+      {
+        "id": 1,
+        "text": "None"
+      },
+      {
+        "id": 2,
+        "text": "Six"
+      },
+      {
+        "id": 3,
+        "text": "Two"
+      },
+      {
+        "id": 4,
+        "text": "Four"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Two points also apply to improper turns and failing to lower your headlight beams."
+  },
+  {
+    "id": 272,
+    "category": "rules",
+    "question": "What happens to speeding fines in a construction zone when workers are present?",
+    "options": [
+      {
+        "id": 1,
+        "text": "They stay the same"
+      },
+      {
+        "id": 2,
+        "text": "They are doubled"
+      },
+      {
+        "id": 3,
+        "text": "They are cut in half"
+      },
+      {
+        "id": 4,
+        "text": "They are cancelled"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Slow down and follow the directions of traffic control workers."
+  },
+  {
+    "id": 273,
+    "category": "rules",
+    "question": "Road work blocks your lane and no one is directing traffic. What should you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Sound your horn and go"
+      },
+      {
+        "id": 2,
+        "text": "Drive on the sidewalk"
+      },
+      {
+        "id": 3,
+        "text": "Yield to drivers coming the other way"
+      },
+      {
+        "id": 4,
+        "text": "Go first"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "When the way is clear, move slowly and carefully around the obstacle."
+  },
+  {
+    "id": 274,
+    "category": "rules",
+    "question": "Is it legal to use a device that detects police speed radar in Ontario?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Yes, on freeways only"
+      },
+      {
+        "id": 2,
+        "text": "Yes, for fully licensed drivers"
+      },
+      {
+        "id": 3,
+        "text": "Yes, if it is built in"
+      },
+      {
+        "id": 4,
+        "text": "No, it is illegal"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "You can be fined and get demerit points for driving with one."
+  },
+  {
+    "id": 275,
+    "category": "rules",
+    "question": "How close to a bridge may you park?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No closer than 10 metres"
+      },
+      {
+        "id": 2,
+        "text": "No closer than 25 metres"
+      },
+      {
+        "id": 3,
+        "text": "No closer than 50 metres"
+      },
+      {
+        "id": 4,
+        "text": "No closer than 100 metres"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Do not park on a bridge or within 100 metres of one."
+  },
+  {
+    "id": 276,
+    "category": "rules",
+    "question": "How close may you park to the public entrance of a hotel or theatre that is open?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No closer than two metres"
+      },
+      {
+        "id": 2,
+        "text": "No closer than three metres"
+      },
+      {
+        "id": 3,
+        "text": "No closer than six metres"
+      },
+      {
+        "id": 4,
+        "text": "No closer than one metre"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "This also applies to public halls when they are open."
+  },
+  {
+    "id": 277,
+    "category": "rules",
+    "question": "Within what distance of a bridge or tunnel must you not pass left of the centre line?",
+    "options": [
+      {
+        "id": 1,
+        "text": "5 metres"
+      },
+      {
+        "id": 2,
+        "text": "15 metres"
+      },
+      {
+        "id": 3,
+        "text": "30 metres"
+      },
+      {
+        "id": 4,
+        "text": "10 metres"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "You also must not pass near hilltops or curves where you cannot see far enough."
+  },
+  {
+    "id": 278,
+    "category": "rules",
+    "question": "Fog becomes too thick to drive safely. May you stop in your lane?",
+    "options": [
+      {
+        "id": 1,
+        "text": "No, pull completely off the road"
+      },
+      {
+        "id": 2,
+        "text": "Yes, if you stay in the vehicle"
+      },
+      {
+        "id": 3,
+        "text": "Yes, with hazard lights on"
+      },
+      {
+        "id": 4,
+        "text": "Yes, with high beams on"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Stopping in a lane could start a chain-reaction collision."
+  },
+  {
+    "id": 279,
+    "category": "rules",
+    "question": "What causes most skids?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Using low beams"
+      },
+      {
+        "id": 2,
+        "text": "Having new tires"
+      },
+      {
+        "id": 3,
+        "text": "Driving too slowly"
+      },
+      {
+        "id": 4,
+        "text": "Driving too fast for the road conditions"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Slow down and steer, brake and accelerate smoothly on slippery roads."
+  },
+  {
+    "id": 280,
+    "category": "rules",
+    "question": "What do anti-lock brakes help you do?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Drive faster on ice"
+      },
+      {
+        "id": 2,
+        "text": "Keep steering control while braking hard"
+      },
+      {
+        "id": 3,
+        "text": "Follow other vehicles more closely"
+      },
+      {
+        "id": 4,
+        "text": "Always stop in a shorter distance"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "They stop the wheels from locking, but do not expect a shorter stopping distance."
+  },
+  {
+    "id": 281,
+    "category": "rules",
+    "question": "What does black ice look like?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Grey-white pavement"
+      },
+      {
+        "id": 2,
+        "text": "Thick white snow"
+      },
+      {
+        "id": 3,
+        "text": "Brown slush"
+      },
+      {
+        "id": 4,
+        "text": "Black, shiny pavement"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "Dry winter pavement usually looks grey-white. Slow down if it looks black and shiny."
+  },
+  {
+    "id": 282,
+    "category": "rules",
+    "question": "When must you replace your car's tires?",
+    "options": [
+      {
+        "id": 1,
+        "text": "When the tread is less than 5 millimetres deep"
+      },
+      {
+        "id": 2,
+        "text": "When the tread is less than 1.5 millimetres deep"
+      },
+      {
+        "id": 3,
+        "text": "Only when they go flat"
+      },
+      {
+        "id": 4,
+        "text": "Every spring"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Also replace them when the wear indicators touch the road or you see bulges or exposed cords."
+  },
+  {
+    "id": 283,
+    "category": "rules",
+    "question": "How many trailers may you tow behind a car?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Three"
+      },
+      {
+        "id": 2,
+        "text": "As many as it can pull"
+      },
+      {
+        "id": 3,
+        "text": "Two"
+      },
+      {
+        "id": 4,
+        "text": "One"
+      }
+    ],
+    "correctOptionId": 4,
+    "explanation": "It is illegal to tow more than one trailer behind a non-commercial vehicle."
+  },
+  {
+    "id": 284,
+    "category": "rules",
+    "question": "Why should you leave more space when towing a trailer?",
+    "options": [
+      {
+        "id": 1,
+        "text": "A sudden stop can make the trailer jackknife or slide"
+      },
+      {
+        "id": 2,
+        "text": "It saves fuel"
+      },
+      {
+        "id": 3,
+        "text": "Your headlights are dimmer"
+      },
+      {
+        "id": 4,
+        "text": "Trailers must be passed on both sides"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "Leave extra distance so that you can slow down and stop smoothly."
+  },
+  {
+    "id": 285,
+    "category": "rules",
+    "question": "You are reversing with a trailer and want it to go right. Which way do you steer?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Straight"
+      },
+      {
+        "id": 2,
+        "text": "It does not matter"
+      },
+      {
+        "id": 3,
+        "text": "Left"
+      },
+      {
+        "id": 4,
+        "text": "Right"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "The back of the trailer goes the opposite way to your steering."
+  },
+  {
+    "id": 286,
+    "category": "rules",
+    "question": "Where should most of the weight in a trailer go?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Behind the trailer's axle"
+      },
+      {
+        "id": 2,
+        "text": "In front of the trailer's axle"
+      },
+      {
+        "id": 3,
+        "text": "All on the left side"
+      },
+      {
+        "id": 4,
+        "text": "At the very back"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "Poor balance can make a trailer sway."
+  },
+  {
+    "id": 287,
+    "category": "rules",
+    "question": "How long does a new resident of Ontario have to register their vehicle here?",
+    "options": [
+      {
+        "id": 1,
+        "text": "30 days"
+      },
+      {
+        "id": 2,
+        "text": "One year"
+      },
+      {
+        "id": 3,
+        "text": "60 days"
+      },
+      {
+        "id": 4,
+        "text": "6 days"
+      }
+    ],
+    "correctOptionId": 1,
+    "explanation": "You need Ontario plates and a permit within 30 days. For your licence, the limit is 60 days."
+  },
+  {
+    "id": 288,
+    "category": "rules",
+    "question": "How old must a driver be before they have to renew their licence every two years?",
+    "options": [
+      {
+        "id": 1,
+        "text": "65"
+      },
+      {
+        "id": 2,
+        "text": "70"
+      },
+      {
+        "id": 3,
+        "text": "80"
+      },
+      {
+        "id": 4,
+        "text": "75"
+      }
+    ],
+    "correctOptionId": 3,
+    "explanation": "Drivers aged 80 or older renew every two years and take a vision test and a screening exercise."
+  },
+  {
+    "id": 289,
+    "category": "rules",
+    "question": "What happens if you do not pay a traffic fine when a court orders you to?",
+    "options": [
+      {
+        "id": 1,
+        "text": "You get a free driving course"
+      },
+      {
+        "id": 2,
+        "text": "Your licence can be suspended"
+      },
+      {
+        "id": 3,
+        "text": "The fine is cancelled after a year"
+      },
+      {
+        "id": 4,
+        "text": "Nothing"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "An unpaid fine is one of the reasons for a mandatory suspension."
+  },
+  {
+    "id": 290,
+    "category": "rules",
+    "question": "You are caught driving while your licence is suspended. What happens to the vehicle?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It is sold right away"
+      },
+      {
+        "id": 2,
+        "text": "It is impounded, even if it is borrowed"
+      },
+      {
+        "id": 3,
+        "text": "You may drive it home"
+      },
+      {
+        "id": 4,
+        "text": "Nothing, if it belongs to someone else"
+      }
+    ],
+    "correctOptionId": 2,
+    "explanation": "The vehicle is impounded for at least seven days, and the owner pays the towing and storage costs."
+  }
+]

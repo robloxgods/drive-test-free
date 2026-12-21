@@ -1,0 +1,1031 @@
+[
+  {
+    "id": "sign-stop",
+    "section": "signs",
+    "sign": "stop",
+    "prompt": "What must you do at this sign?",
+    "choices": [
+      "Come to a complete stop and go only when the way is clear",
+      "Slow down and go if no one is coming",
+      "Stop only if other vehicles are waiting",
+      "Stop only when pedestrians are present"
+    ],
+    "explanation": "Stop fully at the stop line, crosswalk, sidewalk edge or intersection edge, in that order, and wait until the way is clear."
+  },
+  {
+    "id": "sign-yield",
+    "section": "signs",
+    "sign": "yield",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Let traffic in or close to the intersection go first, stopping if necessary",
+      "You have the right-of-way",
+      "Come to a complete stop every time",
+      "The road ahead is closed"
+    ],
+    "explanation": "At a yield sign, slow down, stop if you need to, and go only when the way is clear."
+  },
+  {
+    "id": "sign-schoolZone",
+    "section": "signs",
+    "sign": "schoolZone",
+    "prompt": "What does this five-sided sign warn of?",
+    "choices": [
+      "A school zone: slow down and watch for children",
+      "A playground that is closed to traffic",
+      "A hiking trail entrance",
+      "A pedestrian-only street"
+    ],
+    "explanation": "The five-sided fluorescent yellow-green sign means you are coming to a school zone."
+  },
+  {
+    "id": "sign-railway",
+    "section": "signs",
+    "sign": "railway",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Railway tracks cross the road",
+      "The intersection ahead is closed",
+      "A hospital is nearby",
+      "No stopping on this road"
+    ],
+    "explanation": "Slow down, look both ways for trains and be prepared to stop."
+  },
+  {
+    "id": "sign-doNotEnter",
+    "section": "signs",
+    "sign": "doNotEnter",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not enter this road",
+      "Stop, then go ahead",
+      "No parking",
+      "Road work ahead"
+    ],
+    "explanation": "You must not drive into a road marked with this sign. It is often the wrong end of a one-way road or ramp."
+  },
+  {
+    "id": "sign-noParking",
+    "section": "signs",
+    "sign": "noParking",
+    "prompt": "What may you do in an area marked by this sign?",
+    "choices": [
+      "Stop only to load or unload passengers or merchandise",
+      "Park for up to 30 minutes",
+      "Park if you stay in the vehicle",
+      "Park with your hazard lights on"
+    ],
+    "explanation": "No parking means you may not stop except to load or unload passengers or merchandise."
+  },
+  {
+    "id": "sign-noLeftTurn",
+    "section": "signs",
+    "sign": "noLeftTurn",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not turn left at the intersection",
+      "Left turns only",
+      "The road curves left",
+      "No U-turns, but left turns are allowed"
+    ],
+    "explanation": "A red circle with a line through it means the activity shown is not allowed."
+  },
+  {
+    "id": "sign-noRightTurn",
+    "section": "signs",
+    "sign": "noRightTurn",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not turn right at the intersection",
+      "Right turns only",
+      "Keep right",
+      "The road curves right"
+    ],
+    "explanation": "A red circle with a line through it means the activity shown is not allowed."
+  },
+  {
+    "id": "sign-noStraight",
+    "section": "signs",
+    "sign": "noStraight",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not drive straight through the intersection",
+      "One-way traffic ahead",
+      "Go straight only",
+      "Do not pass"
+    ],
+    "explanation": "You must turn instead of driving straight through."
+  },
+  {
+    "id": "sign-noUTurn",
+    "section": "signs",
+    "sign": "noUTurn",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not turn to go in the opposite direction",
+      "Winding road ahead",
+      "No left turn or right turn",
+      "Roundabout ahead"
+    ],
+    "explanation": "This sign prohibits U-turns."
+  },
+  {
+    "id": "sign-noBicycles",
+    "section": "signs",
+    "sign": "noBicycles",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "No bicycles allowed on this road",
+      "Bicycle route",
+      "Bicycle crossing ahead",
+      "Bicycle parking"
+    ],
+    "explanation": "A red circle with a line through a bicycle means cyclists may not use the road."
+  },
+  {
+    "id": "sign-noPedestrians",
+    "section": "signs",
+    "sign": "noPedestrians",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "No pedestrians allowed on this road",
+      "School crossing ahead",
+      "Pedestrian crossover",
+      "Watch for pedestrians"
+    ],
+    "explanation": "Pedestrians may not walk on a road marked with this sign."
+  },
+  {
+    "id": "sign-noPassing",
+    "section": "signs",
+    "sign": "noPassing",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Do not pass on this road",
+      "Two lanes of traffic ahead",
+      "No cars allowed",
+      "Keep two car lengths apart"
+    ],
+    "explanation": "You may not overtake other vehicles where this sign is posted."
+  },
+  {
+    "id": "sign-keepRight",
+    "section": "signs",
+    "sign": "keepRight",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Keep to the right of the traffic island",
+      "Turn right only",
+      "The right lane ends",
+      "Exit to the right"
+    ],
+    "explanation": "Pass the traffic island on its right side."
+  },
+  {
+    "id": "sign-oneWay",
+    "section": "signs",
+    "sign": "oneWay",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Traffic may travel in one direction only",
+      "Turn right ahead",
+      "Detour to the right",
+      "Passing lane on the right"
+    ],
+    "explanation": "Traffic on this road moves only in the direction of the arrow."
+  },
+  {
+    "id": "sign-bikeRoute",
+    "section": "signs",
+    "sign": "bikeRoute",
+    "prompt": "What does this sign with a green circle mean?",
+    "choices": [
+      "The road is an official bicycle route",
+      "Bicycles are not allowed",
+      "Bicycles must stop here",
+      "Bicycle repair shop"
+    ],
+    "explanation": "A green circle means the activity shown is allowed. Watch for cyclists and share the road."
+  },
+  {
+    "id": "sign-maximumSpeed",
+    "section": "signs",
+    "sign": "maximumSpeed",
+    "prompt": "What does this sign tell you?",
+    "choices": [
+      "The highest speed allowed on this road in good conditions",
+      "The lowest speed allowed",
+      "The recommended speed for trucks only",
+      "The distance to the next town"
+    ],
+    "explanation": "This is a maximum. Drive slower than the limit in bad weather, heavy traffic or construction zones."
+  },
+  {
+    "id": "sign-twoWayLeft",
+    "section": "signs",
+    "sign": "twoWayLeft",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "The lane is only for two-way left turns",
+      "Left turns are not allowed",
+      "The road divides ahead",
+      "Both lanes must turn left"
+    ],
+    "explanation": "Drivers from both directions use this centre lane to turn left."
+  },
+  {
+    "id": "sign-lightsAhead",
+    "section": "signs",
+    "sign": "lightsAhead",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Traffic lights ahead: slow down",
+      "Traffic lights are out of order",
+      "Railway signals ahead",
+      "Stop here and wait for a green light"
+    ],
+    "explanation": "Warning signs are usually yellow diamonds. This one tells you to be ready for traffic lights."
+  },
+  {
+    "id": "sign-stopAhead",
+    "section": "signs",
+    "sign": "stopAhead",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Stop sign ahead: slow down",
+      "Stop at this sign",
+      "Road closed ahead",
+      "Do not enter"
+    ],
+    "explanation": "This warns of a stop sign further on. Slow down now so you can stop in time."
+  },
+  {
+    "id": "sign-slippery",
+    "section": "signs",
+    "sign": "slippery",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "The pavement is slippery when wet",
+      "Winding road ahead",
+      "Drunk drivers in the area",
+      "Sharp turn ahead"
+    ],
+    "explanation": "Slow down and drive with caution, especially in rain."
+  },
+  {
+    "id": "sign-hill",
+    "section": "signs",
+    "sign": "hill",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Steep hill ahead",
+      "Truck entrance ahead",
+      "Bump ahead",
+      "Trucks are not allowed"
+    ],
+    "explanation": "You may need to use a lower gear."
+  },
+  {
+    "id": "sign-bump",
+    "section": "signs",
+    "sign": "bump",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Bump or uneven pavement ahead",
+      "Two hills ahead",
+      "Narrow bridge ahead",
+      "Tunnel ahead"
+    ],
+    "explanation": "Slow down and keep control of your vehicle."
+  },
+  {
+    "id": "sign-rightLaneEnds",
+    "section": "signs",
+    "sign": "rightLaneEnds",
+    "prompt": "What should you do in the right lane when you see this sign?",
+    "choices": [
+      "Merge safely with traffic in the lane to the left",
+      "Speed up and stay in the right lane",
+      "Stop at the end of the lane",
+      "Move onto the shoulder"
+    ],
+    "explanation": "The right lane ends ahead, so drivers in it must merge to the left."
+  },
+  {
+    "id": "sign-winding",
+    "section": "signs",
+    "sign": "winding",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Winding road ahead",
+      "Slippery road ahead",
+      "U-turn allowed",
+      "Road closed"
+    ],
+    "explanation": "Expect a series of curves. Slow down and stay in your lane."
+  },
+  {
+    "id": "sign-sharpTurn",
+    "section": "signs",
+    "sign": "sharpTurn",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Sharp bend or turn in the road ahead",
+      "Right turn only",
+      "Side road on the right",
+      "One-way street to the right"
+    ],
+    "explanation": "Slow down before you reach the turn."
+  },
+  {
+    "id": "sign-merge",
+    "section": "signs",
+    "sign": "merge",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Two roads going in the same direction are about to join",
+      "The right lane ends",
+      "A side road crosses the highway",
+      "The highway divides"
+    ],
+    "explanation": "Drivers on both roads are equally responsible for merging smoothly and safely."
+  },
+  {
+    "id": "sign-roundabout",
+    "section": "signs",
+    "sign": "roundabout",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Roundabout ahead: reduce speed",
+      "U-turn allowed",
+      "Winding road ahead",
+      "Recycling depot"
+    ],
+    "explanation": "The arrows show that traffic moves counter-clockwise in a roundabout."
+  },
+  {
+    "id": "sign-pedestrians",
+    "section": "signs",
+    "sign": "pedestrians",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Watch for pedestrians and share the road with them",
+      "No pedestrians allowed",
+      "School zone begins",
+      "Hospital entrance"
+    ],
+    "explanation": "Be prepared for people walking on or across the road."
+  },
+  {
+    "id": "sign-railwayAhead",
+    "section": "signs",
+    "sign": "railwayAhead",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Railway crossing ahead",
+      "Four-way stop ahead",
+      "Road closed ahead",
+      "Bridge ahead"
+    ],
+    "explanation": "Be alert for trains. The sign also shows the angle at which the tracks cross the road."
+  },
+  {
+    "id": "sign-roadWork",
+    "section": "signs",
+    "sign": "roadWork",
+    "prompt": "What does this sign mean?",
+    "choices": [
+      "Road work ahead",
+      "Pedestrian crossing ahead",
+      "Farm entrance",
+      "School crossing"
+    ],
+    "explanation": "Orange diamond signs warn of temporary conditions such as road work."
+  },
+  {
+    "id": "sign-detour",
+    "section": "signs",
+    "sign": "detour",
+    "prompt": "What do orange signs like this one tell you?",
+    "choices": [
+      "There is a temporary detour from the normal route",
+      "The road is permanently one-way",
+      "There is a scenic route",
+      "There is a rest area ahead"
+    ],
+    "explanation": "Orange backgrounds are used for temporary conditions. Follow the detour markers until you return to the regular route."
+  },
+  {
+    "id": "sign-slowMoving",
+    "section": "signs",
+    "sign": "slowMoving",
+    "prompt": "What does this sign on the back of a vehicle mean?",
+    "choices": [
+      "The vehicle is travelling at 40 km/h or less",
+      "The vehicle must be passed right away",
+      "The vehicle is carrying dangerous goods",
+      "The vehicle has broken down"
+    ],
+    "explanation": "Farm tractors, farm machinery and other slow vehicles must display this sign. Slow down and stay well back until it is safe to pass."
+  },
+  {
+    "id": "rule-g1-bac",
+    "section": "rules",
+    "prompt": "What must your blood-alcohol level be when you drive with a G1 licence?",
+    "choices": [
+      "Zero",
+      "Less than 0.05%",
+      "Less than 0.08%",
+      "Any level, with an accompanying driver"
+    ],
+    "explanation": "G1 and G2 drivers must have a zero blood-alcohol level. So must all drivers aged 21 and under, whatever their licence class."
+  },
+  {
+    "id": "rule-g1-companion",
+    "section": "rules",
+    "prompt": "How much driving experience must a G1 driver's accompanying driver have?",
+    "choices": [
+      "At least four years",
+      "At least one year",
+      "At least two years",
+      "At least ten years"
+    ],
+    "explanation": "The accompanying driver must hold a valid Class G or higher licence and have at least four years of driving experience."
+  },
+  {
+    "id": "rule-g1-companion-bac",
+    "section": "rules",
+    "prompt": "What must the accompanying driver's blood-alcohol level be?",
+    "choices": [
+      "Less than 0.05%",
+      "Less than 0.08%",
+      "Less than 0.10%",
+      "There is no limit for a passenger"
+    ],
+    "explanation": "The accompanying driver must be below 0.05% while accompanying a G1 driver."
+  },
+  {
+    "id": "rule-g1-front",
+    "section": "rules",
+    "prompt": "Who may sit in the front seat with a G1 driver?",
+    "choices": [
+      "Only the accompanying driver",
+      "Any adult",
+      "Any family member",
+      "Up to two friends"
+    ],
+    "explanation": "The accompanying driver must sit in the front passenger seat and is the only person allowed in the front with you."
+  },
+  {
+    "id": "rule-g1-night",
+    "section": "rules",
+    "prompt": "When may a G1 driver not drive?",
+    "choices": [
+      "Between midnight and 5 a.m.",
+      "Between 10 p.m. and 6 a.m.",
+      "After sunset",
+      "On weekends"
+    ],
+    "explanation": "G1 drivers must not drive between midnight and 5 a.m."
+  },
+  {
+    "id": "rule-g1-highway",
+    "section": "rules",
+    "prompt": "When may a G1 driver use a 400-series highway with a speed limit over 80 km/h?",
+    "choices": [
+      "When the accompanying driver is a driving instructor",
+      "When traffic is light",
+      "During daylight only",
+      "After three months of practice"
+    ],
+    "explanation": "G1 drivers must stay off these highways unless a driving instructor accompanies them."
+  },
+  {
+    "id": "rule-g1-length",
+    "section": "rules",
+    "prompt": "How long does Level One (G1) last if you do not take an approved driver education course?",
+    "choices": [
+      "12 months",
+      "6 months",
+      "8 months",
+      "24 months"
+    ],
+    "explanation": "An approved course can shorten Level One from 12 months to eight."
+  },
+  {
+    "id": "rule-address",
+    "section": "rules",
+    "prompt": "How soon must you report a change of name or address to the Ministry of Transportation?",
+    "choices": [
+      "Within six days",
+      "Within 30 days",
+      "Within 60 days",
+      "When you renew your licence"
+    ],
+    "explanation": "You must tell the ministry within six days."
+  },
+  {
+    "id": "rule-novice-points",
+    "section": "rules",
+    "prompt": "How many demerit points lead to a suspension for a G1 or G2 driver?",
+    "choices": [
+      "Nine or more",
+      "Three",
+      "Six",
+      "Fifteen"
+    ],
+    "explanation": "Level One and Level Two drivers are suspended for 60 days at nine or more points."
+  },
+  {
+    "id": "rule-points-years",
+    "section": "rules",
+    "prompt": "How long do demerit points stay on your record?",
+    "choices": [
+      "Two years from the date of the offence",
+      "Six months",
+      "One year",
+      "Five years"
+    ],
+    "explanation": "Points stay on your record for two years from the offence date."
+  },
+  {
+    "id": "rule-points-bus",
+    "section": "rules",
+    "prompt": "How many demerit points are given for failing to stop for a school bus?",
+    "choices": [
+      "Six",
+      "Two",
+      "Three",
+      "Four"
+    ],
+    "explanation": "Failing to stop for a school bus is a six-point offence."
+  },
+  {
+    "id": "rule-points-scene",
+    "section": "rules",
+    "prompt": "How many demerit points are given for failing to remain at the scene of a collision?",
+    "choices": [
+      "Seven",
+      "Three",
+      "Four",
+      "Five"
+    ],
+    "explanation": "Failing to remain at the scene and failing to stop for police both carry seven points, the highest in the table."
+  },
+  {
+    "id": "rule-speed-town",
+    "section": "rules",
+    "prompt": "What is the maximum speed in a city, town or village when no limit is posted?",
+    "choices": [
+      "50 km/h",
+      "40 km/h",
+      "60 km/h",
+      "80 km/h"
+    ],
+    "explanation": "Without a posted limit, the maximum is 50 km/h in cities, towns and villages."
+  },
+  {
+    "id": "rule-speed-rural",
+    "section": "rules",
+    "prompt": "What is the maximum speed outside cities, towns and villages when no limit is posted?",
+    "choices": [
+      "80 km/h",
+      "60 km/h",
+      "90 km/h",
+      "100 km/h"
+    ],
+    "explanation": "Without a posted limit, the maximum is 80 km/h outside cities, towns and villages."
+  },
+  {
+    "id": "rule-two-seconds",
+    "section": "rules",
+    "prompt": "In ideal conditions, how far should you stay behind the vehicle ahead?",
+    "choices": [
+      "At least two seconds",
+      "At least half a second",
+      "At least one second",
+      "One car length at any speed"
+    ],
+    "explanation": "Two seconds is the minimum. Leave more in bad weather, behind motorcycles or large trucks, or with a heavy load."
+  },
+  {
+    "id": "rule-police-direct",
+    "section": "rules",
+    "prompt": "A police officer directs you to go through a red light. What should you do?",
+    "choices": [
+      "Follow the officer's directions",
+      "Wait for the green light",
+      "Turn right instead",
+      "Sound your horn and wait"
+    ],
+    "explanation": "Police directions come before traffic lights and signs."
+  },
+  {
+    "id": "rule-uncontrolled",
+    "section": "rules",
+    "prompt": "Two vehicles reach an intersection without signs or lights at the same time. Who goes first?",
+    "choices": [
+      "The vehicle on the right",
+      "The vehicle on the left",
+      "The larger vehicle",
+      "The faster vehicle"
+    ],
+    "explanation": "The driver on the left must yield to the driver on the right."
+  },
+  {
+    "id": "rule-all-way",
+    "section": "rules",
+    "prompt": "Who goes first at an all-way stop when vehicles arrive at different times?",
+    "choices": [
+      "The first vehicle to come to a complete stop",
+      "The vehicle turning left",
+      "The vehicle on the busiest road",
+      "The last vehicle to arrive"
+    ],
+    "explanation": "The first to stop goes first. If two stop at once, the one on the left yields to the one on the right."
+  },
+  {
+    "id": "rule-left-yield",
+    "section": "rules",
+    "prompt": "You are turning left at a green light. What must you do?",
+    "choices": [
+      "Wait for approaching traffic and for pedestrians in your path",
+      "Go first, because the light is green",
+      "Sound your horn and turn",
+      "Wait only for large vehicles"
+    ],
+    "explanation": "Left-turning drivers must yield to approaching traffic and to pedestrians in or approaching their path."
+  },
+  {
+    "id": "rule-driveway",
+    "section": "rules",
+    "prompt": "You are entering a road from a driveway. Who must you yield to?",
+    "choices": [
+      "Vehicles on the road and pedestrians on the sidewalk",
+      "Only vehicles on the road",
+      "Only pedestrians",
+      "No one, if you signal"
+    ],
+    "explanation": "You must yield to both. Signalling does not give you the right-of-way."
+  },
+  {
+    "id": "rule-blocked",
+    "section": "rules",
+    "prompt": "Traffic is blocking the intersection ahead and your light is green. You are going straight. What should you do?",
+    "choices": [
+      "Stop before the intersection and wait until traffic moves on",
+      "Move into the intersection and wait",
+      "Drive around on the shoulder",
+      "Sound your horn until it clears"
+    ],
+    "explanation": "Do not enter an intersection that is blocked with traffic, even on a green light."
+  },
+  {
+    "id": "rule-right-red",
+    "section": "rules",
+    "prompt": "When may you turn right on a red light?",
+    "choices": [
+      "After a complete stop, when the way is clear and no sign forbids it",
+      "Whenever no one is coming, without stopping",
+      "Only between one-way roads",
+      "Never"
+    ],
+    "explanation": "Stop completely first, then turn when it is clear, unless a sign tells you not to."
+  },
+  {
+    "id": "rule-left-red",
+    "section": "rules",
+    "prompt": "When may you turn left on a red light?",
+    "choices": [
+      "From a one-way road onto a one-way road, after stopping",
+      "Never",
+      "From any left-turn lane, after stopping",
+      "Only when turning into a parking lot"
+    ],
+    "explanation": "Come to a complete stop first and wait until the way is clear."
+  },
+  {
+    "id": "rule-yellow",
+    "section": "rules",
+    "prompt": "The light turns yellow as you approach. What should you do?",
+    "choices": [
+      "Stop if you can do so safely",
+      "Speed up to get through",
+      "Always keep going",
+      "Change lanes"
+    ],
+    "explanation": "Yellow means red is about to appear. If you cannot stop safely, go with caution."
+  },
+  {
+    "id": "rule-flash-red",
+    "section": "rules",
+    "prompt": "What must you do at a flashing red light?",
+    "choices": [
+      "Stop completely and go only when it is safe",
+      "Slow down and keep going",
+      "Wait for it to turn green",
+      "Yield without stopping"
+    ],
+    "explanation": "Treat a flashing red light like a stop sign."
+  },
+  {
+    "id": "rule-flash-yellow",
+    "section": "rules",
+    "prompt": "What does a flashing yellow light mean?",
+    "choices": [
+      "Drive with caution",
+      "Stop completely",
+      "The light is about to turn green",
+      "The road is closed"
+    ],
+    "explanation": "Drive with caution as you approach and move through the intersection."
+  },
+  {
+    "id": "rule-flash-green",
+    "section": "rules",
+    "prompt": "What does a flashing green light let you do?",
+    "choices": [
+      "Turn left, go straight or turn right from the proper lane",
+      "Turn right only",
+      "Go straight only",
+      "Turn left only after stopping"
+    ],
+    "explanation": "This is an advance green. Oncoming traffic still faces a red light."
+  },
+  {
+    "id": "rule-blank-lights",
+    "section": "rules",
+    "prompt": "The traffic lights are not working because of a power failure. How should you treat the intersection?",
+    "choices": [
+      "Like an all-way stop",
+      "Like a yield sign",
+      "Like a green light",
+      "As closed to traffic"
+    ],
+    "explanation": "Go cautiously and use it as you would an intersection with all-way stop signs."
+  },
+  {
+    "id": "rule-bus-behind",
+    "section": "rules",
+    "prompt": "How far back must you stop behind a school bus with flashing red lights?",
+    "choices": [
+      "At least 20 metres",
+      "At least 5 metres",
+      "At least 10 metres",
+      "At least 15 metres"
+    ],
+    "explanation": "Stay stopped until the bus moves, or the red lights stop flashing and the stop arm is no longer out."
+  },
+  {
+    "id": "rule-bus-oncoming",
+    "section": "rules",
+    "prompt": "You are approaching a school bus from the front on a road without a median. Its red lights are flashing. What must you do?",
+    "choices": [
+      "Stop",
+      "Slow to 20 km/h",
+      "Keep going with caution",
+      "Move to the shoulder and keep going"
+    ],
+    "explanation": "Traffic in both directions must stop unless a median strip divides the road."
+  },
+  {
+    "id": "rule-bus-median",
+    "section": "rules",
+    "prompt": "A school bus with flashing red lights is stopped on a road with a median strip. Who must stop?",
+    "choices": [
+      "Only vehicles approaching from behind the bus",
+      "Vehicles in both directions",
+      "Only vehicles approaching from the front",
+      "No one"
+    ],
+    "explanation": "With a median strip, only traffic coming from the rear of the bus must stop."
+  },
+  {
+    "id": "rule-cyclist",
+    "section": "rules",
+    "prompt": "How much space must you leave when passing a cyclist, where practical?",
+    "choices": [
+      "At least one metre",
+      "At least 30 centimetres",
+      "At least half a metre",
+      "No set distance"
+    ],
+    "explanation": "Leave at least one metre, and change lanes to pass whenever possible."
+  },
+  {
+    "id": "rule-crossover",
+    "section": "rules",
+    "prompt": "When may you drive on after stopping for someone at a pedestrian crossover?",
+    "choices": [
+      "When they have completely crossed the road",
+      "When they pass the front of your vehicle",
+      "When they reach the centre line",
+      "As soon as they wave you through"
+    ],
+    "explanation": "Drivers and cyclists must wait until pedestrians have completely crossed."
+  },
+  {
+    "id": "rule-streetcar",
+    "section": "rules",
+    "prompt": "How far behind a stopped streetcar's rear doors must you stay when there is no passenger island?",
+    "choices": [
+      "At least two metres",
+      "At least half a metre",
+      "At least one metre",
+      "You may pass slowly"
+    ],
+    "explanation": "Stay at least two metres behind the rear doors where passengers are getting on or off."
+  },
+  {
+    "id": "rule-bus-bay",
+    "section": "rules",
+    "prompt": "A city bus in a bus bay signals left, ready to rejoin traffic. You are in the lane beside it. What must you do?",
+    "choices": [
+      "Let the bus re-enter traffic",
+      "Speed up to pass it",
+      "Sound your horn",
+      "Move into the bus bay"
+    ],
+    "explanation": "You must let the bus back in when it signals from a bus bay."
+  },
+  {
+    "id": "rule-hydrant",
+    "section": "rules",
+    "prompt": "How close to a fire hydrant may you park?",
+    "choices": [
+      "No closer than three metres",
+      "No closer than one metre",
+      "No closer than two metres",
+      "Any distance, for five minutes"
+    ],
+    "explanation": "Do not park within three metres of a fire hydrant."
+  },
+  {
+    "id": "rule-park-lights",
+    "section": "rules",
+    "prompt": "How far from an intersection with traffic lights must you park?",
+    "choices": [
+      "At least 15 metres",
+      "At least 3 metres",
+      "At least 6 metres",
+      "At least 9 metres"
+    ],
+    "explanation": "Keep 15 metres away if there are traffic lights and nine metres if there are not."
+  },
+  {
+    "id": "rule-downhill",
+    "section": "rules",
+    "prompt": "How should you turn your front wheels when parking facing downhill?",
+    "choices": [
+      "Toward the curb or right shoulder",
+      "Toward the road",
+      "Straight ahead",
+      "It does not matter"
+    ],
+    "explanation": "If the brakes let go, this keeps the vehicle from rolling into traffic."
+  },
+  {
+    "id": "rule-uphill",
+    "section": "rules",
+    "prompt": "How should you turn your front wheels when parking uphill beside a curb?",
+    "choices": [
+      "To the left, toward the road",
+      "To the right, toward the curb",
+      "Straight ahead",
+      "It does not matter"
+    ],
+    "explanation": "The tires will catch the curb if the vehicle rolls backward. Without a curb, turn them right."
+  },
+  {
+    "id": "rule-solid-line",
+    "section": "rules",
+    "prompt": "What does a solid line at the left of your lane mean?",
+    "choices": [
+      "It is unsafe to pass",
+      "You may pass if the way is clear",
+      "The lane is for bicycles",
+      "The lane is ending"
+    ],
+    "explanation": "A broken line means you may pass if the way is clear."
+  },
+  {
+    "id": "rule-yellow-line",
+    "section": "rules",
+    "prompt": "What do yellow lines on the road separate?",
+    "choices": [
+      "Traffic travelling in opposite directions",
+      "Traffic travelling in the same direction",
+      "Cars and trucks",
+      "The road and the shoulder"
+    ],
+    "explanation": "Yellow separates opposite directions. White separates lanes going the same way."
+  },
+  {
+    "id": "rule-pass-crossover",
+    "section": "rules",
+    "prompt": "How close to a pedestrian crossover is passing not permitted?",
+    "choices": [
+      "Within 30 metres",
+      "Within 5 metres",
+      "Within 10 metres",
+      "Within 15 metres"
+    ],
+    "explanation": "You may not pass within 30 metres of a pedestrian crossover."
+  },
+  {
+    "id": "rule-shoulder",
+    "section": "rules",
+    "prompt": "When may you drive on the right shoulder to pass?",
+    "choices": [
+      "When the vehicle ahead is turning left and the shoulder is paved",
+      "Whenever traffic is slow",
+      "When the shoulder is gravel and clear",
+      "Never"
+    ],
+    "explanation": "You may use a paved right shoulder only to pass a left-turning vehicle."
+  },
+  {
+    "id": "rule-low-beam",
+    "section": "rules",
+    "prompt": "Within what distance of an oncoming vehicle must you use low beams?",
+    "choices": [
+      "150 metres",
+      "30 metres",
+      "60 metres",
+      "100 metres"
+    ],
+    "explanation": "Use low beams within 150 metres of an oncoming vehicle, or within 60 metres when following one."
+  },
+  {
+    "id": "rule-fog",
+    "section": "rules",
+    "prompt": "Which headlights should you use in fog?",
+    "choices": [
+      "Low beams",
+      "High beams",
+      "Parking lights only",
+      "None"
+    ],
+    "explanation": "High beams reflect off the moisture in fog and make it harder to see."
+  },
+  {
+    "id": "rule-skid",
+    "section": "rules",
+    "prompt": "Your vehicle starts to skid. What should you do?",
+    "choices": [
+      "Ease off the accelerator or brake and steer where you want to go",
+      "Brake as hard as you can",
+      "Accelerate",
+      "Turn the wheel sharply away from the skid"
+    ],
+    "explanation": "Ease off, look and steer where you want to go, and avoid oversteering."
+  },
+  {
+    "id": "rule-emergency",
+    "section": "rules",
+    "prompt": "An emergency vehicle approaches with its lights flashing or siren sounding. What must you do?",
+    "choices": [
+      "Pull as near as practical to the right edge of the road and stop",
+      "Speed up to stay ahead",
+      "Stop where you are, in your lane",
+      "Slow down and keep driving"
+    ],
+    "explanation": "On a one-way road or divided highway with more than two lanes, move to the closest curb or edge."
+  },
+  {
+    "id": "rule-fire-truck",
+    "section": "rules",
+    "prompt": "How close may you follow a fire vehicle responding to an alarm?",
+    "choices": [
+      "No closer than 150 metres",
+      "No closer than 30 metres",
+      "No closer than 60 metres",
+      "No closer than 100 metres"
+    ],
+    "explanation": "It is illegal to follow within 150 metres."
+  },
+  {
+    "id": "rule-phone",
+    "section": "rules",
+    "prompt": "When may you use a hand-held phone while driving?",
+    "choices": [
+      "Only to call 911 in an emergency",
+      "At a red light",
+      "When traffic is stopped",
+      "When driving under 40 km/h"
+    ],
+    "explanation": "The law applies even when you are stopped in traffic or at a red light."
+  },
+  {
+    "id": "rule-plow",
+    "section": "rules",
+    "prompt": "What do flashing blue lights on a snow plow warn you of?",
+    "choices": [
+      "A wide, slow-moving vehicle",
+      "A police chase",
+      "A road closed to all traffic",
+      "A vehicle you should pass quickly"
+    ],
+    "explanation": "Never pass between plows that are staggered across a freeway."
+  }
+]
