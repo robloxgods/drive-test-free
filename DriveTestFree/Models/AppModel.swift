@@ -21,6 +21,8 @@ final class AppModel {
         var bookmarks: [Int: Date] = [:]
         var log: [LogEntry] = []
         var exam: Exam?
+        /// Optional, so files saved before this was added still load.
+        var browseID: Int?
     }
 
     let bank: QuestionBank
@@ -39,8 +41,8 @@ final class AppModel {
     private(set) var studyQuestion: Question
     var studyAnswer: Int?
 
-    /// Review mode's questions so far, in the order shown. Grows by one shuffled bank at a time.
-    private var browseOrder: [Int]
+    /// Review mode goes through every question in number order. The place is kept between launches.
+    private let browseOrder: [Int]
     private(set) var browseIndex = 0
     var browseQuestion: Question { bank[browseOrder[browseIndex]]! }
 
@@ -53,10 +55,11 @@ final class AppModel {
         self.bank = bank
         self.file = file
         studyQuestion = bank.all.randomElement()!
-        browseOrder = bank.all.map(\.id).shuffled()
+        browseOrder = bank.all.map(\.id).sorted()
         if let file, let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             bookmarks = saved.bookmarks.filter { bank[$0.key] != nil }
             log = saved.log.filter { bank[$0.questionID] != nil }
+            browseIndex = saved.browseID.flatMap { browseOrder.firstIndex(of: $0) } ?? 0
             if let exam = saved.exam, exam.sections.allSatisfy({ $0.questionIDs.allSatisfy { bank[$0] != nil } }) { self.exam = exam }
         }
     }
@@ -70,7 +73,7 @@ final class AppModel {
     }
 
     private func save() {
-        guard let file, let data = try? JSONEncoder().encode(Saved(bookmarks: bookmarks, log: log, exam: exam)) else { return }
+        guard let file, let data = try? JSONEncoder().encode(Saved(bookmarks: bookmarks, log: log, exam: exam, browseID: browseQuestion.id)) else { return }
         try? data.write(to: file, options: .atomic)
     }
 
@@ -87,16 +90,14 @@ final class AppModel {
         record(studyQuestion, answer: option, source: .study)
     }
 
-    func nextBrowseQuestion() {
-        if browseIndex == browseOrder.count - 1 {
-            var more = bank.all.map(\.id).shuffled()
-            if more.count > 1, more.first == browseOrder.last { more.swapAt(0, more.count - 1) }
-            browseOrder += more
-        }
-        browseIndex += 1
-    }
+    /// Moves through review mode, going from the last question back to the first and the other way round.
+    func nextBrowseQuestion() { browse(by: 1) }
+    func previousBrowseQuestion() { browse(by: -1) }
 
-    func previousBrowseQuestion() { browseIndex = max(0, browseIndex - 1) }
+    private func browse(by step: Int) {
+        browseIndex = (browseIndex + step + browseOrder.count) % browseOrder.count
+        save()
+    }
 
     // MARK: Review bookmarked
 
@@ -147,6 +148,9 @@ final class AppModel {
     }
 
     // MARK: Exam
+
+    /// True from the start of an exam until its results. The app hides its menu meanwhile.
+    var isTakingExam: Bool { exam.map { !$0.isFinished } ?? false }
 
     /// Submits the current section. When the exam finishes, its answers go into the log.
     func submitExamSection(now: Date = .now) {

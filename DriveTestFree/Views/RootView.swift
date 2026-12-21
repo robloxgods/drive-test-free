@@ -22,6 +22,7 @@ enum Tab: String, CaseIterable, Identifiable, Hashable {
 struct RootView: View {
     @State var tab: Tab = .study
     @State private var showSettings = false
+    @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
     #if os(iOS)
@@ -37,7 +38,16 @@ struct RootView: View {
     }
 
     var body: some View {
-        Group { if isCompact { tabs } else { sidebar } }
+        Group {
+            if isCompact {
+                tabs // ExamView hides the tab bar during an exam.
+            } else if model.isTakingExam {
+                NavigationStack { ExamView() }
+            } else {
+                sidebar
+            }
+        }
+            .onChange(of: model.isTakingExam, initial: true) { _, taking in if taking { tab = .exam } }
             .tint(.accentColor)
             .preferredColorScheme(appearance.scheme)
             .sheet(isPresented: $showSettings) { SettingsView() }
@@ -54,7 +64,6 @@ struct RootView: View {
                     item.screen.toolbar {
                         ToolbarItemGroup(placement: .cancellationAction) {
                             Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
-                            Button {} label: { Text("𝕏") }.disabled(true).accessibilityLabel("Follow on X, coming soon")
                         }
                     }
                 }
@@ -77,7 +86,6 @@ struct RootView: View {
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }
-                    Button {} label: { side("Follow on X") { Text("𝕏") } }.disabled(true).help("Coming soon")
                 }
                 .buttonStyle(.plain).padding(12)
             }

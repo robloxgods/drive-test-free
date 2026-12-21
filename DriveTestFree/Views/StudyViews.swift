@@ -52,7 +52,6 @@ private struct ReviewMode: View {
                 Button { model.previousBrowseQuestion() } label: { Label("Previous", systemImage: "chevron.left") }
                     .buttonStyle(MainButtonStyle(prominent: false))
                     .keyboardShortcut(.leftArrow, modifiers: [])
-                    .disabled(model.browseIndex == 0)
                 Button { model.nextBrowseQuestion() } label: {
                     HStack(spacing: 8) { Text("Next"); Image(systemName: "chevron.right").accessibilityHidden(true) }
                 }

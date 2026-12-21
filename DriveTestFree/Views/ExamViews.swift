@@ -10,6 +10,9 @@ struct ExamView: View {
             } else { ExamStart() }
         }
         .background(Color.page).navigationTitle("Exam").inlineTitle()
+        #if os(iOS)
+        .toolbar(model.isTakingExam ? .hidden : .visible, for: .tabBar)
+        #endif
     }
 }
 
@@ -147,14 +150,12 @@ private struct ExamRunner: View {
                         Label(clock(exam.elapsed(at: context.date)), systemImage: "stopwatch")
                             .font(.title3.monospacedDigit().weight(.semibold))
                     }
-                    if exam.mode == .custom {
-                        Button { askLeave = true } label: {
-                            Image(systemName: "power").font(.title3.weight(.bold)).foregroundStyle(Color.wrong)
-                                .frame(width: 44, height: 44).background(Color.wrong.opacity(0.12), in: Circle()).contentShape(Circle())
-                        }
-                        .buttonStyle(.plain).padding(.leading, 6)
-                        .accessibilityLabel("End exam without grading").help("End exam without grading")
+                    Button { askLeave = true } label: {
+                        Image(systemName: "power").font(.title3.weight(.bold)).foregroundStyle(Color.wrong)
+                            .frame(width: 44, height: 44).background(Color.wrong.opacity(0.12), in: Circle()).contentShape(Circle())
                     }
+                    .buttonStyle(.plain).padding(.leading, 6)
+                    .accessibilityLabel("End exam without grading").help("End exam without grading")
                 }
                 .readingWidth()
                 QuestionStrip(section: section) { index in edit { $0.index = index } }
@@ -187,11 +188,6 @@ private struct ExamRunner: View {
                     .disabled(section.index == section.questionIDs.count - 1).frame(width: 64)
                     .buttonStyle(MainButtonStyle(prominent: missing > 0)).keyboardShortcut(.rightArrow, modifiers: [])
                     .accessibilityLabel("Next question").help("Next question")
-            }
-        }
-        .toolbar {
-            if exam.mode == .official {
-                ToolbarItem(placement: .primaryAction) { Button("End exam") { askLeave = true } }
             }
         }
         .alert(missing == 1 ? "1 question is not answered" : "\(missing) questions are not answered", isPresented: $askUnanswered) {

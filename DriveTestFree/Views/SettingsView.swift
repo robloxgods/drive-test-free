@@ -7,9 +7,16 @@ enum Appearance: String, CaseIterable, Identifiable {
 }
 
 enum AppIconChoice: String, CaseIterable, Identifiable {
-    case standard = "AppIcon", night = "AppIconNight", white = "AppIconWhite"
+    case standard = "AppIcon"
+    case black = "AppIcon1", forest = "AppIcon2", blackWhite = "AppIcon3", greenSign = "AppIcon4"
+    case gold = "AppIcon5", green = "AppIcon6", blueWhite = "AppIcon7", purple = "AppIcon8"
     var id: String { rawValue }
-    var title: String { switch self { case .standard: "Green"; case .night: "Night"; case .white: "White" } }
+    var title: String {
+        switch self {
+        case .standard: "Blue"; case .black: "Black"; case .forest: "Forest"; case .blackWhite: "Black and white"
+        case .greenSign: "Green sign"; case .gold: "Gold"; case .green: "Green"; case .blueWhite: "Blue and white"; case .purple: "Purple"
+        }
+    }
 
     @MainActor func apply() async -> Bool {
         #if os(macOS)
@@ -27,6 +34,8 @@ struct SettingsView: View {
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
     @State private var iconFailed = false
+    /// The icon list starts closed every time Settings opens.
+    @State private var showIcons = false
 
     var body: some View {
         NavigationStack {
@@ -36,19 +45,35 @@ struct SettingsView: View {
                         .pickerStyle(.segmented).labelsHidden()
                 }
                 Section {
-                    HStack(spacing: 0) {
-                        ForEach(AppIconChoice.allCases) { choice in
-                            Button { Task { if await choice.apply() { icon = choice } else { iconFailed = true } } } label: {
-                                VStack(spacing: 6) {
-                                    Image(choice.rawValue + "Preview").resizable().scaledToFit().frame(width: 72, height: 72)
-                                        .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
-                                    Label(choice.title, systemImage: icon == choice ? "checkmark.circle.fill" : "circle")
-                                        .font(.subheadline).foregroundStyle(icon == choice ? Color.accentColor : .primary)
-                                }.frame(maxWidth: .infinity).contentShape(Rectangle())
+                    DisclosureGroup(isExpanded: $showIcons) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 14) {
+                            ForEach(AppIconChoice.allCases) { choice in
+                                Button { Task { if await choice.apply() { icon = choice } else { iconFailed = true } } } label: {
+                                    VStack(spacing: 6) {
+                                        Image(choice.rawValue + "Preview").resizable().scaledToFit().frame(width: 72, height: 72)
+                                            .overlay(alignment: .topTrailing) {
+                                                if icon == choice {
+                                                    Image(systemName: "checkmark.circle.fill").font(.title3)
+                                                        .foregroundStyle(.white, Color.accentColor).offset(x: 2, y: 2)
+                                                }
+                                            }
+                                        Text(choice.title).font(.caption).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
+                                            .foregroundStyle(icon == choice ? Color.accentColor : .primary)
+                                            .fontWeight(icon == choice ? .semibold : .regular)
+                                    }.frame(maxWidth: .infinity).contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain).accessibilityLabel(choice.title).accessibilityAddTraits(icon == choice ? .isSelected : [])
                             }
-                            .buttonStyle(.plain).accessibilityAddTraits(icon == choice ? .isSelected : [])
+                        }.padding(.vertical, 8)
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(icon.rawValue + "Preview").resizable().scaledToFit().frame(width: 36, height: 36)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Change app icon")
+                                Text(icon.title).font(.footnote).foregroundStyle(.secondary)
+                            }
                         }
-                    }.padding(.vertical, 6)
+                    }
                 } header: { Text("App icon") } footer: {
                     #if os(macOS)
                     Text("On a Mac, this changes the Dock icon while the app is open.")
