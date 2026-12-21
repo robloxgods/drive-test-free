@@ -168,8 +168,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Ontario G1 Driving Test";
-				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphone*]" = G1DrivingTest;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ontario G1 Driving Exam";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphone*]" = G1DrivingExam;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
@@ -196,8 +196,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Ontario G1 Driving Test";
-				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphone*]" = G1DrivingTest;
+				INFOPLIST_KEY_CFBundleDisplayName = "Ontario G1 Driving Exam";
+				"INFOPLIST_KEY_CFBundleDisplayName[sdk=iphone*]" = G1DrivingExam;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;

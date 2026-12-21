@@ -2,7 +2,7 @@
 
 Last updated: December 21, 2026
 
-These terms apply to Ontario G1 Driving Test (the "app"). By using the app, you agree to them. If you do not agree, please do not use the app.
+These terms apply to Ontario G1 Driving Exam (the "app"). By using the app, you agree to them. If you do not agree, please do not use the app.
 
 ## What the app is
 

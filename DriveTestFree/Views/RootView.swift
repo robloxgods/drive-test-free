@@ -82,7 +82,7 @@ struct RootView: View {
             #else
             .navigationSplitViewColumnWidth(min: 210, ideal: 230)
             #endif
-            .navigationTitle("G1 Driving Test")
+            .navigationTitle("G1 Driving Exam")
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }
