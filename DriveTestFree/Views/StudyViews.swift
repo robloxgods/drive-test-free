@@ -1,0 +1,94 @@
+import SwiftUI
+
+struct StudyView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        VStack(spacing: 0) {
+            Picker("Mode", selection: $model.studyMode) {
+                ForEach(AppModel.StudyMode.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented).labelsHidden().readingWidth(420).padding(.vertical, 10)
+
+            switch model.studyMode {
+            case .practice: PracticeMode()
+            case .review: ReviewMode()
+            }
+        }
+        .background(Color.page).navigationTitle("Study").inlineTitle()
+    }
+}
+
+private struct PracticeMode: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        ScrollView {
+            QuestionCard(question: model.studyQuestion, answer: model.studyAnswer, onAnswer: model.answerStudy)
+                .readingWidth().padding(.vertical, 12)
+        }
+        .id(model.studyQuestion.id)
+        .bottomBar {
+            Button("Next question") { model.nextStudyQuestion() }
+                .buttonStyle(MainButtonStyle(prominent: model.studyAnswer != nil))
+                .keyboardShortcut(.return, modifiers: [])
+        }
+    }
+}
+
+/// Reads through questions with the answer already showing. Nothing here is answered or logged.
+private struct ReviewMode: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        ScrollView {
+            QuestionCard(question: model.browseQuestion, answer: nil, style: .reveal)
+                .readingWidth().padding(.vertical, 12)
+        }
+        .id(model.browseIndex)
+        .bottomBar {
+            HStack(spacing: 10) {
+                Button { model.previousBrowseQuestion() } label: { Label("Previous", systemImage: "chevron.left") }
+                    .buttonStyle(MainButtonStyle(prominent: false))
+                    .keyboardShortcut(.leftArrow, modifiers: [])
+                    .disabled(model.browseIndex == 0)
+                Button { model.nextBrowseQuestion() } label: {
+                    HStack(spacing: 8) { Text("Next"); Image(systemName: "chevron.right").accessibilityHidden(true) }
+                }
+                .buttonStyle(MainButtonStyle())
+                .keyboardShortcut(.rightArrow, modifiers: [])
+            }
+        }
+    }
+}
+
+struct ReviewView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Group {
+            if let question = model.reviewQuestion {
+                ScrollView {
+                    QuestionCard(question: question, answer: model.reviewAnswer, source: .review, onAnswer: model.answerReview)
+                        .readingWidth().padding(.vertical, 12)
+                }
+                .id(question.id)
+                .bottomBar {
+                    VStack(spacing: 8) {
+                        Button("Next bookmark") { model.nextReviewQuestion() }
+                            .buttonStyle(MainButtonStyle(prominent: model.reviewAnswer != nil))
+                            .keyboardShortcut(.return, modifiers: [])
+                        Text(model.bookmarks.count == 1 ? "1 question bookmarked" : "\(model.bookmarks.count) questions bookmarked")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+            } else {
+                ContentUnavailableView("Nothing to review yet", systemImage: "bookmark",
+                                       description: Text("Bookmark a question in Study or Exam and it will come up here."))
+            }
+        }
+        .background(Color.page).navigationTitle("Review bookmarked").inlineTitle()
+        .onAppear { if model.reviewQuestion.map({ !model.isBookmarked($0) }) ?? true { model.nextReviewQuestion() } }
+    }
+}

@@ -1,0 +1,165 @@
+import Foundation
+import Observation
+
+struct LogEntry: Codable, Identifiable, Equatable {
+    enum Kind: String, Codable, CaseIterable { case right, wrong, bookmarked }
+    enum Source: String, Codable { case study, review, exam, other }
+    var id = UUID()
+    let questionID: Int
+    let kind: Kind
+    let source: Source
+    let date: Date
+}
+
+/// Everything the user builds up while studying. Saved to one file on this device.
+@MainActor @Observable
+final class AppModel {
+    /// The log keeps this many right or wrong answers. Bookmarks are counted separately.
+    static let logLimit = 1000
+
+    private struct Saved: Codable {
+        var bookmarks: [Int: Date] = [:]
+        var log: [LogEntry] = []
+        var exam: Exam?
+    }
+
+    let bank: QuestionBank
+    private let file: URL?
+    private(set) var bookmarks: [Int: Date] = [:]
+    /// Newest first.
+    private(set) var log: [LogEntry] = []
+    var exam: Exam? { didSet { if exam != oldValue { save() } } }
+
+    // Study tab. Practice and review keep separate places, so switching modes loses nothing.
+    enum StudyMode: String, CaseIterable, Identifiable {
+        case practice = "Practice mode", review = "Review mode"
+        var id: String { rawValue }
+    }
+    var studyMode = StudyMode.practice
+    private(set) var studyQuestion: Question
+    var studyAnswer: Int?
+
+    /// Review mode's questions so far, in the order shown. Grows by one shuffled bank at a time.
+    private var browseOrder: [Int]
+    private(set) var browseIndex = 0
+    var browseQuestion: Question { bank[browseOrder[browseIndex]]! }
+
+    // Review bookmarked tab: a shuffled deck, so every bookmark comes up before any repeats.
+    private(set) var reviewQuestion: Question?
+    var reviewAnswer: Int?
+    private var reviewDeck: [Int] = []
+
+    init(bank: QuestionBank = .bundled, file: URL? = AppModel.defaultFile) {
+        self.bank = bank
+        self.file = file
+        studyQuestion = bank.all.randomElement()!
+        browseOrder = bank.all.map(\.id).shuffled()
+        if let file, let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
+            bookmarks = saved.bookmarks.filter { bank[$0.key] != nil }
+            log = saved.log.filter { bank[$0.questionID] != nil }
+            if let exam = saved.exam, exam.sections.allSatisfy({ $0.questionIDs.allSatisfy { bank[$0] != nil } }) { self.exam = exam }
+        }
+    }
+
+    nonisolated static var defaultFile: URL? {
+        guard let folder = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true) else { return nil }
+        // A Mac app that is not sandboxed shares this folder with other apps, so use a folder of our own.
+        let own = folder.appending(path: Bundle.main.bundleIdentifier ?? "DriveTestFree")
+        try? FileManager.default.createDirectory(at: own, withIntermediateDirectories: true)
+        return own.appending(path: "progress.json")
+    }
+
+    private func save() {
+        guard let file, let data = try? JSONEncoder().encode(Saved(bookmarks: bookmarks, log: log, exam: exam)) else { return }
+        try? data.write(to: file, options: .atomic)
+    }
+
+    // MARK: Study
+
+    func nextStudyQuestion() {
+        studyQuestion = bank.all.filter { $0.id != studyQuestion.id }.randomElement() ?? studyQuestion
+        studyAnswer = nil
+    }
+
+    func answerStudy(_ option: Int) {
+        guard studyAnswer == nil else { return }
+        studyAnswer = option
+        record(studyQuestion, answer: option, source: .study)
+    }
+
+    func nextBrowseQuestion() {
+        if browseIndex == browseOrder.count - 1 {
+            var more = bank.all.map(\.id).shuffled()
+            if more.count > 1, more.first == browseOrder.last { more.swapAt(0, more.count - 1) }
+            browseOrder += more
+        }
+        browseIndex += 1
+    }
+
+    func previousBrowseQuestion() { browseIndex = max(0, browseIndex - 1) }
+
+    // MARK: Review bookmarked
+
+    func nextReviewQuestion() {
+        reviewDeck.removeAll { bookmarks[$0] == nil }
+        if reviewDeck.isEmpty {
+            reviewDeck = bookmarks.keys.shuffled()
+            // The next card is taken from the end, so keep the last question away from there.
+            if reviewDeck.count > 1, reviewDeck.last == reviewQuestion?.id { reviewDeck.swapAt(0, reviewDeck.count - 1) }
+        }
+        reviewQuestion = reviewDeck.popLast().flatMap { bank[$0] }
+        reviewAnswer = nil
+    }
+
+    func answerReview(_ option: Int) {
+        guard reviewAnswer == nil, let reviewQuestion else { return }
+        reviewAnswer = option
+        record(reviewQuestion, answer: option, source: .review)
+    }
+
+    // MARK: Bookmarks
+
+    func isBookmarked(_ question: Question) -> Bool { bookmarks[question.id] != nil }
+
+    func toggleBookmark(_ question: Question, source: LogEntry.Source, now: Date = .now) {
+        if bookmarks.removeValue(forKey: question.id) == nil {
+            bookmarks[question.id] = now
+            add([LogEntry(questionID: question.id, kind: .bookmarked, source: source, date: now)])
+        }
+        save()
+    }
+
+    // MARK: Log
+
+    private func record(_ question: Question, answer: Int, source: LogEntry.Source) {
+        add([LogEntry(questionID: question.id, kind: answer == question.correctOptionId ? .right : .wrong, source: source, date: .now)])
+        save()
+    }
+
+    private func add(_ entries: [LogEntry]) {
+        log.insert(contentsOf: entries, at: 0)
+        var answers = 0, marks = 0
+        log.removeAll { entry in
+            if entry.kind == .bookmarked { marks += 1; return marks > Self.logLimit }
+            answers += 1
+            return answers > Self.logLimit
+        }
+    }
+
+    // MARK: Exam
+
+    /// Submits the current section. When the exam finishes, its answers go into the log.
+    func submitExamSection(now: Date = .now) {
+        guard var exam, !exam.isFinished else { return }
+        exam.submitSection(now: now)
+        if exam.isFinished {
+            let entries = exam.sections.flatMap { section in
+                section.questionIDs.map { id in
+                    LogEntry(questionID: id, kind: section.answers[id] == bank[id]?.correctOptionId ? .right : .wrong, source: .exam, date: now)
+                }
+            }
+            add(entries.reversed())
+        }
+        self.exam = exam
+    }
+}

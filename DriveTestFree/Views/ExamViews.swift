@@ -1,0 +1,310 @@
+import SwiftUI
+
+struct ExamView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Group {
+            if let exam = model.exam {
+                if exam.isFinished { ExamResults(exam: exam) } else { ExamRunner(exam: exam) }
+            } else { ExamStart() }
+        }
+        .background(Color.page).navigationTitle("Exam").inlineTitle()
+    }
+}
+
+func clock(_ seconds: TimeInterval) -> String {
+    let s = Int(seconds)
+    return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%02d:%02d", s / 60, s % 60)
+}
+
+// MARK: - Start
+
+private struct ExamStart: View {
+    @Environment(AppModel.self) private var model
+    @AppStorage("customRules") private var rules = 10
+    @AppStorage("customSigns") private var signs = 10
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 36) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Official exam").font(.title.bold())
+                    Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 right in each section to pass.")
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Start official exam") { model.exam = .official(bank: model.bank) }
+                        .buttonStyle(MainButtonStyle()).padding(.top, 6)
+                }
+                Divider()
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Custom exam").font(.title.bold())
+                    Text("Choose how many of each question to answer.")
+                    CountField(title: "Rules questions", count: $rules, limit: model.bank.count(.rules))
+                    CountField(title: "Sign questions", count: $signs, limit: model.bank.count(.signs))
+                    Button("Start custom exam") {
+                        model.exam = Exam(mode: .custom, counts: [.rules: rules, .signs: signs], bank: model.bank)
+                    }
+                    .buttonStyle(MainButtonStyle(prominent: false)).disabled(rules + signs == 0)
+                }
+            }
+            .readingWidth().padding(.vertical, 24)
+        }
+    }
+}
+
+private struct CountField: View {
+    let title: String
+    @Binding var count: Int
+    let limit: Int
+
+    private var limited: Binding<Int> { Binding { min(max(count, 0), limit) } set: { count = min(max($0, 0), limit) } }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text("Up to \(limit)").font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer()
+            TextField(title, value: limited, format: .number).labelsHidden()
+                .multilineTextAlignment(.center).font(.title3.monospacedDigit())
+                .textFieldStyle(.plain).frame(width: 64, height: 44)
+                .background(Color.page, in: RoundedRectangle(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.hairline))
+                #if os(iOS)
+                .keyboardType(.numberPad)
+                #endif
+            Stepper(title, value: limited, in: 0...limit).labelsHidden()
+        }
+        .padding(16).background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+// MARK: - Taking the exam
+
+private struct ExamRunner: View {
+    let exam: Exam
+    @Environment(AppModel.self) private var model
+    @State private var askUnanswered = false
+    @State private var askSubmitAnyway = false
+    @State private var askSubmit = false
+    @State private var askLeave = false
+
+    private var section: Exam.Section { exam.section }
+    private func edit(_ change: (inout Exam.Section) -> Void) {
+        guard var exam = model.exam, !exam.isFinished else { return }
+        change(&exam.section)
+        model.exam = exam
+    }
+
+    var body: some View {
+        let id = section.currentID
+        let missing = section.unanswered.count
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(section.category.title).font(.headline)
+                        Text("Section \(exam.sectionIndex + 1) of \(exam.sections.count) · \(section.questionIDs.count - missing) of \(section.questionIDs.count) answered")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    TimelineView(.periodic(from: exam.started, by: 1)) { context in
+                        Label(clock(exam.elapsed(at: context.date)), systemImage: "stopwatch")
+                            .font(.title3.monospacedDigit().weight(.semibold))
+                    }
+                }
+                .readingWidth()
+                QuestionStrip(section: section) { index in edit { $0.index = index } }
+            }
+            .padding(.vertical, 12)
+            Divider()
+            if let question = model.bank[id] {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        HStack {
+                            Text("Question \(section.index + 1) of \(section.questionIDs.count)").font(.headline)
+                            Spacer()
+                            let isSaved = section.saved.contains(id)
+                            Button { edit { if $0.saved.remove(id) == nil { $0.saved.insert(id) } } } label: {
+                                Label(isSaved ? "Saved for later" : "Save for later", systemImage: isSaved ? "star.fill" : "star")
+                                    .font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 44)
+                                    .foregroundStyle(isSaved ? Color.black : Color.primary)
+                                    .background(isSaved ? Color.saved : Color.panel, in: Capsule())
+                            }
+                            .buttonStyle(.plain).help("Mark this question so you can come back to it")
+                        }
+                        QuestionCard(question: question, answer: section.answers[id], style: .exam, source: .exam) { option in
+                            edit { $0.answers[id] = option }
+                        }
+                    }
+                    .readingWidth().padding(.vertical, 14)
+                }
+                .id(id)
+            }
+        }
+        .bottomBar {
+            VStack(spacing: 10) {
+                HStack(spacing: 10) {
+                    Button("Previous") { edit { $0.index -= 1 } }.disabled(section.index == 0)
+                        .buttonStyle(MainButtonStyle(prominent: false)).keyboardShortcut(.leftArrow, modifiers: [])
+                    Button("Next") { edit { $0.index += 1 } }.disabled(section.index == section.questionIDs.count - 1)
+                        .buttonStyle(MainButtonStyle(prominent: missing > 0)).keyboardShortcut(.rightArrow, modifiers: [])
+                }
+                Button(exam.isLastSection ? "Submit exam" : "Submit section") { if missing > 0 { askUnanswered = true } else { askSubmit = true } }
+                    .buttonStyle(MainButtonStyle(prominent: missing == 0))
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) { Button("End exam") { askLeave = true } }
+        }
+        .alert(missing == 1 ? "1 question is not answered" : "\(missing) questions are not answered", isPresented: $askUnanswered) {
+            Button("Go to question", role: .cancel) {
+                if let first = section.unanswered.first, let index = section.questionIDs.firstIndex(of: first) { edit { $0.index = index } }
+            }
+            Button("Submit anyway") { DispatchQueue.main.async { askSubmitAnyway = true } }
+        } message: { Text("Answer every question in this section before you submit it.") }
+        .alert("Unanswered questions count as wrong", isPresented: $askSubmitAnyway) {
+            Button("Keep working", role: .cancel) {}
+            Button("Submit", role: .destructive) { model.submitExamSection() }
+        } message: { Text("Each unanswered question will be graded as incorrect. You can’t come back to this section.") }
+        .alert(exam.isLastSection ? "Submit your exam?" : "Submit this section?", isPresented: $askSubmit) {
+            Button("Keep checking", role: .cancel) {}
+            Button("Submit") { model.submitExamSection() }
+        } message: { Text(exam.isLastSection ? "You’ll see your results next." : "You can’t come back to this section after you submit it.") }
+        .alert("End this exam?", isPresented: $askLeave) {
+            Button("Keep going", role: .cancel) {}
+            Button("End exam", role: .destructive) { model.exam = nil }
+        } message: { Text("Your answers will be lost and you won’t get a result.") }
+    }
+}
+
+/// Numbered buttons for jumping between questions. Green is answered, yellow is saved.
+private struct QuestionStrip: View {
+    let section: Exam.Section
+    let go: (Int) -> Void
+
+    var body: some View {
+        ScrollViewReader { reader in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(section.questionIDs.enumerated()), id: \.element) { index, id in
+                        let isSaved = section.saved.contains(id), isAnswered = section.answers[id] != nil, isCurrent = index == section.index
+                        Button { go(index) } label: {
+                            Text("\(index + 1)").font(.subheadline.monospacedDigit().weight(.semibold))
+                                .foregroundStyle(isSaved ? Color.black : isAnswered ? Color.onAccent : Color.primary)
+                                .frame(minWidth: 40, minHeight: 40)
+                                .background(isSaved ? Color.saved : isAnswered ? Color.accentColor : Color.panel, in: RoundedRectangle(cornerRadius: 10))
+                                .overlay(alignment: .bottom) {
+                                    if isSaved && isAnswered { Capsule().fill(.black).frame(width: 16, height: 3).padding(.bottom, 4) }
+                                }
+                                .padding(3)
+                                .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(isCurrent ? Color.primary : .clear, lineWidth: 2))
+                        }
+                        .buttonStyle(.plain).id(index)
+                        .accessibilityLabel("Question \(index + 1)")
+                        .accessibilityValue([isCurrent ? "current" : nil, isAnswered ? "answered" : "not answered", isSaved ? "saved" : nil].compactMap { $0 }.joined(separator: ", "))
+                    }
+                }.padding(.horizontal, 20)
+            }
+            .onChange(of: section.index) { _, index in withAnimation { reader.scrollTo(index, anchor: .center) } }
+            .onAppear { reader.scrollTo(section.index, anchor: .center) }
+        }
+        .frame(maxWidth: 720).frame(maxWidth: .infinity)
+    }
+}
+
+// MARK: - Results
+
+private struct ExamResults: View {
+    let exam: Exam
+    @Environment(AppModel.self) private var model
+    @State private var opened: Question?
+
+    var body: some View {
+        let bank = model.bank, total = exam.total(bank: bank)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let passed = exam.passed(bank: bank) {
+                        Label(passed ? "Passed" : "Not passed", systemImage: passed ? "checkmark.seal.fill" : "xmark.seal.fill")
+                            .font(.title.bold()).foregroundStyle(passed ? Color.right : Color.wrong)
+                    }
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                        Text("\(total.percent)%").font(.system(size: 72, weight: .bold)).minimumScaleFactor(0.6).lineLimit(1)
+                        Text("\(total.right) of \(total.total) right").font(.title3)
+                    }
+                    Label("Time \(clock(exam.elapsed()))", systemImage: "stopwatch").foregroundStyle(.secondary)
+                    if exam.mode == .custom {
+                        Text("Test outcome is only available on Official Exam mode").font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                VStack(spacing: 18) {
+                    ForEach(exam.sections, id: \.category) { section in
+                        ScoreBar(title: section.category.title, score: exam.score(section, bank: bank), official: exam.mode == .official)
+                    }
+                }
+                .padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 16))
+                Button("Start a new exam") { model.exam = nil }.buttonStyle(MainButtonStyle())
+                ForEach(exam.sections, id: \.category) { section in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(section.category.title).font(.title2.bold()).padding(.bottom, 4)
+                        LazyVStack(spacing: 0) {
+                            ForEach(section.questionIDs, id: \.self) { id in
+                                if let question = bank[id] { row(question, section.answers[id]) }
+                            }
+                        }
+                    }
+                }
+            }
+            .readingWidth().padding(.vertical, 24)
+        }
+        .navigationDestination(item: $opened) { question in
+            ScrollView {
+                QuestionCard(question: question, answer: exam.sections.compactMap { $0.answers[question.id] }.first, style: .results, source: .exam)
+                    .readingWidth().padding(.vertical, 16)
+            }.background(Color.page).navigationTitle("Question \(question.id)").inlineTitle()
+        }
+    }
+
+    private func row(_ question: Question, _ answer: Int?) -> some View {
+        let isRight = answer == question.correctOptionId
+        return VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                Button { opened = question } label: {
+                    QuestionRow(question: question, detail: isRight ? "Right" : answer == nil ? "Not answered" : "Wrong",
+                                mark: (isRight ? "checkmark.circle.fill" : "xmark.circle.fill", isRight ? .right : .wrong)) {}
+                }.buttonStyle(.plain)
+                BookmarkButton(question: question, source: .exam)
+            }.padding(.vertical, 6)
+            Divider()
+        }
+    }
+}
+
+private struct ScoreBar: View {
+    let title: String
+    let score: Exam.Score
+    let official: Bool
+
+    var body: some View {
+        let ok = !official || score.right >= Exam.officialPass
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).font(.headline)
+                Spacer()
+                Text("\(score.right)/\(score.total)").monospacedDigit()
+                Text("\(score.percent)%").font(.headline.monospacedDigit()).frame(minWidth: 56, alignment: .trailing)
+            }
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.hairline)
+                    Capsule().fill(!official ? Color.accentColor : ok ? Color.right : Color.wrong)
+                        .frame(width: proxy.size.width * CGFloat(score.right) / CGFloat(max(score.total, 1)))
+                }
+            }.frame(height: 10)
+            if official { Text(ok ? "Section passed" : "Needs at least \(Exam.officialPass) right").font(.subheadline).foregroundStyle(.secondary) }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
