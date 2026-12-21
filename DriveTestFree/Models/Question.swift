@@ -23,6 +23,29 @@ struct Question: Codable, Identifiable, Hashable {
     let options: [Option]
     let correctOptionId: Int
     let explanation: String
+
+    /// The options in a mixed-up order. The same seed always gives the same order, so a question
+    /// keeps its order while it is on screen and for the whole of an exam.
+    func options(shuffledWith seed: UInt64) -> [Option] {
+        var rng = SeededGenerator(seed: seed ^ (UInt64(id) &* 0x9E37_79B9_7F4A_7C15))
+        return options.shuffled(using: &rng)
+    }
+
+    /// A new seed for `options(shuffledWith:)`.
+    static func newShuffle() -> UInt64 { .random(in: .min ... .max) }
+}
+
+/// SplitMix64: a small generator that gives the same numbers for the same seed.
+struct SeededGenerator: RandomNumberGenerator {
+    private var state: UInt64
+    init(seed: UInt64) { state = seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
+    }
 }
 
 struct QuestionBank {

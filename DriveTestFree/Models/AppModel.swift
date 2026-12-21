@@ -40,6 +40,10 @@ final class AppModel {
     var studyMode = StudyMode.practice
     private(set) var studyQuestion: Question
     var studyAnswer: Int?
+    /// A new option order each time a question is shown in study, review mode and review bookmarked.
+    private(set) var studyShuffle = Question.newShuffle()
+    private(set) var browseShuffle = Question.newShuffle()
+    private(set) var reviewShuffle = Question.newShuffle()
 
     /// Review mode goes through every question in number order. The place is kept between launches.
     private let browseOrder: [Int]
@@ -82,6 +86,7 @@ final class AppModel {
     func nextStudyQuestion() {
         studyQuestion = bank.all.filter { $0.id != studyQuestion.id }.randomElement() ?? studyQuestion
         studyAnswer = nil
+        studyShuffle = Question.newShuffle()
     }
 
     func answerStudy(_ option: Int) {
@@ -96,6 +101,7 @@ final class AppModel {
 
     private func browse(by step: Int) {
         browseIndex = (browseIndex + step + browseOrder.count) % browseOrder.count
+        browseShuffle = Question.newShuffle()
         save()
     }
 
@@ -110,6 +116,7 @@ final class AppModel {
         }
         reviewQuestion = reviewDeck.popLast().flatMap { bank[$0] }
         reviewAnswer = nil
+        reviewShuffle = Question.newShuffle()
     }
 
     func answerReview(_ option: Int) {

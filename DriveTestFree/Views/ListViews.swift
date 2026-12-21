@@ -10,8 +10,8 @@ struct LogView: View {
         VStack(spacing: 0) {
             Picker("Show", selection: $filter) {
                 Text("All").tag(LogEntry.Kind?.none)
-                Text("Right").tag(LogEntry.Kind?.some(.right))
-                Text("Wrong").tag(LogEntry.Kind?.some(.wrong))
+                Text("Correct").tag(LogEntry.Kind?.some(.right))
+                Text("Incorrect").tag(LogEntry.Kind?.some(.wrong))
                 Text("Bookmarked").tag(LogEntry.Kind?.some(.bookmarked))
             }
             .pickerStyle(.segmented).labelsHidden().readingWidth().padding(.vertical, 10)
@@ -37,7 +37,7 @@ struct LogView: View {
     }
 
     private func detail(_ entry: LogEntry) -> String {
-        let kind = switch entry.kind { case .right: "Right"; case .wrong: "Wrong"; case .bookmarked: "Bookmarked" }
+        let kind = switch entry.kind { case .right: "Correct"; case .wrong: "Incorrect"; case .bookmarked: "Bookmarked" }
         let place = switch entry.source { case .study: " in Study"; case .review: " in Review"; case .exam: " in Exam"; case .other: "" }
         return "\(kind)\(place) · \(entry.date.formatted(date: .abbreviated, time: .shortened))"
     }

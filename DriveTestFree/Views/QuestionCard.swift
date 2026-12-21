@@ -17,6 +17,8 @@ struct QuestionCard: View {
     var heading: String?
     /// Adds a Save button. Used in exams to mark a question to come back to.
     var saved: Binding<Bool>?
+    /// Decides the order of the options. See `Question.options(shuffledWith:)`.
+    var shuffle: UInt64 = 0
     var onAnswer: (Int) -> Void = { _ in }
 
     @Environment(AppModel.self) private var model
@@ -52,7 +54,8 @@ struct QuestionCard: View {
                 .accessibilityAddTraits(.isHeader)
 
             VStack(spacing: 10) {
-                ForEach(question.options) { option in row(option) }
+                let options = question.options(shuffledWith: shuffle)
+                ForEach(Array(options.enumerated()), id: \.element.id) { place, option in row(option, key: place + 1) }
             }
 
             if graded {
@@ -70,10 +73,11 @@ struct QuestionCard: View {
     private var verdict: String {
         if style == .reveal { return "Why this is correct" }
         guard let answer else { return "Not answered" }
-        return answer == question.correctOptionId ? "Correct" : "Not quite"
+        return answer == question.correctOptionId ? "Correct" : "Incorrect"
     }
 
-    private func row(_ option: Question.Option) -> some View {
+    /// `key` is the option's place on screen, so pressing 1 on a keyboard picks the top option.
+    private func row(_ option: Question.Option, key: Int) -> some View {
         let picked = answer == option.id
         let isRight = graded && option.id == question.correctOptionId
         let isWrong = graded && picked && !isRight
@@ -93,7 +97,7 @@ struct QuestionCard: View {
         }
         .buttonStyle(.plain)
         .allowsHitTesting(!graded)
-        .keyboardShortcut(KeyEquivalent(Character("\(option.id)")), modifiers: [])
+        .keyboardShortcut(KeyEquivalent(Character("\(key)")), modifiers: [])
         .accessibilityValue(isRight ? "Correct answer" : isWrong ? "Your answer, incorrect" : picked ? "Selected" : "")
     }
 }
@@ -158,9 +162,10 @@ struct QuestionRow<Trailing: View>: View {
 /// A question opened from a list, with its answer showing.
 struct QuestionDetail: View {
     let question: Question
+    @State private var shuffle = Question.newShuffle()
     var body: some View {
         ScrollView {
-            QuestionCard(question: question, answer: nil, style: .reveal, source: .other)
+            QuestionCard(question: question, answer: nil, style: .reveal, source: .other, shuffle: shuffle)
                 .readingWidth().padding(.vertical, 16)
         }
         .background(Color.page).navigationTitle("Question \(question.id)").inlineTitle()

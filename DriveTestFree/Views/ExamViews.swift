@@ -35,7 +35,7 @@ private struct ExamStart: View {
             VStack(alignment: .leading, spacing: 36) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Official exam").font(.title.bold())
-                    Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 right in each section to pass.")
+                    Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 correct in each section to pass.")
                         .fixedSize(horizontal: false, vertical: true)
                     Button("Start official exam") { model.exam = .official(bank: model.bank) }
                         .buttonStyle(MainButtonStyle()).padding(.top, 6)
@@ -168,7 +168,7 @@ private struct ExamRunner: View {
                                  heading: "Question \(section.index + 1) of \(section.questionIDs.count)",
                                  saved: Binding { section.saved.contains(id) } set: { on in
                                      edit { if on { $0.saved.insert(id) } else { $0.saved.remove(id) } }
-                                 }) { option in
+                                 }, shuffle: exam.shuffle) { option in
                         edit { $0.answers[id] = option }
                     }
                     .readingWidth().padding(.vertical, 14)
@@ -196,7 +196,7 @@ private struct ExamRunner: View {
             }
             Button("Submit anyway") { DispatchQueue.main.async { askSubmitAnyway = true } }
         } message: { Text("Answer every question in this section before you submit it.") }
-        .alert("Unanswered questions count as wrong", isPresented: $askSubmitAnyway) {
+        .alert("Unanswered questions count as incorrect", isPresented: $askSubmitAnyway) {
             Button("Keep working", role: .cancel) {}
             Button("Submit", role: .destructive) { model.submitExamSection() }
         } message: { Text("Each unanswered question will be graded as incorrect. You can’t come back to this section.") }
@@ -264,7 +264,7 @@ private struct ExamResults: View {
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 14) {
                         Text("\(total.percent)%").font(.system(size: 72, weight: .bold)).minimumScaleFactor(0.6).lineLimit(1)
-                        Text("\(total.right) of \(total.total) right").font(.title3)
+                        Text("\(total.right) of \(total.total) correct").font(.title3)
                     }
                     Label("Time \(clock(exam.elapsed()))", systemImage: "stopwatch").foregroundStyle(.secondary)
                     if exam.mode == .custom {
@@ -293,7 +293,7 @@ private struct ExamResults: View {
         }
         .navigationDestination(item: $opened) { question in
             ScrollView {
-                QuestionCard(question: question, answer: exam.sections.compactMap { $0.answers[question.id] }.first, style: .results, source: .exam)
+                QuestionCard(question: question, answer: exam.sections.compactMap { $0.answers[question.id] }.first, style: .results, source: .exam, shuffle: exam.shuffle)
                     .readingWidth().padding(.vertical, 16)
             }.background(Color.page).navigationTitle("Question \(question.id)").inlineTitle()
         }
@@ -304,7 +304,7 @@ private struct ExamResults: View {
         return VStack(spacing: 0) {
             HStack(spacing: 4) {
                 Button { opened = question } label: {
-                    QuestionRow(question: question, detail: isRight ? "Right" : answer == nil ? "Not answered" : "Wrong",
+                    QuestionRow(question: question, detail: isRight ? "Correct" : answer == nil ? "Not answered" : "Incorrect",
                                 mark: (isRight ? "checkmark.circle.fill" : "xmark.circle.fill", isRight ? .right : .wrong)) {}
                 }.buttonStyle(.plain)
                 BookmarkButton(question: question, source: .exam)
@@ -335,7 +335,7 @@ private struct ScoreBar: View {
                         .frame(width: proxy.size.width * CGFloat(score.right) / CGFloat(max(score.total, 1)))
                 }
             }.frame(height: 10)
-            if official { Text(ok ? "Section passed" : "Needs at least \(Exam.officialPass) right").font(.subheadline).foregroundStyle(.secondary) }
+            if official { Text(ok ? "Section passed" : "Needs at least \(Exam.officialPass) correct").font(.subheadline).foregroundStyle(.secondary) }
         }
         .accessibilityElement(children: .combine)
     }

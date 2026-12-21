@@ -25,7 +25,7 @@ private struct PracticeMode: View {
 
     var body: some View {
         ScrollView {
-            QuestionCard(question: model.studyQuestion, answer: model.studyAnswer, onAnswer: model.answerStudy)
+            QuestionCard(question: model.studyQuestion, answer: model.studyAnswer, shuffle: model.studyShuffle, onAnswer: model.answerStudy)
                 .readingWidth().padding(.vertical, 12)
         }
         .id(model.studyQuestion.id)
@@ -43,7 +43,7 @@ private struct ReviewMode: View {
 
     var body: some View {
         ScrollView {
-            QuestionCard(question: model.browseQuestion, answer: nil, style: .reveal)
+            QuestionCard(question: model.browseQuestion, answer: nil, style: .reveal, shuffle: model.browseShuffle)
                 .readingWidth().padding(.vertical, 12)
         }
         .id(model.browseIndex)
@@ -69,7 +69,7 @@ struct ReviewView: View {
         Group {
             if let question = model.reviewQuestion {
                 ScrollView {
-                    QuestionCard(question: question, answer: model.reviewAnswer, source: .review, onAnswer: model.answerReview)
+                    QuestionCard(question: question, answer: model.reviewAnswer, source: .review, shuffle: model.reviewShuffle, onAnswer: model.answerReview)
                         .readingWidth().padding(.vertical, 12)
                 }
                 .id(question.id)

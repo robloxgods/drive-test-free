@@ -28,12 +28,16 @@ struct Exam: Codable, Equatable {
     let started: Date
     private(set) var ended: Date?
     private(set) var sectionIndex = 0
+    /// Mixes up the options, the same way for the whole exam. Exams saved before this was added have none.
+    private(set) var optionShuffle: UInt64?
+    var shuffle: UInt64 { optionShuffle ?? 0 }
     var sections: [Section]
 
     /// Sections asked for with no questions are left out. Counts are limited to what the bank holds.
     init?(mode: Mode, counts: [Question.Category: Int], bank: QuestionBank, now: Date = .now) {
         self.mode = mode
         started = now
+        optionShuffle = Question.newShuffle()
         sections = Question.Category.allCases.compactMap { category in
             let pool = bank.all.filter { $0.category == category }.map(\.id).shuffled()
             let picked = Array(pool.prefix(max(0, counts[category] ?? 0)))

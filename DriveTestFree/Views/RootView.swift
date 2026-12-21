@@ -42,7 +42,8 @@ struct RootView: View {
             if isCompact {
                 tabs // ExamView hides the tab bar during an exam.
             } else if model.isTakingExam {
-                NavigationStack { ExamView() }
+                // The sidebar is hidden during an exam, so Settings moves to the top bar.
+                NavigationStack { ExamView().toolbar { settingsToolbarItem } }
             } else {
                 sidebar
             }
@@ -50,10 +51,11 @@ struct RootView: View {
             .onChange(of: model.isTakingExam, initial: true) { _, taking in if taking { tab = .exam } }
             .tint(.accentColor)
             .preferredColorScheme(appearance.scheme)
-            .sheet(isPresented: $showSettings) { SettingsView() }
+            .appTextSize()
+            .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
             .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in showSettings = true }
             #if os(macOS)
-            .task { if icon != .standard { _ = await icon.apply() } }
+            .task { _ = await icon.apply() }
             #endif
     }
 
@@ -61,15 +63,23 @@ struct RootView: View {
         TabView(selection: $tab) {
             ForEach(Tab.allCases) { item in
                 NavigationStack {
-                    item.screen.toolbar {
-                        ToolbarItemGroup(placement: .cancellationAction) {
-                            Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
-                        }
-                    }
+                    item.screen.toolbar { settingsToolbarItem }
                 }
                 .tabItem { Label(item.short, systemImage: item.symbol) }.tag(item)
             }
         }
+    }
+
+    private var settingsToolbarItem: some ToolbarContent {
+        #if os(iOS)
+        ToolbarItem(placement: .topBarLeading) { settingsButton }
+        #else
+        ToolbarItem(placement: .navigation) { settingsButton }
+        #endif
+    }
+
+    private var settingsButton: some View {
+        Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.help("Settings")
     }
 
     private var sidebar: some View {

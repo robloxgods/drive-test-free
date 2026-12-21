@@ -6,6 +6,63 @@ enum Appearance: String, CaseIterable, Identifiable {
     var scheme: ColorScheme? { switch self { case .system: nil; case .light: .light; case .dark: .dark } }
 }
 
+/// The text size setting, 1 to 5. 3 is the size set on the device; each step is one size smaller or larger.
+/// Only iPhone and iPad use it, because macOS doesn't resize text this way.
+enum TextSize {
+    static let key = "textSize"
+    static let standard = 3
+    static let steps = 1...5
+
+    static func adjusted(_ base: DynamicTypeSize, step: Int) -> DynamicTypeSize {
+        let all = DynamicTypeSize.allCases
+        let start = all.firstIndex(of: base) ?? all.firstIndex(of: .large)!
+        return all[min(max(start + step - standard, 0), all.count - 1)]
+    }
+}
+
+private struct TypeSizeBaseKey: EnvironmentKey { static let defaultValue: DynamicTypeSize? = nil }
+extension EnvironmentValues {
+    /// The device's own text size, before the app's setting is applied.
+    var typeSizeBase: DynamicTypeSize? {
+        get { self[TypeSizeBaseKey.self] }
+        set { self[TypeSizeBaseKey.self] = newValue }
+    }
+}
+
+private struct AppTextSize: ViewModifier {
+    @AppStorage(TextSize.key) private var step = TextSize.standard
+    @Environment(\.dynamicTypeSize) private var current
+    @Environment(\.typeSizeBase) private var base
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        // Using the saved base means applying this twice (for example in a sheet) gives the same size.
+        let device = base ?? current
+        content.dynamicTypeSize(TextSize.adjusted(device, step: step)).environment(\.typeSizeBase, device)
+        #else
+        content
+        #endif
+    }
+}
+
+extension View {
+    /// Greys out and switches off a part of Settings while an exam is running, so it can't distract.
+    func lockedDuringExam(_ locked: Bool) -> some View {
+        disabled(locked).greyedOut(locked)
+    }
+
+    func greyedOut(_ on: Bool) -> some View { opacity(on ? 0.4 : 1).saturation(on ? 0 : 1) }
+
+    /// Applies the text size chosen in Settings.
+    func appTextSize() -> some View { modifier(AppTextSize()) }
+}
+
+/// Links for the Social contacts section. Leave a link nil until it is ready: its button then does nothing.
+enum SocialLinks {
+    static let x: URL? = nil
+    static let discord: URL? = nil
+}
+
 enum AppIconChoice: String, CaseIterable, Identifiable {
     case standard = "AppIcon"
     case black = "AppIcon1", forest = "AppIcon2", blackWhite = "AppIcon3", greenSign = "AppIcon4"
@@ -21,21 +78,38 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     @MainActor func apply() async -> Bool {
         #if os(macOS)
         // macOS has no alternate icons, so this changes the Dock icon while the app is open.
-        NSApplication.shared.applicationIconImage = self == .standard ? nil : NSImage(named: rawValue + "Preview")
+        // The default icon is set here too: macOS caches app icons and can otherwise show an old or blank one.
+        NSApplication.shared.applicationIconImage = NSImage(named: rawValue + "Preview")
         return true
         #else
-        do { try await UIApplication.shared.setAlternateIconName(self == .standard ? nil : rawValue); return true } catch { return false }
+        let name = self == .standard ? nil : rawValue
+        // iPhone and iPad show an alert on every change, so don't set the icon it already has.
+        if UIApplication.shared.alternateIconName == name { return true }
+        do { try await UIApplication.shared.setAlternateIconName(name); return true } catch { return false }
         #endif
     }
 }
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
+    @AppStorage(TextSize.key) private var textSize = TextSize.standard
+    @Environment(\.openURL) private var openURL
     @State private var iconFailed = false
     /// The icon list starts closed every time Settings opens.
     @State private var showIcons = false
+
+    private var iconRowLabel: some View {
+        HStack(spacing: 12) {
+            Image(icon.rawValue + "Preview").resizable().scaledToFit().frame(width: 36, height: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Change app icon")
+                Text(icon.title).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -43,8 +117,42 @@ struct SettingsView: View {
                 Section("Appearance") {
                     Picker("Light or dark mode", selection: $appearance) { ForEach(Appearance.allCases) { Text($0.rawValue).tag($0) } }
                         .pickerStyle(.segmented).labelsHidden()
+                    #if os(iOS)
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Text("Text size")
+                            Spacer()
+                            if textSize != TextSize.standard {
+                                Button("Reset") { textSize = TextSize.standard }.font(.subheadline)
+                            }
+                        }
+                        Picker("Text size", selection: $textSize) {
+                            ForEach(TextSize.steps, id: \.self) { step in
+                                Text("\(step)").tag(step)
+                            }
+                        }
+                        .pickerStyle(.segmented).labelsHidden()
+                    }
+                    .padding(.vertical, 4)
+                    #endif
                 }
                 Section {
+                    if model.isTakingExam {
+                        // During an exam: the same row, greyed out, with nothing to open. A disabled dropdown
+                        // in an iOS list still opens, so it isn't used here.
+                        HStack(spacing: 12) {
+                            #if os(macOS)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            #endif
+                            iconRowLabel
+                            Spacer(minLength: 0)
+                            #if os(iOS)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            #endif
+                        }
+                        .greyedOut(true)
+                        .accessibilityElement(children: .combine).accessibilityHint("Available after your exam")
+                    } else {
                     DisclosureGroup(isExpanded: $showIcons) {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 14) {
                             ForEach(AppIconChoice.allCases) { choice in
@@ -65,22 +173,34 @@ struct SettingsView: View {
                                 .buttonStyle(.plain).accessibilityLabel(choice.title).accessibilityAddTraits(icon == choice ? .isSelected : [])
                             }
                         }.padding(.vertical, 8)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(icon.rawValue + "Preview").resizable().scaledToFit().frame(width: 36, height: 36)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Change app icon")
-                                Text(icon.title).font(.footnote).foregroundStyle(.secondary)
-                            }
-                        }
+                    } label: { iconRowLabel }
+                    // No modifiers on the dropdown itself: iOS stops opening a dropdown in a list once it is wrapped.
                     }
                 } header: { Text("App icon") } footer: {
-                    #if os(macOS)
-                    Text("On a Mac, this changes the Dock icon while the app is open.")
-                    #endif
+                    if model.isTakingExam {
+                        Text("Available after your exam.")
+                    } else {
+                        #if os(macOS)
+                        Text("On a Mac, this changes the Dock icon while the app is open.")
+                        #endif
+                    }
+                }
+                Section {
+                    // These do nothing until the links in SocialLinks are filled in.
+                    Group {
+                        Button { SocialLinks.x.map { openURL($0) } } label: {
+                            Label { Text("Follow us on X") } icon: { Text("𝕏").fontWeight(.bold) }
+                        }
+                        Button { SocialLinks.discord.map { openURL($0) } } label: {
+                            Label("Join our Discord", systemImage: "bubble.left.and.bubble.right")
+                        }
+                    }
+                    .lockedDuringExam(model.isTakingExam)
+                } header: { Text("Social contacts") } footer: {
+                    if model.isTakingExam { Text("Available after your exam.") }
                 }
                 Section("Help and legal") {
-                    ReportButton { Label("Report an issue", systemImage: "flag") }
+                    ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) }
                     NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") }
                     NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") }
                 }
@@ -94,6 +214,7 @@ struct SettingsView: View {
             .alert("The icon couldn’t be changed", isPresented: $iconFailed) { Button("OK", role: .cancel) {} }
         }
         .preferredColorScheme(appearance.scheme)
+        .appTextSize()
         #if os(macOS)
         .frame(width: 480, height: 540)
         #endif
