@@ -55,7 +55,6 @@ struct RootView: View {
                         ToolbarItemGroup(placement: .cancellationAction) {
                             Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
                             Button {} label: { Text("𝕏") }.disabled(true).accessibilityLabel("Follow on X, coming soon")
-                            Button {} label: { Label("Donate, coming soon", systemImage: "cup.and.saucer") }.disabled(true)
                         }
                     }
                 }
@@ -69,13 +68,16 @@ struct RootView: View {
             List(selection: Binding<Tab?> { tab } set: { if let new = $0 { tab = new } }) {
                 ForEach(Tab.allCases) { Label($0.title, systemImage: $0.symbol).padding(.vertical, 4).tag($0) }
             }
+            #if os(iOS)
+            .navigationSplitViewColumnWidth(280)
+            #else
             .navigationSplitViewColumnWidth(min: 210, ideal: 230)
+            #endif
             .navigationTitle("G1 Driving Test")
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }
                     Button {} label: { side("Follow on X") { Text("𝕏") } }.disabled(true).help("Coming soon")
-                    Button {} label: { side("Buy us a coffee") { Image(systemName: "cup.and.saucer") } }.disabled(true).help("Coming soon")
                 }
                 .buttonStyle(.plain).padding(12)
             }

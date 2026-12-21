@@ -25,6 +25,7 @@ private struct ExamStart: View {
     @AppStorage("customRulesText") private var rules = "10"
     @AppStorage("customSignsText") private var signs = "10"
     @State private var error: String?
+    @FocusState private var isTyping: Bool
 
     var body: some View {
         ScrollView {
@@ -39,9 +40,9 @@ private struct ExamStart: View {
                 Divider()
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Custom exam").font(.title.bold())
-                    Text("Choose how many of each question to answer.")
-                    CountField(title: "Rules questions", text: $rules, limit: model.bank.count(.rules))
-                    CountField(title: "Sign questions", text: $signs, limit: model.bank.count(.signs))
+                    Text("Choose how many questions to answer.")
+                    CountField(title: "Rules", text: $rules, limit: model.bank.count(.rules)).focused($isTyping)
+                    CountField(title: "Signs", text: $signs, limit: model.bank.count(.signs)).focused($isTyping)
                     Button("Start custom exam", action: startCustom)
                         .buttonStyle(MainButtonStyle(prominent: false))
                 }
@@ -49,6 +50,15 @@ private struct ExamStart: View {
             .readingWidth().padding(.vertical, 24)
         }
         .scrollDismissesKeyboard(.interactively)
+        #if os(iOS)
+        // The number pad has no key that closes it.
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { isTyping = false }
+            }
+        }
+        #endif
         .alert("The exam can’t start yet", isPresented: Binding { error != nil } set: { if !$0 { error = nil } }) {
             Button("OK", role: .cancel) {}
         } message: { Text(error ?? "") }
@@ -129,7 +139,7 @@ private struct ExamRunner: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(section.category.title).font(.headline)
-                        Text("Section \(exam.sectionIndex + 1) of \(exam.sections.count) · \(section.questionIDs.count - missing) of \(section.questionIDs.count) answered")
+                        Text("Section \(exam.sectionIndex + 1)/\(exam.sections.count) · \(section.questionIDs.count - missing)/\(section.questionIDs.count) answered")
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -153,22 +163,12 @@ private struct ExamRunner: View {
             Divider()
             if let question = model.bank[id] {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack {
-                            Text("Question \(section.index + 1) of \(section.questionIDs.count)").font(.headline)
-                            Spacer()
-                            let isSaved = section.saved.contains(id)
-                            Button { edit { if $0.saved.remove(id) == nil { $0.saved.insert(id) } } } label: {
-                                Label(isSaved ? "Saved for later" : "Save for later", systemImage: isSaved ? "star.fill" : "star")
-                                    .font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 44)
-                                    .foregroundStyle(isSaved ? Color.black : Color.primary)
-                                    .background(isSaved ? Color.saved : Color.panel, in: Capsule())
-                            }
-                            .buttonStyle(.plain).help("Mark this question so you can come back to it")
-                        }
-                        QuestionCard(question: question, answer: section.answers[id], style: .exam, source: .exam) { option in
-                            edit { $0.answers[id] = option }
-                        }
+                    QuestionCard(question: question, answer: section.answers[id], style: .exam, source: .exam,
+                                 heading: "Question \(section.index + 1) of \(section.questionIDs.count)",
+                                 saved: Binding { section.saved.contains(id) } set: { on in
+                                     edit { if on { $0.saved.insert(id) } else { $0.saved.remove(id) } }
+                                 }) { option in
+                        edit { $0.answers[id] = option }
                     }
                     .readingWidth().padding(.vertical, 14)
                 }
@@ -176,15 +176,17 @@ private struct ExamRunner: View {
             }
         }
         .bottomBar {
-            VStack(spacing: 10) {
-                HStack(spacing: 10) {
-                    Button("Previous") { edit { $0.index -= 1 } }.disabled(section.index == 0)
-                        .buttonStyle(MainButtonStyle(prominent: false)).keyboardShortcut(.leftArrow, modifiers: [])
-                    Button("Next") { edit { $0.index += 1 } }.disabled(section.index == section.questionIDs.count - 1)
-                        .buttonStyle(MainButtonStyle(prominent: missing > 0)).keyboardShortcut(.rightArrow, modifiers: [])
-                }
+            HStack(spacing: 10) {
+                Button { edit { $0.index -= 1 } } label: { Image(systemName: "chevron.left") }
+                    .disabled(section.index == 0).frame(width: 64)
+                    .buttonStyle(MainButtonStyle(prominent: false)).keyboardShortcut(.leftArrow, modifiers: [])
+                    .accessibilityLabel("Previous question").help("Previous question")
                 Button(exam.isLastSection ? "Submit exam" : "Submit section") { if missing > 0 { askUnanswered = true } else { askSubmit = true } }
                     .buttonStyle(MainButtonStyle(prominent: missing == 0))
+                Button { edit { $0.index += 1 } } label: { Image(systemName: "chevron.right") }
+                    .disabled(section.index == section.questionIDs.count - 1).frame(width: 64)
+                    .buttonStyle(MainButtonStyle(prominent: missing > 0)).keyboardShortcut(.rightArrow, modifiers: [])
+                    .accessibilityLabel("Next question").help("Next question")
             }
         }
         .toolbar {

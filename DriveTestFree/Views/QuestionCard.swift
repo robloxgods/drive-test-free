@@ -13,6 +13,10 @@ struct QuestionCard: View {
     let answer: Int?
     var style: Style = .study
     var source: LogEntry.Source = .study
+    /// Shown in place of the category and number, for example "Question 3 of 20".
+    var heading: String?
+    /// Adds a Save button. Used in exams to mark a question to come back to.
+    var saved: Binding<Bool>?
     var onAnswer: (Int) -> Void = { _ in }
 
     @Environment(AppModel.self) private var model
@@ -21,10 +25,12 @@ struct QuestionCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 4) {
-                Text("\(question.category.title) · No. \(question.id)")
-                    .font(style == .reveal ? .headline : .subheadline)
-                    .foregroundStyle(style == .reveal ? Color.primary : Color.secondary)
+                let strong = style == .reveal || heading != nil
+                Text(heading ?? "\(question.category.title) · No. \(question.id)")
+                    .font(strong ? .headline : .subheadline)
+                    .foregroundStyle(strong ? Color.primary : Color.secondary)
                 Spacer()
+                if let saved { SaveButton(isSaved: saved) }
                 ReportButton(question: question) {
                     Image(systemName: "flag.fill").foregroundStyle(Color.wrong).frame(width: 44, height: 44).contentShape(Rectangle())
                 }
@@ -89,6 +95,23 @@ struct QuestionCard: View {
         .allowsHitTesting(!graded)
         .keyboardShortcut(KeyEquivalent(Character("\(option.id)")), modifiers: [])
         .accessibilityValue(isRight ? "Correct answer" : isWrong ? "Your answer, incorrect" : picked ? "Selected" : "")
+    }
+}
+
+private struct SaveButton: View {
+    @Binding var isSaved: Bool
+
+    var body: some View {
+        Button { isSaved.toggle() } label: {
+            Label(isSaved ? "Saved" : "Save", systemImage: isSaved ? "star.fill" : "star")
+                .font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize()
+                .padding(.horizontal, 12).frame(minHeight: 36)
+                .foregroundStyle(isSaved ? Color.black : Color.primary)
+                .background(isSaved ? Color.saved : Color.panel, in: Capsule())
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isSaved ? "Saved for later" : "Save for later").help("Mark this question so you can come back to it")
     }
 }
 
