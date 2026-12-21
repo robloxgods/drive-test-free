@@ -22,8 +22,9 @@ func clock(_ seconds: TimeInterval) -> String {
 
 private struct ExamStart: View {
     @Environment(AppModel.self) private var model
-    @AppStorage("customRules") private var rules = 10
-    @AppStorage("customSigns") private var signs = 10
+    @AppStorage("customRulesText") private var rules = "10"
+    @AppStorage("customSignsText") private var signs = "10"
+    @State private var error: String?
 
     var body: some View {
         ScrollView {
@@ -39,42 +40,65 @@ private struct ExamStart: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Custom exam").font(.title.bold())
                     Text("Choose how many of each question to answer.")
-                    CountField(title: "Rules questions", count: $rules, limit: model.bank.count(.rules))
-                    CountField(title: "Sign questions", count: $signs, limit: model.bank.count(.signs))
-                    Button("Start custom exam") {
-                        model.exam = Exam(mode: .custom, counts: [.rules: rules, .signs: signs], bank: model.bank)
-                    }
-                    .buttonStyle(MainButtonStyle(prominent: false)).disabled(rules + signs == 0)
+                    CountField(title: "Rules questions", text: $rules, limit: model.bank.count(.rules))
+                    CountField(title: "Sign questions", text: $signs, limit: model.bank.count(.signs))
+                    Button("Start custom exam", action: startCustom)
+                        .buttonStyle(MainButtonStyle(prominent: false))
                 }
             }
             .readingWidth().padding(.vertical, 24)
         }
+        .scrollDismissesKeyboard(.interactively)
+        .alert("The exam can’t start yet", isPresented: Binding { error != nil } set: { if !$0 { error = nil } }) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(error ?? "") }
+    }
+
+    private func startCustom() {
+        let problems = [("Rules questions", rules, model.bank.count(.rules)), ("Sign questions", signs, model.bank.count(.signs))]
+            .compactMap { title, text, limit in Exam.countProblem(text, limit: limit).map { "\(title): \($0)" } }
+        guard problems.isEmpty else { error = problems.joined(separator: "\n"); return }
+        let number = { (text: String) in Int(text.trimmingCharacters(in: .whitespaces)) ?? 0 }
+        guard let exam = Exam(mode: .custom, counts: [.rules: number(rules), .signs: number(signs)], bank: model.bank) else {
+            error = "Choose at least one question."
+            return
+        }
+        model.exam = exam
     }
 }
 
 private struct CountField: View {
     let title: String
-    @Binding var count: Int
+    @Binding var text: String
     let limit: Int
 
-    private var limited: Binding<Int> { Binding { min(max(count, 0), limit) } set: { count = min(max($0, 0), limit) } }
+    private var number: Binding<Int> {
+        Binding { min(max(Int(text.trimmingCharacters(in: .whitespaces)) ?? 0, 0), limit) } set: { text = String($0) }
+    }
 
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline)
-                Text("Up to \(limit)").font(.subheadline).foregroundStyle(.secondary)
+        let problem = Exam.countProblem(text, limit: limit)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline)
+                    Text("Up to \(limit)").font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer()
+                TextField(title, text: $text).labelsHidden()
+                    .multilineTextAlignment(.center).font(.title3.monospacedDigit())
+                    .textFieldStyle(.plain).frame(width: 72, height: 44)
+                    .background(Color.page, in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(problem == nil ? Color.hairline : Color.wrong, lineWidth: problem == nil ? 1 : 2))
+                    #if os(iOS)
+                    .keyboardType(.numberPad)
+                    #endif
+                Stepper(title, value: number, in: 0...limit).labelsHidden()
             }
-            Spacer()
-            TextField(title, value: limited, format: .number).labelsHidden()
-                .multilineTextAlignment(.center).font(.title3.monospacedDigit())
-                .textFieldStyle(.plain).frame(width: 64, height: 44)
-                .background(Color.page, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Color.hairline))
-                #if os(iOS)
-                .keyboardType(.numberPad)
-                #endif
-            Stepper(title, value: limited, in: 0...limit).labelsHidden()
+            if let problem {
+                Label(problem, systemImage: "exclamationmark.circle.fill")
+                    .font(.subheadline).foregroundStyle(Color.wrong).fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(16).background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
     }
@@ -102,7 +126,7 @@ private struct ExamRunner: View {
         let missing = section.unanswered.count
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
+                HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(section.category.title).font(.headline)
                         Text("Section \(exam.sectionIndex + 1) of \(exam.sections.count) · \(section.questionIDs.count - missing) of \(section.questionIDs.count) answered")
@@ -112,6 +136,14 @@ private struct ExamRunner: View {
                     TimelineView(.periodic(from: exam.started, by: 1)) { context in
                         Label(clock(exam.elapsed(at: context.date)), systemImage: "stopwatch")
                             .font(.title3.monospacedDigit().weight(.semibold))
+                    }
+                    if exam.mode == .custom {
+                        Button { askLeave = true } label: {
+                            Image(systemName: "power").font(.title3.weight(.bold)).foregroundStyle(Color.wrong)
+                                .frame(width: 44, height: 44).background(Color.wrong.opacity(0.12), in: Circle()).contentShape(Circle())
+                        }
+                        .buttonStyle(.plain).padding(.leading, 6)
+                        .accessibilityLabel("End exam without grading").help("End exam without grading")
                     }
                 }
                 .readingWidth()
@@ -156,7 +188,9 @@ private struct ExamRunner: View {
             }
         }
         .toolbar {
-            ToolbarItem(placement: .primaryAction) { Button("End exam") { askLeave = true } }
+            if exam.mode == .official {
+                ToolbarItem(placement: .primaryAction) { Button("End exam") { askLeave = true } }
+            }
         }
         .alert(missing == 1 ? "1 question is not answered" : "\(missing) questions are not answered", isPresented: $askUnanswered) {
             Button("Go to question", role: .cancel) {
@@ -172,10 +206,10 @@ private struct ExamRunner: View {
             Button("Keep checking", role: .cancel) {}
             Button("Submit") { model.submitExamSection() }
         } message: { Text(exam.isLastSection ? "You’ll see your results next." : "You can’t come back to this section after you submit it.") }
-        .alert("End this exam?", isPresented: $askLeave) {
+        .alert("Are you sure you want to end this exam?", isPresented: $askLeave) {
             Button("Keep going", role: .cancel) {}
             Button("End exam", role: .destructive) { model.exam = nil }
-        } message: { Text("Your answers will be lost and you won’t get a result.") }
+        } message: { Text("The exam will end immediately. It won’t be graded and you won’t see any results.") }
     }
 }
 

@@ -46,6 +46,18 @@ struct Exam: Codable, Equatable {
         Exam(mode: .official, counts: [.rules: officialCount, .signs: officialCount], bank: bank)
     }
 
+    /// What is wrong with a typed question count, or nil if it can be used.
+    static func countProblem(_ text: String, limit: Int) -> String? {
+        let text = text.trimmingCharacters(in: .whitespaces)
+        if text.isEmpty { return "Enter a number from 0 to \(limit)." }
+        let digits = text.hasPrefix("-") ? text.dropFirst() : text[...]
+        guard !digits.isEmpty, digits.allSatisfy({ "0123456789".contains($0) }) else { return "Enter a whole number from 0 to \(limit)." }
+        if text.hasPrefix("-"), digits.contains(where: { $0 != "0" }) { return "The number can’t be negative." }
+        // Too long for Int also means far over the limit.
+        if Int(text) ?? .max > limit { return "There are only \(limit) questions. Enter \(limit) or fewer." }
+        return nil
+    }
+
     var isFinished: Bool { ended != nil }
     var isLastSection: Bool { sectionIndex == sections.count - 1 }
 

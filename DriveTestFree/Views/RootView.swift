@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Tab: String, CaseIterable, Identifiable, Hashable {
-    case study, review, log, bookmarks, exam
+    case study, exam, review, log, bookmarks
     var id: String { rawValue }
     /// Short names fit the tab bar on iPhone.
     var short: String { switch self { case .study: "Study"; case .review: "Review"; case .log: "Log"; case .bookmarks: "Bookmarks"; case .exam: "Exam" } }
