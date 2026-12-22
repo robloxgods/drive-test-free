@@ -1,10 +1,41 @@
 import SwiftUI
 
-/// The first page on iPhone and iPad: the app's name and a button for each place.
+/// The first page on iPhone and iPad: the app's name, a search bar and a button for each place.
 struct HomeView: View {
     enum Place { case study, questions, exam, review, log, bookmarks, settings }
 
     let open: (Place) -> Void
+    @State private var query = ""
+    @State private var showClearData = false
+
+    /// The buttons in order. `words` are what the search bar finds each one by.
+    private enum Item: CaseIterable {
+        case study, questions, exam, review, log, bookmarks, settings, tutorial, reset
+
+        var title: String {
+            switch self {
+            case .study: "Study"; case .questions: "Questions"; case .exam: "Exam"; case .review: "Review"; case .log: "Log"
+            case .bookmarks: "Bookmarks"; case .settings: "Settings"; case .tutorial: "Tutorial"; case .reset: "Reset"
+            }
+        }
+
+        var words: String {
+            let related = switch self {
+            case .study: "practice practise mode learn quiz random answer"
+            case .questions: "review mode all list answers explanations rules signs browse read"
+            case .exam: "test official custom timer timed mock g1 pass score results"
+            case .review: "bookmarked saved quiz practice practise again"
+            case .log: "logs history recent past answered correct incorrect wrong right"
+            case .bookmarks: "saved list favourites favorites"
+            case .settings: "appearance light dark mode text size color colour theme app icon social contacts x twitter discord help legal report issue problem terms service privacy policy data management preferences options"
+            case .tutorial: "help guide how to tour walkthrough learn"
+            case .reset: "clear my data delete erase remove logged questions bookmarks"
+            }
+            return title + " " + related
+        }
+    }
+
+    private var found: [Item] { Item.allCases.filter { Search.matches(query, $0.words) } }
 
     var body: some View {
         ScrollView {
@@ -12,25 +43,43 @@ struct HomeView: View {
                 Text("Ontario G1 Driving Exam")
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
+
+                SearchField(prompt: "Search", text: $query)
+                    .background(Color.panel, in: Capsule())
+                    .overlay(Capsule().stroke(Color.hairline, lineWidth: 1))
                     .padding(.bottom, 8)
 
-                button("Study", "book", .study)
-                button("Questions", "list.bullet.rectangle", .questions)
-                button("Exam", "checklist", .exam)
-                button("Review", "rectangle.stack", .review)
-                button("Log", "clock", .log)
-                button("Bookmarks", "bookmark", .bookmarks)
-                button("Settings", "gearshape", .settings)
-                NavigationLink { TutorialView() } label: { HomeButtonLabel(title: "Tutorial", symbol: "graduationcap") }
-                    .buttonStyle(HomeButtonStyle())
+                ForEach(found, id: \.self) { button($0) }
+                if found.isEmpty { NoResults() }
             }
             .readingWidth().padding(.vertical, 20)
         }
+        .scrollDismissesKeyboard(.immediately)
+        .clearDataAlerts(isPresented: $showClearData)
         .background(Color.page).navigationTitle("Home").inlineTitle()
     }
 
-    private func button(_ title: String, _ symbol: String, _ place: Place) -> some View {
-        Button { open(place) } label: { HomeButtonLabel(title: title, symbol: symbol) }
+    @ViewBuilder private func button(_ item: Item) -> some View {
+        switch item {
+        case .study: button(item, "book", .study)
+        case .questions: button(item, "list.bullet.rectangle", .questions)
+        case .exam: button(item, "checklist", .exam)
+        case .review: button(item, "rectangle.stack", .review)
+        case .log: button(item, "clock", .log)
+        case .bookmarks: button(item, "bookmark", .bookmarks)
+        case .settings: button(item, "gearshape", .settings)
+        case .tutorial:
+            NavigationLink { TutorialView() } label: { HomeButtonLabel(title: item.title, symbol: "graduationcap") }
+                .buttonStyle(HomeButtonStyle())
+        case .reset:
+            // The same options as Clear my Data in Settings.
+            Button { showClearData = true } label: { HomeButtonLabel(title: item.title, symbol: "minus.circle", color: .wrong) }
+                .buttonStyle(HomeButtonStyle())
+        }
+    }
+
+    private func button(_ item: Item, _ symbol: String, _ place: Place) -> some View {
+        Button { open(place) } label: { HomeButtonLabel(title: item.title, symbol: symbol) }
             .buttonStyle(HomeButtonStyle())
     }
 }
@@ -38,11 +87,16 @@ struct HomeView: View {
 private struct HomeButtonLabel: View {
     let title: String
     let symbol: String
+    /// Colours the icon and the text. Without it, the icon has the theme's colour.
+    var color: Color?
+    @Environment(\.theme) private var theme
+    @ScaledMetric(relativeTo: .title3) private var iconWidth = 28.0
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol).font(.title3).foregroundStyle(Color.accentColor).frame(width: 28)
+            Image(systemName: symbol).font(.title3).foregroundStyle(color ?? theme.accent).frame(width: iconWidth)
                 .accessibilityHidden(true)
-            Text(title).font(.headline).foregroundStyle(.primary)
+            Text(title).font(.headline).foregroundStyle(color ?? .primary)
             Spacer(minLength: 0)
         }
     }

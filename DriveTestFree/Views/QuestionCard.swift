@@ -22,6 +22,7 @@ struct QuestionCard: View {
     var onAnswer: (Int) -> Void = { _ in }
 
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     private var graded: Bool { style == .results || style == .reveal || (style == .study && answer != nil) }
 
     var body: some View {
@@ -81,7 +82,7 @@ struct QuestionCard: View {
         let picked = answer == option.id
         let isRight = graded && option.id == question.correctOptionId
         let isWrong = graded && picked && !isRight
-        let tint: Color = isRight ? .right : isWrong ? .wrong : .accentColor
+        let tint: Color = isRight ? .right : isWrong ? .wrong : theme.accent
         let marked = isRight || isWrong || (picked && !graded)
         return Button { onAnswer(option.id) } label: {
             HStack(spacing: 14) {
@@ -123,12 +124,13 @@ struct BookmarkButton: View {
     let question: Question
     var source: LogEntry.Source = .other
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let on = model.isBookmarked(question)
         Button { model.toggleBookmark(question, source: source) } label: {
             Image(systemName: on ? "bookmark.fill" : "bookmark")
-                .foregroundStyle(Color.accentColor).frame(width: 44, height: 44).contentShape(Rectangle())
+                .foregroundStyle(theme.accent).frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(on ? "Remove bookmark" : "Bookmark this question").help(on ? "Remove bookmark" : "Bookmark this question")

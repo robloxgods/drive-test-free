@@ -65,7 +65,7 @@ struct RootView: View {
             }
         }
             .onChange(of: model.isTakingExam, initial: true) { _, taking in if taking { tab = .exam } }
-            .tint(.accentColor)
+            .appTheme()
             .preferredColorScheme(appearance.scheme)
             .appTextSize()
             .environment(\.openPlace, open)
@@ -133,7 +133,13 @@ struct RootView: View {
     private var sidebar: some View {
         NavigationSplitView {
             List(selection: Binding<Tab?> { tab } set: { if let new = $0 { tab = new } }) {
-                ForEach(Tab.menu) { Label($0.title, systemImage: $0.symbol).padding(.vertical, 4).tag($0) }
+                ForEach(Tab.menu) { item in
+                    #if os(macOS)
+                    SidebarRow(item: item, isSelected: item == tab).tag(item)
+                    #else
+                    Label(item.title, systemImage: item.symbol).padding(.vertical, 4).tag(item)
+                    #endif
+                }
             }
             #if os(iOS)
             .navigationSplitViewColumnWidth(280)
@@ -161,3 +167,30 @@ struct RootView: View {
             .padding(.horizontal, 8).frame(minHeight: 36).contentShape(Rectangle())
     }
 }
+
+#if os(macOS)
+/// A row in the Mac sidebar. macOS draws its icons and selection in the app's fixed accent colour,
+/// so this draws them in the colour theme instead.
+private struct SidebarRow: View {
+    let item: Tab
+    let isSelected: Bool
+    @Environment(\.theme) private var theme
+    @Environment(\.controlActiveState) private var window
+
+    var body: some View {
+        let isActive = window != .inactive
+        let isFilled = isSelected && isActive
+        Label {
+            Text(item.title).foregroundStyle(isFilled ? theme.onAccent : .primary)
+        } icon: {
+            Image(systemName: item.symbol).foregroundStyle(isFilled ? theme.onAccent : isActive ? theme.accent : .secondary)
+        }
+        .padding(.vertical, 4)
+        .listRowBackground(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(isFilled ? theme.accent : isSelected ? Color.primary.opacity(0.12) : .clear)
+                .padding(.horizontal, 10)
+        )
+    }
+}
+#endif

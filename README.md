@@ -18,9 +18,11 @@ A free practice app for the Ontario G1 knowledge test, for **iPhone, iPad and Ma
 - **Shuffled answers**: the four choices appear in a new order each time, so you learn the answer rather than its position.
 - **Bookmarks and Review bookmarked**: save questions and go over them again.
 - **Question log**: your last correct and incorrect answers, which you can filter.
-- **Settings**
+- **Home page** (iPhone and iPad): a button for every part of the app, with a search bar.
+- **Settings**, with a search bar on iPhone and iPad
   - Light or dark mode.
   - Text size 1–5 (iPhone and iPad).
+  - Color theme: red, orange, yellow, green, blue, purple, white, or your own color.
   - Nine app icons to choose from.
   - Report an issue by email.
   - Terms of Service and Privacy Policy.

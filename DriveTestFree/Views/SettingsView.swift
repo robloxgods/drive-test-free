@@ -4,19 +4,34 @@ enum Appearance: String, CaseIterable, Identifiable {
     case system = "System", light = "Light", dark = "Dark"
     var id: String { rawValue }
     var scheme: ColorScheme? { switch self { case .system: nil; case .light: .light; case .dark: .dark } }
+
+    /// The same, for a sheet. A sheet that is already open keeps its last look when told `nil`,
+    /// so System is given as the device's own light or dark mode.
+    @MainActor var sheetScheme: ColorScheme? {
+        guard self == .system else { return scheme }
+        #if os(macOS)
+        return NSApplication.shared.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? .dark : .light
+        #else
+        let scene = UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first
+        return scene.map { $0.traitCollection.userInterfaceStyle == .dark ? .dark : .light }
+        #endif
+    }
 }
 
-/// The text size setting, 1 to 5. 3 is the size set on the device; each step is one size smaller or larger.
+/// The text size setting, 1 to 5. 3 is the size set on the device.
 /// Only iPhone and iPad use it, because macOS doesn't resize text this way.
 enum TextSize {
     static let key = "textSize"
     static let standard = 3
     static let steps = 1...5
+    /// How many of the system's sizes each step moves. With the device's usual size, text goes from
+    /// 17 points down to 14, the smallest the system has, and up to 28.
+    private static let change = [1: -3, 2: -2, 3: 0, 4: 2, 5: 4]
 
     static func adjusted(_ base: DynamicTypeSize, step: Int) -> DynamicTypeSize {
         let all = DynamicTypeSize.allCases
         let start = all.firstIndex(of: base) ?? all.firstIndex(of: .large)!
-        return all[min(max(start + step - standard, 0), all.count - 1)]
+        return all[min(max(start + (change[step] ?? 0), 0), all.count - 1)]
     }
 }
 
@@ -90,15 +105,44 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     }
 }
 
+/// The rows in Settings, and the words the search bar finds each one by.
+private enum SettingsRow {
+    case mode, textSize, color, icon, x, discord, report, terms, privacy, clear, erase
+
+    var words: String {
+        switch self {
+        case .mode: "Appearance light or dark mode system night"
+        case .textSize: "Appearance text size font bigger larger smaller"
+        case .color: "Appearance color colour theme custom accent red orange yellow green blue purple white black"
+        case .icon: "Change app icon icons logo " + AppIconChoice.allCases.map(\.title).joined(separator: " ")
+        case .x: "Social contacts follow us on X twitter"
+        case .discord: "Social contacts join our Discord chat"
+        case .report: "Help and legal report an issue problem bug mistake email contact support"
+        case .terms: "Help and legal terms of service conditions"
+        case .privacy: "Help and legal privacy policy"
+        case .clear: "Data management clear my data reset delete erase remove logged log questions bookmarks"
+        case .erase: "Data management erase all settings reset default defaults clear delete restore"
+        }
+    }
+}
+
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
+    @AppStorage(ColorTheme.key) private var colorTheme = ColorTheme.standard
+    @AppStorage(ColorTheme.customKey) private var customColor = ColorTheme.standardCustom
     @Environment(\.openURL) private var openURL
+    @Environment(\.colorScheme) private var colorScheme
+    /// Read so the page follows a change to the device's light or dark mode when the app comes back.
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var query = ""
+    private var theme: ThemeColors { ThemeColors(colorTheme, custom: customColor) }
     @State private var iconFailed = false
     @State private var showClearData = false
+    @State private var showEraseSettings = false
     /// The icon list starts closed every time Settings opens.
     @State private var showIcons = false
 
@@ -112,123 +156,284 @@ struct SettingsView: View {
         }
     }
 
+    /// Always true on the Mac, which has no search bar here.
+    private func shows(_ rows: SettingsRow...) -> Bool { rows.contains { Search.matches(query, $0.words) } }
+
     var body: some View {
+        let _ = scenePhase
         NavigationStack {
             Form {
-                Section("Appearance") {
-                    Picker("Light or dark mode", selection: $appearance) { ForEach(Appearance.allCases) { Text($0.rawValue).tag($0) } }
-                        .pickerStyle(.segmented).labelsHidden()
-                    #if os(iOS)
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack {
-                            Text("Text size")
-                            Spacer()
-                            if textSize != TextSize.standard {
-                                Button("Reset") { textSize = TextSize.standard }.font(.subheadline)
-                            }
-                        }
-                        Picker("Text size", selection: $textSize) {
-                            ForEach(TextSize.steps, id: \.self) { step in
-                                Text("\(step)").tag(step)
-                            }
-                        }
-                        .pickerStyle(.segmented).labelsHidden()
+                #if os(iOS)
+                Section { SearchField(prompt: "Search settings", text: $query).listRowInsets(EdgeInsets()) }
+                #endif
+                if shows(.mode, .textSize, .color) { appearanceSection }
+                if shows(.icon) { iconSection }
+                if shows(.x, .discord) { socialSection }
+                if shows(.report, .terms, .privacy) { helpSection }
+                if shows(.clear, .erase) { dataSection }
+                if !Search.isActive(query) {
+                    Section {} footer: {
+                        Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
                     }
-                    .padding(.vertical, 4)
-                    #endif
-                }
-                Section {
-                    if model.isTakingExam {
-                        // During an exam: the same row, greyed out, with nothing to open. A disabled dropdown
-                        // in an iOS list still opens, so it isn't used here.
-                        HStack(spacing: 12) {
-                            #if os(macOS)
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                            #endif
-                            iconRowLabel
-                            Spacer(minLength: 0)
-                            #if os(iOS)
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                            #endif
-                        }
-                        .greyedOut(true)
-                        .accessibilityElement(children: .combine).accessibilityHint("Available after your exam")
-                    } else {
-                    DisclosureGroup(isExpanded: $showIcons) {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 14) {
-                            ForEach(AppIconChoice.allCases) { choice in
-                                Button { Task { if await choice.apply() { icon = choice } else { iconFailed = true } } } label: {
-                                    VStack(spacing: 6) {
-                                        Image(choice.rawValue + "Preview").resizable().scaledToFit().frame(width: 72, height: 72)
-                                            .overlay(alignment: .topTrailing) {
-                                                if icon == choice {
-                                                    Image(systemName: "checkmark.circle.fill").font(.title3)
-                                                        .foregroundStyle(.white, Color.accentColor).offset(x: 2, y: 2)
-                                                }
-                                            }
-                                        Text(choice.title).font(.caption).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
-                                            .foregroundStyle(icon == choice ? Color.accentColor : .primary)
-                                            .fontWeight(icon == choice ? .semibold : .regular)
-                                    }.frame(maxWidth: .infinity).contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain).accessibilityLabel(choice.title).accessibilityAddTraits(icon == choice ? .isSelected : [])
-                            }
-                        }.padding(.vertical, 8)
-                    } label: { iconRowLabel }
-                    // No modifiers on the dropdown itself: iOS stops opening a dropdown in a list once it is wrapped.
-                    }
-                } header: { Text("App icon") } footer: {
-                    if model.isTakingExam {
-                        Text("Available after your exam.")
-                    } else {
-                        #if os(macOS)
-                        Text("On a Mac, this changes the Dock icon while the app is open.")
-                        #endif
-                    }
-                }
-                Section {
-                    // These do nothing until the links in SocialLinks are filled in.
-                    Group {
-                        Button { SocialLinks.x.map { openURL($0) } } label: {
-                            Label { Text("Follow us on X") } icon: { Text("𝕏").fontWeight(.bold) }
-                        }
-                        Button { SocialLinks.discord.map { openURL($0) } } label: {
-                            Label("Join our Discord", systemImage: "bubble.left.and.bubble.right")
-                        }
-                    }
-                    .lockedDuringExam(model.isTakingExam)
-                } header: { Text("Social contacts") } footer: {
-                    if model.isTakingExam { Text("Available after your exam.") }
-                }
-                Section("Help and legal") {
-                    #if os(macOS)
-                    // The Mac has no Home page, so the tutorial lives here.
-                    NavigationLink { TutorialView() } label: { Label("Tutorial", systemImage: "graduationcap") }
-                    #endif
-                    ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) }
-                    NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") }
-                    NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") }
-                }
-                Section("Data management") {
-                    Button { showClearData = true } label: {
-                        Label("Clear my Data", systemImage: "minus.circle").foregroundStyle(Color.wrong)
-                    }
-                }
-                Section {} footer: {
-                    Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
+                } else if !shows(.mode, .textSize, .color, .icon, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
+                    Section { NoResults().listRowBackground(Color.clear) }
                 }
             }
             .formStyle(.grouped)
+            #if os(iOS)
+            .scrollDismissesKeyboard(.immediately)
+            #endif
             .clearDataAlerts(isPresented: $showClearData)
+            .modifier(EraseSettingsAlerts(isPresented: $showEraseSettings))
             .navigationTitle("Settings").inlineTitle()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .alert("The icon couldn’t be changed", isPresented: $iconFailed) { Button("OK", role: .cancel) {} }
         }
-        .preferredColorScheme(appearance.scheme)
+        .appTheme()
+        .preferredColorScheme(appearance.sheetScheme)
         .appTextSize()
         #if os(macOS)
         .frame(width: 480, height: 540)
         #endif
+    }
+
+    private var appearanceSection: some View {
+        Section {
+            if shows(.mode) {
+                Picker("Light or dark mode", selection: $appearance) { ForEach(Appearance.allCases) { Text($0.rawValue).tag($0) } }
+                    .pickerStyle(.segmented).labelsHidden()
+            }
+            #if os(iOS)
+            if shows(.textSize) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text("Text size")
+                        Spacer()
+                        if textSize != TextSize.standard {
+                            Button("Reset") { textSize = TextSize.standard }.font(.subheadline)
+                        }
+                    }
+                    Picker("Text size", selection: $textSize) {
+                        ForEach(TextSize.steps, id: \.self) { step in
+                            Text("\(step)").tag(step)
+                        }
+                    }
+                    .pickerStyle(.segmented).labelsHidden()
+                }
+                .padding(.vertical, 4)
+            }
+            #endif
+            if shows(.color) {
+                colorGrid.lockedDuringExam(model.isTakingExam)
+                if colorTheme == .custom {
+                    ColorPicker("Custom color", selection: Binding { (RGB(hex: customColor) ?? RGB(0, 0, 0)).color } set: { customColor = RGB($0).hex },
+                                supportsOpacity: false)
+                        .lockedDuringExam(model.isTakingExam)
+                }
+            }
+        } header: { Text("Appearance") } footer: {
+            if shows(.color) && model.isTakingExam { Text("Available after your exam.") }
+        }
+    }
+
+    private var colorGrid: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Color theme")
+                Spacer()
+                if colorTheme != ColorTheme.standard {
+                    Button("Reset") { colorTheme = ColorTheme.standard }.font(.subheadline)
+                }
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 12) {
+                ForEach(ColorTheme.allCases) { choice in
+                    let isOn = colorTheme == choice
+                    // White turns black in light mode, so its name does too.
+                    let name = choice == .white && colorScheme == .light ? "Black" : choice.rawValue
+                    Button { colorTheme = choice } label: {
+                        VStack(spacing: 6) {
+                            swatch(choice).frame(width: 34, height: 34)
+                                .overlay(Circle().strokeBorder(Color.hairline, lineWidth: 1))
+                                .padding(4)
+                                .overlay(Circle().strokeBorder(isOn ? Color.primary : .clear, lineWidth: 2))
+                            Text(name).font(.caption).lineLimit(1).minimumScaleFactor(0.6)
+                                .fontWeight(isOn ? .semibold : .regular)
+                        }
+                        .frame(maxWidth: .infinity).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).accessibilityLabel(name).accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    @ViewBuilder private func swatch(_ choice: ColorTheme) -> some View {
+        switch choice {
+        case .custom: Circle().fill(AngularGradient(colors: [.red, .yellow, .green, .cyan, .blue, .purple, .red], center: .center))
+        default: Circle().fill(ThemeColors(choice, custom: customColor).accent)
+        }
+    }
+
+    private var iconSection: some View {
+        Section {
+            if model.isTakingExam {
+                // During an exam: the same row, greyed out, with nothing to open. A disabled dropdown
+                // in an iOS list still opens, so it isn't used here.
+                HStack(spacing: 12) {
+                    #if os(macOS)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    #endif
+                    iconRowLabel
+                    Spacer(minLength: 0)
+                    #if os(iOS)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    #endif
+                }
+                .greyedOut(true)
+                .accessibilityElement(children: .combine).accessibilityHint("Available after your exam")
+            } else {
+            DisclosureGroup(isExpanded: $showIcons) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 14) {
+                    ForEach(AppIconChoice.allCases) { choice in
+                        Button { Task { if await choice.apply() { icon = choice } else { iconFailed = true } } } label: {
+                            VStack(spacing: 6) {
+                                Image(choice.rawValue + "Preview").resizable().scaledToFit().frame(width: 72, height: 72)
+                                    .overlay(alignment: .topTrailing) {
+                                        if icon == choice {
+                                            Image(systemName: "checkmark.circle.fill").font(.title3)
+                                                .foregroundStyle(theme.onAccent, theme.accent).offset(x: 2, y: 2)
+                                        }
+                                    }
+                                Text(choice.title).font(.caption).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
+                                    .foregroundStyle(icon == choice ? theme.accent : .primary)
+                                    .fontWeight(icon == choice ? .semibold : .regular)
+                            }.frame(maxWidth: .infinity).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).accessibilityLabel(choice.title).accessibilityAddTraits(icon == choice ? .isSelected : [])
+                    }
+                }.padding(.vertical, 8)
+            } label: { iconRowLabel }
+            // No modifiers on the dropdown itself: iOS stops opening a dropdown in a list once it is wrapped.
+            }
+        } header: { Text("App icon") } footer: {
+            if model.isTakingExam {
+                Text("Available after your exam.")
+            } else {
+                #if os(macOS)
+                Text("On a Mac, this changes the Dock icon while the app is open.")
+                #endif
+            }
+        }
+    }
+
+    private var socialSection: some View {
+        Section {
+            // These do nothing until the links in SocialLinks are filled in.
+            Group {
+                if shows(.x) {
+                    Button { SocialLinks.x.map { openURL($0) } } label: {
+                        Label { Text("Follow us on X") } icon: { Text("𝕏").fontWeight(.bold) }
+                    }
+                }
+                if shows(.discord) {
+                    Button { SocialLinks.discord.map { openURL($0) } } label: {
+                        Label("Join our Discord", systemImage: "bubble.left.and.bubble.right")
+                    }
+                }
+            }
+            .lockedDuringExam(model.isTakingExam)
+        } header: { Text("Social contacts") } footer: {
+            if model.isTakingExam { Text("Available after your exam.") }
+        }
+    }
+
+    private var dataSection: some View {
+        Section {
+            if shows(.clear) {
+                Button { showClearData = true } label: {
+                    Label("Clear my Data", systemImage: "minus.circle").foregroundStyle(Color.wrong)
+                }
+            }
+            if shows(.erase) {
+                Button { showEraseSettings = true } label: {
+                    Label("Erase all Settings", systemImage: "trash").foregroundStyle(Color.wrong)
+                }
+                .lockedDuringExam(model.isTakingExam)
+            }
+        } header: { Text("Data management") } footer: {
+            if shows(.erase) && model.isTakingExam { Text("Available after your exam.") }
+        }
+    }
+
+    private var helpSection: some View {
+        Section("Help and legal") {
+            #if os(macOS)
+            // The Mac has no Home page, so the tutorial lives here.
+            NavigationLink { TutorialView() } label: { Label("Tutorial", systemImage: "graduationcap") }
+            #endif
+            if shows(.report) { ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) } }
+            if shows(.terms) { NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") } }
+            if shows(.privacy) { NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") } }
+        }
+    }
+}
+
+/// The check before setting everything in Settings back to its default, and the messages after it.
+private struct EraseSettingsAlerts: ViewModifier {
+    @Binding var isPresented: Bool
+    @AppStorage("appearance") private var appearance = Appearance.system
+    @AppStorage("appIcon") private var icon = AppIconChoice.standard
+    @AppStorage(TextSize.key) private var textSize = TextSize.standard
+    @AppStorage(ColorTheme.key) private var colorTheme = ColorTheme.standard
+    @AppStorage(ColorTheme.customKey) private var customColor = ColorTheme.standardCustom
+    @State private var erased = false
+    @State private var iconFailed = false
+
+    private var isDefault: Bool {
+        appearance == .system && icon == .standard && textSize == TextSize.standard
+            && colorTheme == ColorTheme.standard && customColor == ColorTheme.standardCustom
+    }
+
+    private func showing(_ whenDefault: Bool) -> Binding<Bool> {
+        Binding { isPresented && isDefault == whenDefault } set: { if !$0 { isPresented = false } }
+    }
+
+    func body(content: Content) -> some View {
+        // Kept in the background so their text colour changes nothing else.
+        content.background {
+            Color.clear
+                .alert("Are you sure?", isPresented: showing(false)) {
+                    Button("Cancel", role: .cancel) {}
+                    // Wait for this alert to close before changing anything or showing the next one.
+                    Button("Confirm", role: .destructive) { DispatchQueue.main.async { erase() } }
+                } message: {
+                    Text("This will clear all settings and reset them to their default settings. This action cannot be undone.")
+                }
+                .alert("Nothing to reset", isPresented: showing(true)) { Button("OK", role: .cancel) {} } message: {
+                    Text("All settings are already at their default settings.")
+                }
+                .alert("Settings successfully cleared", isPresented: $erased) { Button("OK", role: .cancel) {} } message: {
+                    Text("All settings have been reset to their default settings.")
+                }
+                .alert("The app icon couldn’t be reset", isPresented: $iconFailed) { Button("OK", role: .cancel) {} } message: {
+                    Text("All other settings have been reset to their default settings.")
+                }
+                .tint(.primary)
+        }
+    }
+
+    private func erase() {
+        appearance = .system
+        textSize = TextSize.standard
+        colorTheme = ColorTheme.standard
+        customColor = ColorTheme.standardCustom
+        Task {
+            // Let light or dark mode finish changing, so the next message opens in the right one.
+            try? await Task.sleep(for: .milliseconds(500))
+            if icon == .standard { erased = true; return }
+            if await AppIconChoice.standard.apply() { icon = .standard; erased = true } else { iconFailed = true }
+        }
     }
 }
 

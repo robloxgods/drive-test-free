@@ -8,9 +8,8 @@ extension Color {
     static let right = adaptive(light: (0.0, 0.48, 0.29), dark: (0.36, 0.83, 0.58))
     static let wrong = adaptive(light: (0.75, 0.10, 0.13), dark: (1.0, 0.52, 0.50))
     static let saved = adaptive(light: (0.98, 0.72, 0.05), dark: (1.0, 0.77, 0.20))
-    static let onAccent = adaptive(light: (1, 1, 1), dark: (0.03, 0.10, 0.07))
 
-    private static func adaptive(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
+    static func adaptive(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
         #if os(macOS)
         Color(nsColor: NSColor(name: nil) { look in
             let c = look.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
@@ -28,6 +27,7 @@ extension Color {
 struct MainButtonStyle: ButtonStyle {
     var prominent = true
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.theme) private var theme
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -35,8 +35,8 @@ struct MainButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .padding(.horizontal, 18)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .foregroundStyle(prominent ? Color.onAccent : Color.accentColor)
-            .background(prominent ? Color.accentColor : Color.panel, in: RoundedRectangle(cornerRadius: 14))
+            .foregroundStyle(prominent ? theme.onAccent : theme.accent)
+            .background(prominent ? theme.accent : Color.panel, in: RoundedRectangle(cornerRadius: 14))
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.4)
             .contentShape(RoundedRectangle(cornerRadius: 14))
     }

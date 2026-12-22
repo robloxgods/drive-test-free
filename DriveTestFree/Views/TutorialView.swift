@@ -49,7 +49,7 @@ extension TutorialStep {
                               "Click Save to mark a question you want to come back to",
                               "Submit each section when you’re done. You can’t go back to it after",
                               "The red power button ends the exam without grading it",
-                              "Settings stays available, but the app icon and social links are turned off until you finish"]),
+                              "Settings stays available, but the color theme, app icon, social links and Erase all Settings are turned off until you finish"]),
         TutorialStep(symbol: "rectangle.stack", title: "Review",
                      text: "Quiz yourself on the questions you’ve bookmarked, so you can practise the ones you find hardest.",
                      points: ["Answer them just like in Study",
@@ -66,6 +66,7 @@ extension TutorialStep {
         TutorialStep(symbol: "gearshape", title: "Settings",
                      text: "Open Settings from the bottom of the sidebar, or press Command-comma.",
                      points: ["Choose System, Light or Dark appearance",
+                              "Pick a color theme, or make your own with Custom",
                               "Pick a different app icon for the Dock",
                               "Follow us on X or join our Discord",
                               "Find this tutorial, the terms and the privacy policy under Help and legal"],
@@ -79,9 +80,11 @@ extension TutorialStep {
                      text: "This tour shows you everything the app can do. Use Next and Back to move through it. Tap Open on a step to go straight to that feature."),
         TutorialStep(symbol: "house", title: "Home",
                      text: "The Home page has a button for every part of the app.",
-                     points: ["On iPhone, the tab bar at the bottom takes you to Home, Study, Exam, Review and Log",
+                     points: ["Type in the search bar to find a button",
+                              "On iPhone, the tab bar at the bottom takes you to Home, Study, Exam, Review and Log",
                               "On iPad, use the sidebar on the left",
-                              "Tap the gear to open Settings"]),
+                              "Tap the gear to open Settings",
+                              "Reset clears your logged questions, bookmarks or both"]),
         TutorialStep(symbol: "book", title: "Study",
                      text: "Answer practice questions one at a time. Tap an answer to see right away whether it’s correct, with a short explanation.",
                      points: ["Tap Next question for another one",
@@ -112,7 +115,7 @@ extension TutorialStep {
                               "Tap Save to mark a question you want to come back to",
                               "Submit each section when you’re done. You can’t go back to it after",
                               "The red power button ends the exam without grading it",
-                              "Settings stays available, but the app icon and social links are turned off until you finish"]),
+                              "Settings stays available, but the color theme, app icon, social links and Erase all Settings are turned off until you finish"]),
         TutorialStep(symbol: "rectangle.stack", title: "Review",
                      text: "Quiz yourself on the questions you’ve bookmarked, so you can practise the ones you find hardest.",
                      points: ["Answer them just like in Study",
@@ -127,8 +130,9 @@ extension TutorialStep {
                      text: "If something in a question looks wrong, tap the red flag at the top of it. This starts an email to us about that question.",
                      points: ["You can also report a problem from Settings, under Help and legal"]),
         TutorialStep(symbol: "gearshape", title: "Settings",
-                     text: "Tap the gear to open Settings.",
+                     text: "Tap the gear to open Settings. Use the search bar at the top to find a setting.",
                      points: ["Choose System, Light or Dark appearance",
+                              "Pick a color theme, or make your own with Custom",
                               "Make the text bigger or smaller",
                               "Pick a different app icon for your Home Screen",
                               "Follow us on X or join our Discord",
@@ -157,6 +161,7 @@ struct TutorialView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openPlace) private var openPlace
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
     @State private var index = 0
 
     private let steps = TutorialStep.all
@@ -168,7 +173,7 @@ struct TutorialView: View {
             VStack(alignment: .leading, spacing: 16) {
                 HStack(spacing: 14) {
                     Image(systemName: step.symbol)
-                        .font(.system(size: 26, weight: .medium)).foregroundStyle(Color.accentColor)
+                        .font(.system(size: 26, weight: .medium)).foregroundStyle(theme.accent)
                         .frame(width: 56, height: 56).background(Color.panel, in: Circle())
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -181,7 +186,7 @@ struct TutorialView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(step.points, id: \.self) { point in
                             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor).accessibilityHidden(true)
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(theme.accent).accessibilityHidden(true)
                                 Text(point).fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -200,7 +205,7 @@ struct TutorialView: View {
                 if let place = step.place { openButton(place, title: step.title) }
                 HStack(spacing: 6) {
                     ForEach(steps.indices, id: \.self) { i in
-                        Circle().fill(i == index ? Color.accentColor : Color.hairline).frame(width: 7, height: 7)
+                        Circle().fill(i == index ? theme.accent : Color.hairline).frame(width: 7, height: 7)
                     }
                 }
                 .accessibilityHidden(true)

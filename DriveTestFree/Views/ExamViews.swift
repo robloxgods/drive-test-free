@@ -28,13 +28,23 @@ private struct ExamStart: View {
     @AppStorage("customRulesText") private var rules = "10"
     @AppStorage("customSignsText") private var signs = "10"
     @State private var error: String?
+    @State private var showOfficialInfo = false
     @FocusState private var isTyping: Bool
+    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 36) {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Official exam").font(.title.bold())
+                    HStack(spacing: 2) {
+                        Text("Official exam").font(.title.bold())
+                        Button { showOfficialInfo = true } label: {
+                            Image(systemName: "info.circle").font(.title3).foregroundStyle(theme.accent)
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).padding(.vertical, -6)
+                        .accessibilityLabel("About the official exam").help("About the official exam")
+                    }
                     Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 correct in each section to pass.")
                         .fixedSize(horizontal: false, vertical: true)
                     Button("Start official exam") { model.exam = .official(bank: model.bank) }
@@ -65,6 +75,14 @@ private struct ExamStart: View {
         .alert("The exam can’t start yet", isPresented: Binding { error != nil } set: { if !$0 { error = nil } }) {
             Button("OK", role: .cancel) {}
         } message: { Text(error ?? "") }
+        .background {
+            // In the background so its text colour changes nothing else.
+            Color.clear
+                .alert("Official exam", isPresented: $showOfficialInfo) { Button("OK", role: .cancel) {} } message: {
+                    Text("This exam follows the official test format, but it is not officially from the Government of Ontario.")
+                }
+                .tint(.primary)
+        }
     }
 
     private func startCustom() {
@@ -211,10 +229,11 @@ private struct ExamRunner: View {
     }
 }
 
-/// Numbered buttons for jumping between questions. Green is answered, yellow is saved.
+/// Numbered buttons for jumping between questions. The theme's colour is answered, yellow is saved.
 private struct QuestionStrip: View {
     let section: Exam.Section
     let go: (Int) -> Void
+    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollViewReader { reader in
@@ -224,11 +243,16 @@ private struct QuestionStrip: View {
                         let isSaved = section.saved.contains(id), isAnswered = section.answers[id] != nil, isCurrent = index == section.index
                         Button { go(index) } label: {
                             Text("\(index + 1)").font(.subheadline.monospacedDigit().weight(.semibold))
-                                .foregroundStyle(isSaved ? Color.black : isAnswered ? Color.onAccent : Color.primary)
+                                .foregroundStyle(isSaved ? Color.black : isAnswered ? theme.onAccent : Color.primary)
                                 .frame(minWidth: 40, minHeight: 40)
-                                .background(isSaved ? Color.saved : isAnswered ? Color.accentColor : Color.panel, in: RoundedRectangle(cornerRadius: 10))
+                                .background(isSaved ? Color.saved : isAnswered ? theme.accent : Color.panel, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(alignment: .bottom) {
                                     if isSaved && isAnswered { Capsule().fill(.black).frame(width: 16, height: 3).padding(.bottom, 4) }
+                                }
+                                .overlay(alignment: .topTrailing) {
+                                    if isSaved && theme.resemblesSaved {
+                                        Image(systemName: "star.fill").font(.system(size: 9)).foregroundStyle(.black).padding(3)
+                                    }
                                 }
                                 .padding(3)
                                 .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(isCurrent ? Color.primary : .clear, lineWidth: 2))
@@ -318,6 +342,7 @@ private struct ScoreBar: View {
     let title: String
     let score: Exam.Score
     let official: Bool
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let ok = !official || score.right >= Exam.officialPass
@@ -331,7 +356,7 @@ private struct ScoreBar: View {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.hairline)
-                    Capsule().fill(!official ? Color.accentColor : ok ? Color.right : Color.wrong)
+                    Capsule().fill(!official ? theme.accent : ok ? Color.right : Color.wrong)
                         .frame(width: proxy.size.width * CGFloat(score.right) / CGFloat(max(score.total, 1)))
                 }
             }.frame(height: 10)

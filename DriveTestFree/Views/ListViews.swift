@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LogView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var filter: LogEntry.Kind?
     @State private var opened: Question?
     @State private var showClearOptions = false
@@ -64,7 +65,7 @@ struct LogView: View {
         switch kind {
         case .right: ("checkmark.circle.fill", .right)
         case .wrong: ("xmark.circle.fill", .wrong)
-        case .bookmarked: ("bookmark.fill", .accentColor)
+        case .bookmarked: ("bookmark.fill", theme.accent)
         }
     }
 }
