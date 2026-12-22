@@ -7,6 +7,7 @@ struct HomeView: View {
     let open: (Place) -> Void
     @State private var query = ""
     @State private var showClearData = false
+    @State private var showTutorial = false
 
     /// The buttons in order. `words` are what the search bar finds each one by.
     private enum Item: CaseIterable {
@@ -27,7 +28,7 @@ struct HomeView: View {
             case .review: "bookmarked saved quiz practice practise again"
             case .log: "logs history recent past answered correct incorrect wrong right"
             case .bookmarks: "saved list favourites favorites"
-            case .settings: "appearance light dark mode text size color colour theme app icon social contacts x twitter discord help legal report issue problem terms service privacy policy data management preferences options"
+            case .settings: "appearance light dark mode text size color colour theme app icon social contacts x twitter discord help legal report issue problem terms service privacy policy data management preferences options accessibility expandable images zoom vibrations haptics"
             case .tutorial: "help guide how to tour walkthrough learn"
             case .reset: "clear my data delete erase remove logged questions bookmarks"
             }
@@ -56,6 +57,7 @@ struct HomeView: View {
         }
         .scrollDismissesKeyboard(.immediately)
         .clearDataAlerts(isPresented: $showClearData)
+        .navigationDestination(isPresented: $showTutorial) { TutorialView() }
         .background(Color.page).navigationTitle("Home").inlineTitle()
     }
 
@@ -69,17 +71,17 @@ struct HomeView: View {
         case .bookmarks: button(item, "bookmark", .bookmarks)
         case .settings: button(item, "gearshape", .settings)
         case .tutorial:
-            NavigationLink { TutorialView() } label: { HomeButtonLabel(title: item.title, symbol: "graduationcap") }
+            Button { Haptics.tap(); showTutorial = true } label: { HomeButtonLabel(title: item.title, symbol: "graduationcap") }
                 .buttonStyle(HomeButtonStyle())
         case .reset:
             // The same options as Clear my Data in Settings.
-            Button { showClearData = true } label: { HomeButtonLabel(title: item.title, symbol: "minus.circle", color: .wrong) }
+            Button { Haptics.tap(); showClearData = true } label: { HomeButtonLabel(title: item.title, symbol: "minus.circle", color: .wrong) }
                 .buttonStyle(HomeButtonStyle())
         }
     }
 
     private func button(_ item: Item, _ symbol: String, _ place: Place) -> some View {
-        Button { open(place) } label: { HomeButtonLabel(title: item.title, symbol: symbol) }
+        Button { Haptics.tap(); open(place) } label: { HomeButtonLabel(title: item.title, symbol: symbol) }
             .buttonStyle(HomeButtonStyle())
     }
 }

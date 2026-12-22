@@ -43,7 +43,7 @@ private struct ExamStart: View {
                     }
                     Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 correct in each section to pass.")
                         .fixedSize(horizontal: false, vertical: true)
-                    Button("Start official exam") { model.exam = .official(bank: model.bank) }
+                    Button("Start official exam") { Haptics.tap(); model.exam = .official(bank: model.bank) }
                         .buttonStyle(MainButtonStyle()).padding(.top, 6)
                 }
                 Divider()
@@ -74,6 +74,7 @@ private struct ExamStart: View {
     }
 
     private func startCustom() {
+        Haptics.tap()
         let problems = [("Rules questions", rules, model.bank.count(.rules)), ("Sign questions", signs, model.bank.count(.signs))]
             .compactMap { title, text, limit in Exam.countProblem(text, limit: limit).map { "\(title): \($0)" } }
         guard problems.isEmpty else { error = problems.joined(separator: "\n"); return }
@@ -92,7 +93,7 @@ private struct CountField: View {
     let limit: Int
 
     private var number: Binding<Int> {
-        Binding { min(max(Int(text.trimmingCharacters(in: .whitespaces)) ?? 0, 0), limit) } set: { text = String($0) }
+        Binding { min(max(Int(text.trimmingCharacters(in: .whitespaces)) ?? 0, 0), limit) } set: { Haptics.select(); text = String($0) }
     }
 
     var body: some View {
@@ -159,7 +160,7 @@ private struct ExamRunner: View {
                                 .font(.title3.monospacedDigit().weight(.semibold))
                         }
                     }
-                    Button { askLeave = true } label: {
+                    Button { Haptics.tap(); askLeave = true } label: {
                         Image(systemName: "power").font(.title3.weight(.bold)).foregroundStyle(Color.wrong)
                             .frame(width: 44, height: 44).background(Color.wrong.opacity(0.12), in: Circle()).contentShape(Circle())
                     }
@@ -187,13 +188,13 @@ private struct ExamRunner: View {
         }
         .bottomBar {
             HStack(spacing: 10) {
-                Button { edit { $0.index -= 1 } } label: { Image(systemName: "chevron.left") }
+                Button { Haptics.tap(); edit { $0.index -= 1 } } label: { Image(systemName: "chevron.left") }
                     .disabled(section.index == 0).frame(width: 64)
                     .buttonStyle(MainButtonStyle(prominent: false)).keyboardShortcut(.leftArrow, modifiers: [])
                     .accessibilityLabel("Previous question").help("Previous question")
-                Button(exam.isLastSection ? "Submit exam" : "Submit section") { if missing > 0 { askUnanswered = true } else { askSubmit = true } }
+                Button(exam.isLastSection ? "Submit exam" : "Submit section") { Haptics.tap(); if missing > 0 { askUnanswered = true } else { askSubmit = true } }
                     .buttonStyle(MainButtonStyle(prominent: missing == 0))
-                Button { edit { $0.index += 1 } } label: { Image(systemName: "chevron.right") }
+                Button { Haptics.tap(); edit { $0.index += 1 } } label: { Image(systemName: "chevron.right") }
                     .disabled(section.index == section.questionIDs.count - 1).frame(width: 64)
                     .buttonStyle(MainButtonStyle(prominent: missing > 0)).keyboardShortcut(.rightArrow, modifiers: [])
                     .accessibilityLabel("Next question").help("Next question")
@@ -207,15 +208,15 @@ private struct ExamRunner: View {
         } message: { Text("Answer every question in this section before you submit it.") }
         .alert("Unanswered questions count as incorrect", isPresented: $askSubmitAnyway) {
             Button("Keep working", role: .cancel) {}
-            Button("Submit", role: .destructive) { model.submitExamSection() }
+            Button("Submit", role: .destructive) { Haptics.tap(); model.submitExamSection() }
         } message: { Text("Each unanswered question will be graded as incorrect. You can’t come back to this section.") }
         .alert(exam.isLastSection ? "Submit your exam?" : "Submit this section?", isPresented: $askSubmit) {
             Button("Keep checking", role: .cancel) {}
-            Button("Submit") { model.submitExamSection() }
+            Button("Submit") { Haptics.tap(); model.submitExamSection() }
         } message: { Text(exam.isLastSection ? "You’ll see your results next." : "You can’t come back to this section after you submit it.") }
         .alert("Are you sure you want to end this exam?", isPresented: $askLeave) {
             Button("Keep going", role: .cancel) {}
-            Button("End exam", role: .destructive) { model.exam = nil }
+            Button("End exam", role: .destructive) { Haptics.tap(); model.exam = nil }
         } message: { Text("The exam will end immediately. It won’t be graded and you won’t see any results.") }
     }
 }
@@ -232,7 +233,7 @@ private struct QuestionStrip: View {
                 HStack(spacing: 6) {
                     ForEach(Array(section.questionIDs.enumerated()), id: \.element) { index, id in
                         let isSaved = section.saved.contains(id), isAnswered = section.answers[id] != nil, isCurrent = index == section.index
-                        Button { go(index) } label: {
+                        Button { Haptics.tap(); go(index) } label: {
                             Text("\(index + 1)").font(.subheadline.monospacedDigit().weight(.semibold))
                                 .foregroundStyle(isSaved ? Color.black : isAnswered ? theme.onAccent : Color.primary)
                                 .frame(minWidth: 40, minHeight: 40)
@@ -302,7 +303,7 @@ private struct ExamResults: View {
                     }
                 }
                 .padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 16))
-                Button("Start a new exam") { model.exam = nil }.buttonStyle(MainButtonStyle())
+                Button("Start a new exam") { Haptics.tap(); model.exam = nil }.buttonStyle(MainButtonStyle())
                 ForEach(exam.sections, id: \.category) { section in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(section.category.title).font(.title2.bold()).padding(.bottom, 4)
@@ -328,7 +329,7 @@ private struct ExamResults: View {
         let isRight = answer == question.correctOptionId
         return VStack(spacing: 0) {
             HStack(spacing: 4) {
-                Button { opened = question } label: {
+                Button { Haptics.tap(); opened = question } label: {
                     QuestionRow(question: question, detail: isRight ? "Correct" : answer == nil ? "Not answered" : "Incorrect",
                                 mark: (isRight ? "checkmark.circle.fill" : "xmark.circle.fill", isRight ? .right : .wrong)) {}
                 }.buttonStyle(.plain)

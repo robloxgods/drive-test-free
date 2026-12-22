@@ -25,6 +25,7 @@ A free practice app for the Ontario G1 knowledge test, for **iPhone, iPad and Ma
   - Color theme: red, orange, yellow, green, blue, purple, white, or your own color.
   - Nine app icons to choose from.
   - Exam options: Locked mode, pass or fail for custom exams, and showing the stopwatch.
+  - Accessibility: vibrations (iPhone), and images that expand to full screen, where you can zoom in.
   - Report an issue by email.
   - Terms of Service and Privacy Policy.
 - Your progress is saved on your device and nowhere else.

@@ -38,6 +38,8 @@ enum Tab: String, CaseIterable, Identifiable, Hashable {
 struct RootView: View {
     @State var tab: Tab = .start
     @State private var showSettings = false
+    /// The picture showing full screen, if any.
+    @State private var expanded: Question.Picture?
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
@@ -65,20 +67,29 @@ struct RootView: View {
                 sidebar
             }
         }
+            #if os(macOS)
+            // The picture covers the whole window. What's behind it is switched off, because its
+            // keyboard shortcuts would still work.
+            .disabled(expanded != nil)
+            .overlay { if let picture = expanded { ImageViewer(picture: picture) { expanded = nil } } }
+            #else
+            .fullScreenCover(item: $expanded) { picture in ImageViewer(picture: picture) { expanded = nil } }
+            #endif
             .onChange(of: model.isTakingExam, initial: true) { _, taking in if taking { tab = .exam } }
             .appTheme()
             .preferredColorScheme(appearance.scheme)
             .appTextSize()
             .environment(\.openPlace, open)
+            .environment(\.expandImage) { expanded = $0 }
             .sheet(isPresented: $showSettings) { SettingsView().environment(model).environment(\.openPlace, open) }
-            .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in showSettings = true }
+            .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in if expanded == nil { showSettings = true } }
             #if os(macOS)
             .task { _ = await icon.apply() }
             #endif
     }
 
     private var tabs: some View {
-        TabView(selection: $tab) {
+        TabView(selection: Binding { tab } set: { Haptics.select(); tab = $0 }) {
             ForEach(Tab.menu) { item in
                 NavigationStack {
                     screen(item).toolbar { settingsToolbarItem }
@@ -123,17 +134,20 @@ struct RootView: View {
         #if os(iOS)
         ToolbarItem(placement: .topBarLeading) { settingsButton }
         #else
-        ToolbarItem(placement: .navigation) { settingsButton }
+        ToolbarItem(placement: .navigation) {
+            // Hidden while a picture is open. Something has to stay here: the window shrinks if its toolbar is empty.
+            if expanded == nil { settingsButton } else { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
+        }
         #endif
     }
 
     private var settingsButton: some View {
-        Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.help("Settings")
+        Button { Haptics.tap(); showSettings = true } label: { Label("Settings", systemImage: "gearshape") }.help("Settings")
     }
 
     private var sidebar: some View {
         NavigationSplitView {
-            List(selection: Binding<Tab?> { tab } set: { if let new = $0 { tab = new } }) {
+            List(selection: Binding<Tab?> { tab } set: { if let new = $0 { Haptics.select(); tab = new } }) {
                 ForEach(Tab.menu) { item in
                     #if os(macOS)
                     SidebarRow(item: item, isSelected: item == tab).tag(item)
@@ -154,7 +168,7 @@ struct RootView: View {
             #endif
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }
+                    Button { Haptics.tap(); showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }
                 }
                 .buttonStyle(.plain).padding(12)
             }

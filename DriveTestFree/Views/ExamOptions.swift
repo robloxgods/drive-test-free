@@ -22,7 +22,7 @@ struct InfoButton: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        Button { isShown = true } label: {
+        Button { Haptics.tap(); isShown = true } label: {
             Image(systemName: "info.circle").foregroundStyle(theme.accent)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }

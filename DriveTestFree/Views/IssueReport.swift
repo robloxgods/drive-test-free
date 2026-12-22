@@ -31,7 +31,7 @@ struct ReportButton<Label: View>: View {
     @State private var failed = false
 
     var body: some View {
-        Button { openURL(IssueReport.url(about: question)) { if !$0 { failed = true } } } label: { label }
+        Button { Haptics.tap(); openURL(IssueReport.url(about: question)) { if !$0 { failed = true } } } label: { label }
             .alert("No mail app found", isPresented: $failed) {
                 Button("OK", role: .cancel) {}
             } message: {

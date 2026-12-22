@@ -4,13 +4,12 @@ struct StudyView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        @Bindable var model = model
         VStack(spacing: 0) {
             #if os(macOS)
             // On the Mac, review mode and bookmarks have their own places in the sidebar.
             PracticeMode()
             #else
-            Picker("Mode", selection: $model.studyMode) {
+            Picker("Mode", selection: Binding { model.studyMode } set: { Haptics.select(); model.studyMode = $0 }) {
                 ForEach(AppModel.StudyMode.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented).labelsHidden().readingWidth(480).padding(.vertical, 10)
@@ -43,7 +42,7 @@ private struct PracticeMode: View {
         }
         .id(model.studyQuestion.id)
         .bottomBar {
-            Button("Next question") { model.nextStudyQuestion() }
+            Button("Next question") { Haptics.tap(); model.nextStudyQuestion() }
                 .buttonStyle(MainButtonStyle(prominent: model.studyAnswer != nil))
                 .keyboardShortcut(.return, modifiers: [])
         }
@@ -62,10 +61,10 @@ private struct ReviewMode: View {
         .id(model.browseIndex)
         .bottomBar {
             HStack(spacing: 10) {
-                Button { model.previousBrowseQuestion() } label: { Label("Previous", systemImage: "chevron.left") }
+                Button { Haptics.tap(); model.previousBrowseQuestion() } label: { Label("Previous", systemImage: "chevron.left") }
                     .buttonStyle(MainButtonStyle(prominent: false))
                     .keyboardShortcut(.leftArrow, modifiers: [])
-                Button { model.nextBrowseQuestion() } label: {
+                Button { Haptics.tap(); model.nextBrowseQuestion() } label: {
                     HStack(spacing: 8) { Text("Next"); Image(systemName: "chevron.right").accessibilityHidden(true) }
                 }
                 .buttonStyle(MainButtonStyle())
@@ -88,7 +87,7 @@ struct ReviewView: View {
                 .id(question.id)
                 .bottomBar {
                     VStack(spacing: 8) {
-                        Button("Next bookmark") { model.nextReviewQuestion() }
+                        Button("Next bookmark") { Haptics.tap(); model.nextReviewQuestion() }
                             .buttonStyle(MainButtonStyle(prominent: model.reviewAnswer != nil))
                             .keyboardShortcut(.return, modifiers: [])
                         Text(model.bookmarks.count == 1 ? "1 question bookmarked" : "\(model.bookmarks.count) questions bookmarked")

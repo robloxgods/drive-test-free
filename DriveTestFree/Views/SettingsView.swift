@@ -107,7 +107,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
 /// The rows in Settings, and the words the search bar finds each one by.
 private enum SettingsRow {
-    case mode, textSize, color, icon, lockedMode, customOutcome, showTime, x, discord, report, terms, privacy, clear, erase
+    case mode, textSize, color, icon, lockedMode, customOutcome, showTime, haptics, expandImages, x, discord, report, terms, privacy, clear, erase
 
     var words: String {
         switch self {
@@ -118,6 +118,8 @@ private enum SettingsRow {
         case .lockedMode: "Exam options locked mode lock menu test"
         case .customOutcome: "Exam options custom exam outcome pass fail result grade"
         case .showTime: "Exam options show time stopwatch timer clock"
+        case .haptics: "Accessibility vibrations & and haptics vibration vibrate haptic feedback touch"
+        case .expandImages: "Accessibility expandable images expand image picture photo sign zoom full screen bigger"
         case .x: "Social contacts follow us on X twitter"
         case .discord: "Social contacts join our Discord chat"
         case .report: "Help and legal report an issue problem bug mistake email contact support"
@@ -140,6 +142,8 @@ struct SettingsView: View {
     @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
     @AppStorage(ExamOptions.customOutcomeKey) private var customOutcome = ExamOptions.customOutcomeDefault
     @AppStorage(ExamOptions.showTimeKey) private var showTime = ExamOptions.showTimeDefault
+    @AppStorage(Haptics.key) private var haptics = Haptics.isOnDefault
+    @AppStorage(ExpandableImages.key) private var expandsImages = ExpandableImages.isOnDefault
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
     /// Read so the page follows a change to the device's light or dark mode when the app comes back.
@@ -164,8 +168,15 @@ struct SettingsView: View {
         }
     }
 
-    /// Always true on the Mac, which has no search bar here.
-    private func shows(_ rows: SettingsRow...) -> Bool { rows.contains { Search.matches(query, $0.words) } }
+    /// Whether any of these rows match the search. The Mac has no search bar here, so all its rows do.
+    private func shows(_ rows: SettingsRow...) -> Bool {
+        rows.contains { ($0 != .haptics || Haptics.isAvailable) && Search.matches(query, $0.words) }
+    }
+
+    /// Changes when any choice here does, so each gets one vibration. The custom color is left out: it changes while dragging.
+    private var choices: [AnyHashable] {
+        [appearance, icon, textSize, colorTheme, lockedMode, customOutcome, showTime, haptics, expandsImages, showIcons]
+    }
 
     var body: some View {
         let _ = scenePhase
@@ -176,6 +187,7 @@ struct SettingsView: View {
                 #endif
                 if shows(.mode, .textSize, .color, .icon) { appearanceSection }
                 if shows(.lockedMode, .customOutcome, .showTime) { examSection }
+                if shows(.haptics, .expandImages) { accessibilitySection }
                 if shows(.x, .discord) { socialSection }
                 if shows(.report, .terms, .privacy) { helpSection }
                 if shows(.clear, .erase) { dataSection }
@@ -183,7 +195,7 @@ struct SettingsView: View {
                     Section {} footer: {
                         Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
                     }
-                } else if !shows(.mode, .textSize, .color, .icon, .lockedMode, .customOutcome, .showTime, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
+                } else if !shows(.mode, .textSize, .color, .icon, .lockedMode, .customOutcome, .showTime, .haptics, .expandImages, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
                     Section { NoResults().listRowBackground(Color.clear) }
                 }
             }
@@ -194,9 +206,10 @@ struct SettingsView: View {
             .clearDataAlerts(isPresented: $showClearData)
             .modifier(EraseSettingsAlerts(isPresented: $showEraseSettings))
             .navigationTitle("Settings").inlineTitle()
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { Haptics.tap(); dismiss() } } }
             .alert("The icon couldn’t be changed", isPresented: $iconFailed) { Button("OK", role: .cancel) {} }
         }
+        .onChange(of: choices) { Haptics.select() }
         .appTheme()
         .preferredColorScheme(appearance.sheetScheme)
         .appTextSize()
@@ -351,10 +364,31 @@ struct SettingsView: View {
                 if shows(.customOutcome) { Toggle("Custom Exam Outcome", isOn: $customOutcome) }
                 if shows(.showTime) { Toggle("Show Time", isOn: $showTime) }
             }
-            .toggleStyle(.switch).tint(theme.toggle)
+            .toggleStyle(QuietSwitchStyle()).tint(theme.toggle)
             .lockedDuringExam(model.isTakingExam)
         } header: { Text("Exam options") } footer: {
             if model.isTakingExam { Text("Available after your exam.") }
+        }
+    }
+
+    private let expandImagesInfo = "Click onto images to expand them when enabled."
+
+    /// Always available, even during an exam in locked mode.
+    private var accessibilitySection: some View {
+        Section("Accessibility") {
+            Group {
+                if shows(.haptics) { Toggle("Vibrations & Haptics", isOn: $haptics) }
+                if shows(.expandImages) {
+                    Toggle(isOn: $expandsImages) {
+                        HStack(spacing: 0) {
+                            Text("Expandable Images")
+                            InfoButton(title: "Expandable Images", message: expandImagesInfo)
+                        }
+                    }
+                    .accessibilityHint(expandImagesInfo)
+                }
+            }
+            .toggleStyle(QuietSwitchStyle()).tint(theme.toggle)
         }
     }
 
@@ -363,12 +397,12 @@ struct SettingsView: View {
             // These do nothing until the links in SocialLinks are filled in.
             Group {
                 if shows(.x) {
-                    Button { SocialLinks.x.map { openURL($0) } } label: {
+                    Button { Haptics.tap(); SocialLinks.x.map { openURL($0) } } label: {
                         Label { Text("Follow us on X") } icon: { Text("𝕏").fontWeight(.bold) }
                     }
                 }
                 if shows(.discord) {
-                    Button { SocialLinks.discord.map { openURL($0) } } label: {
+                    Button { Haptics.tap(); SocialLinks.discord.map { openURL($0) } } label: {
                         Label("Join our Discord", systemImage: "bubble.left.and.bubble.right")
                     }
                 }
@@ -382,12 +416,12 @@ struct SettingsView: View {
     private var dataSection: some View {
         Section {
             if shows(.clear) {
-                Button { showClearData = true } label: {
+                Button { Haptics.tap(); showClearData = true } label: {
                     Label("Clear my Data", systemImage: "minus.circle").foregroundStyle(Color.wrong)
                 }
             }
             if shows(.erase) {
-                Button { showEraseSettings = true } label: {
+                Button { Haptics.tap(); showEraseSettings = true } label: {
                     Label("Erase all Settings", systemImage: "trash").foregroundStyle(Color.wrong)
                 }
                 .lockedDuringExam(isLocked)
@@ -404,8 +438,8 @@ struct SettingsView: View {
             NavigationLink { TutorialView() } label: { Label("Tutorial", systemImage: "graduationcap") }
             #endif
             if shows(.report) { ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) } }
-            if shows(.terms) { NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") } }
-            if shows(.privacy) { NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") } }
+            if shows(.terms) { NavigationLink { LegalView(title: "Terms of Service", file: "terms").onAppear { Haptics.tap() } } label: { Label("Terms of Service", systemImage: "doc.text") } }
+            if shows(.privacy) { NavigationLink { LegalView(title: "Privacy Policy", file: "privacy").onAppear { Haptics.tap() } } label: { Label("Privacy Policy", systemImage: "hand.raised") } }
         }
     }
 }
@@ -423,6 +457,8 @@ private struct EraseSettingsAlerts: ViewModifier {
     @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
     @AppStorage(ExamOptions.customOutcomeKey) private var customOutcome = ExamOptions.customOutcomeDefault
     @AppStorage(ExamOptions.showTimeKey) private var showTime = ExamOptions.showTimeDefault
+    @AppStorage(Haptics.key) private var haptics = Haptics.isOnDefault
+    @AppStorage(ExpandableImages.key) private var expandsImages = ExpandableImages.isOnDefault
     @State private var erased = false
     @State private var iconFailed = false
 
@@ -435,6 +471,7 @@ private struct EraseSettingsAlerts: ViewModifier {
     private var isDefault: Bool {
         appearance == .system && icon == .standard && textSize == TextSize.standard
             && colorTheme == ColorTheme.standard && customColor == ColorTheme.standardCustom
+            && haptics == Haptics.isOnDefault && expandsImages == ExpandableImages.isOnDefault
             && (keepsExamOptions || examOptionsAreDefault)
     }
 
@@ -479,6 +516,8 @@ private struct EraseSettingsAlerts: ViewModifier {
         textSize = TextSize.standard
         colorTheme = ColorTheme.standard
         customColor = ColorTheme.standardCustom
+        haptics = Haptics.isOnDefault
+        expandsImages = ExpandableImages.isOnDefault
         if !keepsExamOptions {
             lockedMode = ExamOptions.lockedDefault
             customOutcome = ExamOptions.customOutcomeDefault

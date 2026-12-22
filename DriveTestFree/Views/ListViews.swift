@@ -25,7 +25,7 @@ struct LogView: View {
             } else {
                 List(entries) { entry in
                     if let question = model.bank[entry.questionID] {
-                        Button { opened = question } label: {
+                        Button { Haptics.tap(); opened = question } label: {
                             QuestionRow(question: question, detail: detail(entry), mark: mark(entry.kind)) {}
                         }
                         .buttonStyle(.plain).listRowBackground(Color.page)
@@ -38,7 +38,7 @@ struct LogView: View {
         .navigationDestination(item: $opened) { QuestionDetail(question: $0) }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button { showClearOptions = true } label: {
+                Button { Haptics.tap(); showClearOptions = true } label: {
                     // A white minus on a red circle. iOS tints the symbol's own colours green, and the
                     // Mac toolbar drops palette colours, so each uses the way that works there.
                     Label { Text("Clear logged data") } icon: {
@@ -53,6 +53,7 @@ struct LogView: View {
             }
         }
         .clearDataAlerts(isPresented: $showClearOptions)
+        .onChange(of: filter) { Haptics.select() }
     }
 
     private func detail(_ entry: LogEntry) -> String {
@@ -119,6 +120,7 @@ private struct ClearDataAlerts: ViewModifier {
             Button("Cancel", role: .cancel) {}
             Button("Confirm", role: .destructive) {
                 model.clear(choice)
+                Haptics.result(true)
                 DispatchQueue.main.async { cleared = choice }
             }
         } message: { choice in
@@ -170,7 +172,7 @@ struct BookmarksView: View {
             } else {
                 List(questions) { question in
                     HStack(spacing: 4) {
-                        Button { opened = question } label: {
+                        Button { Haptics.tap(); opened = question } label: {
                             QuestionRow(question: question, detail: "No. \(question.id) · \(model.bookmarks[question.id, default: .now].formatted(date: .abbreviated, time: .shortened))") {}
                         }.buttonStyle(.plain)
                         BookmarkButton(question: question)
@@ -191,5 +193,6 @@ struct BookmarksView: View {
             }
         }
         .navigationDestination(item: $opened) { QuestionDetail(question: $0) }
+        .onChange(of: order) { Haptics.select() }
     }
 }

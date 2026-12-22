@@ -69,6 +69,7 @@ extension TutorialStep {
                      points: ["Choose System, Light or Dark appearance",
                               "Pick a color theme, or make your own with Custom",
                               "Under Exam options, choose Locked mode, pass or fail for custom exams, and whether the stopwatch shows",
+                              "Under Accessibility, turn on Expandable Images to click a question’s picture and see it full screen",
                               "Pick a different app icon for the Dock",
                               "Follow us on X or join our Discord",
                               "Find this tutorial, the terms and the privacy policy under Help and legal"],
@@ -137,6 +138,7 @@ extension TutorialStep {
                      points: ["Choose System, Light or Dark appearance",
                               "Pick a color theme, or make your own with Custom",
                               "Under Exam options, choose Locked mode, pass or fail for custom exams, and whether the stopwatch shows",
+                              "Under Accessibility, turn on Expandable Images to tap a question’s picture and see it full screen, or vibrations on iPhone",
                               "Make the text bigger or smaller",
                               "Pick a different app icon for your Home Screen",
                               "Follow us on X or join our Discord",
@@ -215,11 +217,11 @@ struct TutorialView: View {
                 }
                 .accessibilityHidden(true)
                 HStack(spacing: 10) {
-                    Button { index -= 1 } label: { Label("Back", systemImage: "chevron.left") }
+                    Button { Haptics.tap(); index -= 1 } label: { Label("Back", systemImage: "chevron.left") }
                         .buttonStyle(MainButtonStyle(prominent: false))
                         .disabled(index == 0)
                         .keyboardShortcut(.leftArrow, modifiers: [])
-                    Button { if isLast { dismiss() } else { index += 1 } } label: {
+                    Button { Haptics.tap(); if isLast { dismiss() } else { index += 1 } } label: {
                         HStack(spacing: 8) {
                             Text(isLast ? "Finish" : "Next")
                             if !isLast { Image(systemName: "chevron.right").accessibilityHidden(true) }
@@ -243,7 +245,7 @@ struct TutorialView: View {
         // Leaving for another page would end up behind the exam, so wait until it's over.
         let locked = model.isTakingExam && lockedMode && place != .settings
         VStack(spacing: 6) {
-            Button { go(place) } label: { Label(label, systemImage: "arrow.up.forward.app") }
+            Button { Haptics.tap(); go(place) } label: { Label(label, systemImage: "arrow.up.forward.app") }
                 .buttonStyle(MainButtonStyle(prominent: false))
                 .disabled(locked)
             if locked { Text("Available after your exam.").font(.footnote).foregroundStyle(.secondary) }

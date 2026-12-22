@@ -36,7 +36,7 @@ struct SearchField: View {
                 .textInputAutocapitalization(.never)
                 #endif
             if !text.isEmpty {
-                Button { text = "" } label: {
+                Button { Haptics.tap(); text = "" } label: {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary).frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).accessibilityLabel("Clear search")

@@ -6,9 +6,10 @@ struct Question: Codable, Identifiable, Hashable {
         var id: String { rawValue }
         var title: String { self == .rules ? "Rules of the road" : "Road signs" }
     }
-    struct Picture: Codable, Hashable {
+    struct Picture: Codable, Hashable, Identifiable {
         let name: String
         let description: String
+        var id: String { name }
     }
     struct Option: Codable, Identifiable, Hashable {
         let id: Int

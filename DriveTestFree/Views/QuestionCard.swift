@@ -23,6 +23,8 @@ struct QuestionCard: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
+    @Environment(\.expandImage) private var expandImage
+    @AppStorage(ExpandableImages.key) private var expandsImages = ExpandableImages.isOnDefault
     private var graded: Bool { style == .results || style == .reveal || (style == .study && answer != nil) }
 
     var body: some View {
@@ -43,11 +45,12 @@ struct QuestionCard: View {
             .buttonStyle(.plain)
 
             if let image = question.image {
-                Image(image.name).resizable().scaledToFit()
-                    .frame(height: 170)
-                    .frame(maxWidth: .infinity).padding(.vertical, 22)
-                    .background(Color.panel, in: RoundedRectangle(cornerRadius: 18))
-                    .accessibilityLabel(image.description)
+                if expandsImages {
+                    Button { Haptics.tap(); expandImage(image) } label: { picture(image).contentShape(RoundedRectangle(cornerRadius: 18)) }
+                        .buttonStyle(.plain).accessibilityHint("Expands the image")
+                } else {
+                    picture(image)
+                }
             }
 
             Text(question.question)
@@ -71,6 +74,20 @@ struct QuestionCard: View {
         }
     }
 
+    private func picture(_ image: Question.Picture) -> some View {
+        Image(image.name).resizable().scaledToFit()
+            .frame(height: 170)
+            .frame(maxWidth: .infinity).padding(.vertical, 22)
+            .background(Color.panel, in: RoundedRectangle(cornerRadius: 18))
+            .accessibilityLabel(image.description)
+    }
+
+    /// Exams give every answer the same tap, so it can't reveal which one is right.
+    private func choose(_ option: Question.Option) {
+        if style == .study { Haptics.result(option.id == question.correctOptionId) } else { Haptics.tap() }
+        onAnswer(option.id)
+    }
+
     private var verdict: String {
         if style == .reveal { return "Why this is correct" }
         guard let answer else { return "Not answered" }
@@ -84,7 +101,7 @@ struct QuestionCard: View {
         let isWrong = graded && picked && !isRight
         let tint: Color = isRight ? .right : isWrong ? .wrong : theme.accent
         let marked = isRight || isWrong || (picked && !graded)
-        return Button { onAnswer(option.id) } label: {
+        return Button { choose(option) } label: {
             HStack(spacing: 14) {
                 Image(systemName: isRight ? "checkmark.circle.fill" : isWrong ? "xmark.circle.fill" : picked ? "largecircle.fill.circle" : "circle")
                     .font(.title3).foregroundStyle(marked ? tint : Color.secondary)
@@ -107,7 +124,7 @@ private struct SaveButton: View {
     @Binding var isSaved: Bool
 
     var body: some View {
-        Button { isSaved.toggle() } label: {
+        Button { Haptics.tap(); isSaved.toggle() } label: {
             Label(isSaved ? "Saved" : "Save", systemImage: isSaved ? "star.fill" : "star")
                 .font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize()
                 .padding(.horizontal, 12).frame(minHeight: 36)
@@ -128,7 +145,7 @@ struct BookmarkButton: View {
 
     var body: some View {
         let on = model.isBookmarked(question)
-        Button { model.toggleBookmark(question, source: source) } label: {
+        Button { Haptics.tap(); model.toggleBookmark(question, source: source) } label: {
             Image(systemName: on ? "bookmark.fill" : "bookmark")
                 .foregroundStyle(theme.accent).frame(width: 44, height: 44).contentShape(Rectangle())
         }
