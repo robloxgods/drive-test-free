@@ -34,7 +34,7 @@ final class AppModel {
 
     // Study tab. Practice and review keep separate places, so switching modes loses nothing.
     enum StudyMode: String, CaseIterable, Identifiable {
-        case practice = "Practice mode", review = "Review mode"
+        case practice = "Practice mode", review = "Review mode", bookmarks = "Bookmarks"
         var id: String { rawValue }
     }
     var studyMode = StudyMode.practice

@@ -1,26 +1,42 @@
 import SwiftUI
 
 enum Tab: String, CaseIterable, Identifiable, Hashable {
-    case study, exam, review, log, bookmarks
+    case home, study, questions, exam, review, log, bookmarks
     var id: String { rawValue }
-    /// Short names fit the tab bar on iPhone.
-    var short: String { switch self { case .study: "Study"; case .review: "Review"; case .log: "Log"; case .bookmarks: "Bookmarks"; case .exam: "Exam" } }
-    var title: String { switch self { case .study: "Study"; case .review: "Review bookmarked"; case .log: "Question log"; case .bookmarks: "Bookmarked"; case .exam: "Exam" } }
-    var symbol: String { switch self { case .study: "book"; case .review: "rectangle.stack"; case .log: "clock"; case .bookmarks: "bookmark"; case .exam: "checklist" } }
-
-    @MainActor @ViewBuilder var screen: some View {
+    var title: String {
         switch self {
-        case .study: StudyView()
-        case .review: ReviewView()
-        case .log: LogView()
-        case .bookmarks: BookmarksView()
-        case .exam: ExamView()
+        case .home: "Home"; case .study: "Study"; case .questions: "Questions"; case .exam: "Exam"
+        case .review: "Review"; case .log: "Log"; case .bookmarks: "Bookmarks"
         }
+    }
+    var symbol: String {
+        switch self {
+        case .home: "house"; case .study: "book"; case .questions: "list.bullet.rectangle"; case .exam: "checklist"
+        case .review: "rectangle.stack"; case .log: "clock"; case .bookmarks: "bookmark"
+        }
+    }
+
+    /// The places in the sidebar or tab bar, in order. The Mac has no Home page, and shows
+    /// Questions and Bookmarks in the sidebar where iPhone and iPad show them inside Study.
+    static var menu: [Tab] {
+        #if os(macOS)
+        [.study, .questions, .exam, .review, .log, .bookmarks]
+        #else
+        [.home, .study, .exam, .review, .log]
+        #endif
+    }
+
+    static var start: Tab {
+        #if os(macOS)
+        .study
+        #else
+        .home
+        #endif
     }
 }
 
 struct RootView: View {
-    @State var tab: Tab = .study
+    @State var tab: Tab = .start
     @State private var showSettings = false
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
@@ -61,12 +77,37 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $tab) {
-            ForEach(Tab.allCases) { item in
+            ForEach(Tab.menu) { item in
                 NavigationStack {
-                    item.screen.toolbar { settingsToolbarItem }
+                    screen(item).toolbar { settingsToolbarItem }
                 }
-                .tabItem { Label(item.short, systemImage: item.symbol) }.tag(item)
+                .tabItem { Label(item.title, systemImage: item.symbol) }.tag(item)
             }
+        }
+    }
+
+    @ViewBuilder private func screen(_ item: Tab) -> some View {
+        switch item {
+        case .home: HomeView(open: open)
+        case .study: StudyView()
+        case .exam: ExamView()
+        case .review: ReviewView()
+        case .log: LogView()
+        case .questions: QuestionsView()
+        case .bookmarks: BookmarksView().navigationTitle("Bookmarks")
+        }
+    }
+
+    /// Follows a button on the Home page.
+    private func open(_ place: HomeView.Place) {
+        switch place {
+        case .study: model.studyMode = .practice; tab = .study
+        case .questions: model.studyMode = .review; tab = .study
+        case .bookmarks: model.studyMode = .bookmarks; tab = .study
+        case .exam: tab = .exam
+        case .review: tab = .review
+        case .log: tab = .log
+        case .settings: showSettings = true
         }
     }
 
@@ -85,7 +126,7 @@ struct RootView: View {
     private var sidebar: some View {
         NavigationSplitView {
             List(selection: Binding<Tab?> { tab } set: { if let new = $0 { tab = new } }) {
-                ForEach(Tab.allCases) { Label($0.title, systemImage: $0.symbol).padding(.vertical, 4).tag($0) }
+                ForEach(Tab.menu) { Label($0.title, systemImage: $0.symbol).padding(.vertical, 4).tag($0) }
             }
             #if os(iOS)
             .navigationSplitViewColumnWidth(280)
@@ -104,7 +145,7 @@ struct RootView: View {
                 .buttonStyle(.plain).padding(12)
             }
         } detail: {
-            NavigationStack { tab.screen }.id(tab)
+            NavigationStack { screen(tab) }.id(tab)
         }
     }
 

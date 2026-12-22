@@ -6,17 +6,30 @@ struct StudyView: View {
     var body: some View {
         @Bindable var model = model
         VStack(spacing: 0) {
+            #if os(macOS)
+            // On the Mac, review mode and bookmarks have their own places in the sidebar.
+            PracticeMode()
+            #else
             Picker("Mode", selection: $model.studyMode) {
                 ForEach(AppModel.StudyMode.allCases) { Text($0.rawValue).tag($0) }
             }
-            .pickerStyle(.segmented).labelsHidden().readingWidth(420).padding(.vertical, 10)
+            .pickerStyle(.segmented).labelsHidden().readingWidth(480).padding(.vertical, 10)
 
             switch model.studyMode {
             case .practice: PracticeMode()
             case .review: ReviewMode()
+            case .bookmarks: BookmarksView()
             }
+            #endif
         }
         .background(Color.page).navigationTitle("Study").inlineTitle()
+    }
+}
+
+/// Review mode on its own page, for the Mac sidebar.
+struct QuestionsView: View {
+    var body: some View {
+        ReviewMode().background(Color.page).navigationTitle("Questions").inlineTitle()
     }
 }
 

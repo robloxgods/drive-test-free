@@ -200,6 +200,10 @@ struct SettingsView: View {
                     if model.isTakingExam { Text("Available after your exam.") }
                 }
                 Section("Help and legal") {
+                    #if os(macOS)
+                    // The Mac has no Home page, so the tutorial lives here.
+                    NavigationLink { TutorialView() } label: { Label("Tutorial", systemImage: "graduationcap") }
+                    #endif
                     ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) }
                     NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") }
                     NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") }

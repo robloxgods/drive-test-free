@@ -92,7 +92,7 @@ struct BookmarksView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.page).navigationTitle("Bookmarked").inlineTitle()
+        .background(Color.page)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
