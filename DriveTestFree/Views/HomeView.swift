@@ -60,10 +60,3 @@ private struct HomeButtonStyle: ButtonStyle {
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
-
-/// A place for the tutorial, still to be built.
-struct TutorialView: View {
-    var body: some View {
-        Color.page.ignoresSafeArea().navigationTitle("Tutorial").inlineTitle()
-    }
-}

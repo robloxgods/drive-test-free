@@ -68,7 +68,8 @@ struct RootView: View {
             .tint(.accentColor)
             .preferredColorScheme(appearance.scheme)
             .appTextSize()
-            .sheet(isPresented: $showSettings) { SettingsView().environment(model) }
+            .environment(\.openPlace, open)
+            .sheet(isPresented: $showSettings) { SettingsView().environment(model).environment(\.openPlace, open) }
             .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in showSettings = true }
             #if os(macOS)
             .task { _ = await icon.apply() }
@@ -98,12 +99,18 @@ struct RootView: View {
         }
     }
 
-    /// Follows a button on the Home page.
+    /// Follows a button on the Home page or in the tutorial.
     private func open(_ place: HomeView.Place) {
+        if place != .settings { showSettings = false }
         switch place {
         case .study: model.studyMode = .practice; tab = .study
+        #if os(macOS)
+        case .questions: tab = .questions
+        case .bookmarks: tab = .bookmarks
+        #else
         case .questions: model.studyMode = .review; tab = .study
         case .bookmarks: model.studyMode = .bookmarks; tab = .study
+        #endif
         case .exam: tab = .exam
         case .review: tab = .review
         case .log: tab = .log
