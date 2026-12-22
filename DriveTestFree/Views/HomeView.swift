@@ -4,6 +4,8 @@ import SwiftUI
 struct HomeView: View {
     enum Place { case study, questions, exam, review, log, bookmarks, settings }
 
+    /// Set to true to open the tutorial. It is set back once that has happened.
+    @Binding var startsTutorial: Bool
     let open: (Place) -> Void
     @State private var query = ""
     @State private var showClearData = false
@@ -71,6 +73,7 @@ struct HomeView: View {
         .scrollDismissesKeyboard(.immediately)
         .clearDataAlerts(isPresented: $showClearData)
         .navigationDestination(isPresented: $showTutorial) { TutorialView() }
+        .onChange(of: startsTutorial, initial: true) { _, starts in if starts { startsTutorial = false; showTutorial = true } }
         .background(Color.page).navigationTitle("Home").inlineTitle()
     }
 

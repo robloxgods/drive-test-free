@@ -17,6 +17,7 @@ The app saves these things on your device so that it works as you expect:
 - Your current or most recent exam
 - Your place in Questions, whether you keep answers showing there, how your bookmarks are sorted and the number of questions you chose for a custom exam
 - Your settings: appearance, text size, color theme, app icon, Exam options and Accessibility options
+- That you agreed to the Terms of Service and this policy
 
 We cannot see any of this. If you back up your device, for example with iCloud, your backup may include it. Your backup provider's privacy policy covers that copy.
 
@@ -50,6 +51,7 @@ These options do not remove:
 
 - Your current or most recent exam, which stays until you end it or start a new one
 - Your place in Questions, whether you keep answers showing there, how your bookmarks are sorted and the number of questions you chose for a custom exam
+- That you agreed to the Terms of Service and this policy
 - Copies in backups you made earlier
 - Emails you have sent us
 

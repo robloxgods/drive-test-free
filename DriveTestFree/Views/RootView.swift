@@ -34,6 +34,11 @@ struct RootView: View {
     @State private var showSettings = false
     /// The picture showing full screen, if any.
     @State private var expanded: Question.Picture?
+    @AppStorage(Agreement.key) private var hasAgreed = false
+    /// True after agreeing to the terms, until the tutorial offer is answered.
+    @State private var offersTutorial = false
+    /// Asks the Home page to open the tutorial.
+    @State private var startsTutorial = false
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
@@ -41,6 +46,8 @@ struct RootView: View {
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var width
     #endif
+
+    private var isWelcoming: Bool { !hasAgreed || offersTutorial }
 
     private var isCompact: Bool {
         #if os(iOS)
@@ -69,6 +76,14 @@ struct RootView: View {
             #else
             .fullScreenCover(item: $expanded) { picture in ImageViewer(picture: picture) { expanded = nil } }
             #endif
+            .welcome(isPresented: isWelcoming, offersTutorial: $offersTutorial) {
+                // The Home page is out of reach during an exam in locked mode, so there is nothing to offer then.
+                offersTutorial = !(model.isTakingExam && lockedMode)
+                hasAgreed = true
+            } openTutorial: {
+                tab = .home
+                startsTutorial = true
+            }
             .onChange(of: model.isTakingExam, initial: true) { _, taking in if taking { tab = .exam } }
             .appTheme()
             .preferredColorScheme(appearance.scheme)
@@ -76,7 +91,7 @@ struct RootView: View {
             .environment(\.openPlace, open)
             .environment(\.expandImage) { expanded = $0 }
             .sheet(isPresented: $showSettings) { SettingsView().environment(model).environment(\.openPlace, open) }
-            .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in if expanded == nil { showSettings = true } }
+            .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in if expanded == nil && !isWelcoming { showSettings = true } }
             #if os(macOS)
             .task { _ = await icon.apply() }
             #endif
@@ -95,7 +110,7 @@ struct RootView: View {
 
     @ViewBuilder private func screen(_ item: Tab) -> some View {
         switch item {
-        case .home: HomeView(open: open)
+        case .home: HomeView(startsTutorial: $startsTutorial, open: open)
         case .study: StudyView()
         case .exam: ExamView()
         case .review: ReviewView()
