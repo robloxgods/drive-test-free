@@ -15,7 +15,7 @@ The app saves these things on your device so that it works as you expect:
 - Questions you bookmark
 - Your question log, with up to 1,000 right or wrong answers
 - Your current or most recent exam
-- Your place in Questions, how your bookmarks are sorted and the number of questions you chose for a custom exam
+- Your place in Questions, whether you keep answers showing there, how your bookmarks are sorted and the number of questions you chose for a custom exam
 - Your settings: appearance, text size, color theme, app icon, Exam options and Accessibility options
 
 We cannot see any of this. If you back up your device, for example with iCloud, your backup may include it. Your backup provider's privacy policy covers that copy.
@@ -49,7 +49,7 @@ The app asks you to confirm first. After that, the data is removed from your dev
 These options do not remove:
 
 - Your current or most recent exam, which stays until you end it or start a new one
-- Your place in Questions, how your bookmarks are sorted and the number of questions you chose for a custom exam
+- Your place in Questions, whether you keep answers showing there, how your bookmarks are sorted and the number of questions you chose for a custom exam
 - Copies in backups you made earlier
 - Emails you have sent us
 

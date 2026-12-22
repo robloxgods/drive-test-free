@@ -23,6 +23,7 @@ final class AppModel {
         var exam: Exam?
         /// Optional, so files saved before this was added still load.
         var browseID: Int?
+        var eyeLocked: Bool?
     }
 
     let bank: QuestionBank
@@ -50,6 +51,12 @@ final class AppModel {
     private(set) var browseIndex = 0
     var browseQuestion: Question { bank[browseOrder[browseIndex]]! }
 
+    /// The eye in review mode. `on` shows the answer to one question, and `locked` shows every answer
+    /// until it is turned off. Only `locked` is kept between launches.
+    enum Eye { case off, on, locked }
+    private(set) var eye = Eye.off
+    private var lastEyeTap: Date?
+
     // Review bookmarked tab: a shuffled deck, so every bookmark comes up before any repeats.
     private(set) var reviewQuestion: Question?
     var reviewAnswer: Int?
@@ -64,6 +71,7 @@ final class AppModel {
             bookmarks = saved.bookmarks.filter { bank[$0.key] != nil }
             log = saved.log.filter { bank[$0.questionID] != nil }
             browseIndex = saved.browseID.flatMap { browseOrder.firstIndex(of: $0) } ?? 0
+            if saved.eyeLocked == true { eye = .locked }
             if let exam = saved.exam, exam.sections.allSatisfy({ $0.questionIDs.allSatisfy { bank[$0] != nil } }) { self.exam = exam }
         }
     }
@@ -77,7 +85,7 @@ final class AppModel {
     }
 
     private func save() {
-        guard let file, let data = try? JSONEncoder().encode(Saved(bookmarks: bookmarks, log: log, exam: exam, browseID: browseQuestion.id)) else { return }
+        guard let file, let data = try? JSONEncoder().encode(Saved(bookmarks: bookmarks, log: log, exam: exam, browseID: browseQuestion.id, eyeLocked: eye == .locked)) else { return }
         try? data.write(to: file, options: .atomic)
     }
 
@@ -102,6 +110,25 @@ final class AppModel {
     private func browse(by step: Int) {
         browseIndex = (browseIndex + step + browseOrder.count) % browseOrder.count
         browseShuffle = Question.newShuffle()
+        if eye == .on { eye = .off }
+        lastEyeTap = nil
+        save()
+    }
+
+    /// One tap turns the eye on or off. A second tap within `interval` seconds locks it on.
+    func tapEye(now: Date = .now, interval: TimeInterval) {
+        if let last = lastEyeTap, now.timeIntervalSince(last) <= interval {
+            lockEye()
+        } else {
+            lastEyeTap = now
+            eye = eye == .off ? .on : .off
+            save()
+        }
+    }
+
+    /// Keeps the last tap, so the second tap of a pair can't turn the eye off if it arrives after this.
+    func lockEye() {
+        eye = .locked
         save()
     }
 

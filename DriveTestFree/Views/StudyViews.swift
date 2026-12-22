@@ -49,13 +49,13 @@ private struct PracticeMode: View {
     }
 }
 
-/// Reads through questions with the answer already showing. Nothing here is answered or logged.
+/// Reads through questions in order. The eye shows the answer, and nothing here is answered or logged.
 private struct ReviewMode: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         ScrollView {
-            QuestionCard(question: model.browseQuestion, answer: nil, style: .reveal, shuffle: model.browseShuffle)
+            QuestionCard(question: model.browseQuestion, answer: nil, style: model.eye == .off ? .hidden : .reveal, hasEye: true, shuffle: model.browseShuffle)
                 .readingWidth().padding(.vertical, 12)
         }
         .id(model.browseIndex)

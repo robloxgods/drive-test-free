@@ -9,7 +9,7 @@ A free practice app for the Ontario G1 knowledge test, for **iPhone, iPad and Ma
 - **290 practice questions**: 197 on the rules of the road and 93 on road signs, each with a short explanation. Questions are original wording, checked against the official handbook.
 - **Study**
   - *Practice mode*: random questions that show right away whether your answer is correct.
-  - *Review mode*: every question in number order, with the answer shown.
+  - *Review mode*: every question in number order. Tap the eye to show or hide the answer, or tap it twice quickly to keep answers showing.
 - **Exam**
   - *Official exam*: 20 rules questions, then 20 sign questions, like the real G1 test. You need 16 correct in each section to pass.
   - *Custom exam*: choose how many rules and sign questions to answer.

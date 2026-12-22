@@ -23,7 +23,7 @@ struct HomeView: View {
         var words: String {
             let related = switch self {
             case .study: "practice practise mode learn quiz random answer"
-            case .questions: "review mode all list answers explanations rules signs browse read"
+            case .questions: "review mode all list answers explanations rules signs browse read eye show hide"
             case .exam: "test official custom timer timed mock g1 pass score results"
             case .review: "bookmarked saved quiz practice practise again"
             case .log: "logs history recent past answered correct incorrect wrong right"

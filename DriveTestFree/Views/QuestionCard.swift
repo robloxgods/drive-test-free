@@ -7,6 +7,7 @@ struct QuestionCard: View {
         case exam    // shows only what is selected
         case results // shows right and wrong, and cannot be changed
         case reveal  // shows only the correct answer, and cannot be answered
+        case hidden  // shows no answer, and cannot be answered
     }
 
     let question: Question
@@ -17,6 +18,8 @@ struct QuestionCard: View {
     var heading: String?
     /// Adds a Save button. Used in exams to mark a question to come back to.
     var saved: Binding<Bool>?
+    /// Adds the eye that shows and hides the answer in review mode.
+    var hasEye = false
     /// Decides the order of the options. See `Question.options(shuffledWith:)`.
     var shuffle: UInt64 = 0
     var onAnswer: (Int) -> Void = { _ in }
@@ -26,11 +29,12 @@ struct QuestionCard: View {
     @Environment(\.expandImage) private var expandImage
     @AppStorage(ExpandableImages.key) private var expandsImages = ExpandableImages.isOnDefault
     private var graded: Bool { style == .results || style == .reveal || (style == .study && answer != nil) }
+    private var canAnswer: Bool { !graded && style != .hidden }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 4) {
-                let strong = style == .reveal || heading != nil
+                let strong = style == .reveal || style == .hidden || heading != nil
                 Text(heading ?? "\(question.category.title) · No. \(question.id)")
                     .font(strong ? .headline : .subheadline)
                     .foregroundStyle(strong ? Color.primary : Color.secondary)
@@ -40,6 +44,7 @@ struct QuestionCard: View {
                     Image(systemName: "flag.fill").foregroundStyle(Color.wrong).frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .accessibilityLabel("Report an issue with this question").help("Report an issue with this question")
+                if hasEye { EyeButton() }
                 BookmarkButton(question: question, source: source)
             }
             .buttonStyle(.plain)
@@ -84,6 +89,7 @@ struct QuestionCard: View {
 
     /// Exams give every answer the same tap, so it can't reveal which one is right.
     private func choose(_ option: Question.Option) {
+        guard canAnswer else { return }
         if style == .study { Haptics.result(option.id == question.correctOptionId) } else { Haptics.tap() }
         onAnswer(option.id)
     }
@@ -114,7 +120,7 @@ struct QuestionCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)
-        .allowsHitTesting(!graded)
+        .allowsHitTesting(canAnswer)
         .keyboardShortcut(KeyEquivalent(Character("\(key)")), modifiers: [])
         .accessibilityValue(isRight ? "Correct answer" : isWrong ? "Your answer, incorrect" : picked ? "Selected" : "")
     }
@@ -134,6 +140,41 @@ private struct SaveButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isSaved ? "Saved for later" : "Save for later").help("Mark this question so you can come back to it")
+    }
+}
+
+/// Shows and hides the answer in review mode. Two quick taps keep it showing on every question.
+private struct EyeButton: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
+
+    private var interval: TimeInterval {
+        #if os(macOS)
+        NSEvent.doubleClickInterval
+        #else
+        0.4
+        #endif
+    }
+
+    var body: some View {
+        let eye = model.eye
+        let label = eye == .off ? "Show the correct answer" : "Hide the correct answer"
+        Button { Haptics.tap(); model.tapEye(interval: interval) } label: {
+            Image(systemName: eye == .off ? "eye" : "eye.fill")
+                .font(eye == .locked ? .footnote : .body)
+                .foregroundStyle(eye == .locked ? theme.onAccent : eye == .on ? theme.accent : .secondary)
+                .frame(width: 32, height: 32)
+                .background(eye == .locked ? theme.accent : .clear, in: Circle())
+                .frame(width: 44, height: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        // On iPhone and iPad, a button can miss the second of two quick taps, so look for the pair as well.
+        .simultaneousGesture(TapGesture(count: 2).onEnded { model.lockEye() })
+        .accessibilityLabel(label)
+        .accessibilityValue(eye == .locked ? "Stays on for every question" : "")
+        // VoiceOver uses a double tap to press a button, so it needs another way to lock the eye.
+        .accessibilityActions { if eye != .locked { Button("Keep answers showing") { model.lockEye() } } }
+        .help(eye == .off ? "Show the correct answer. Click twice quickly to keep answers showing." : label)
     }
 }
 
