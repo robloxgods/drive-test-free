@@ -2038,6 +2038,10 @@
     "id": 72,
     "category": "signs",
     "question": "What do groups of arrowhead-shaped (chevron) signs guide you around?",
+    "image": {
+      "name": "sign-chevron-group",
+      "description": "Three yellow signs on posts, each with a black arrowhead shape pointing right"
+    },
     "options": [
       {
         "id": 1,
@@ -2150,6 +2154,10 @@
     "id": 76,
     "category": "signs",
     "question": "What does a no stopping sign mean?",
+    "image": {
+      "name": "sign-no-stopping",
+      "description": "White sign with a stop sign shape in a red circle with a line through it, above arrows pointing left and right"
+    },
     "options": [
       {
         "id": 1,
@@ -2254,6 +2262,10 @@
     "id": 80,
     "category": "signs",
     "question": "What does a snowmobile inside a green circle mean?",
+    "image": {
+      "name": "sign-snowmobile-route",
+      "description": "Snowmobile inside a green circle"
+    },
     "options": [
       {
         "id": 1,
@@ -2279,6 +2291,10 @@
     "id": 81,
     "category": "signs",
     "question": "What should you be ready for when a sign warns of a lift or swing bridge ahead?",
+    "image": {
+      "name": "sign-lift-bridge",
+      "description": "Yellow diamond with one section of a bridge raised above water"
+    },
     "options": [
       {
         "id": 1,
@@ -2437,6 +2453,10 @@
     "id": 87,
     "category": "signs",
     "question": "What do the numbers on freeway exit signs tell you?",
+    "image": {
+      "name": "sign-exit-number",
+      "description": "Green freeway sign with a road name, a town and a distance, and a small number tab at the top right"
+    },
     "options": [
       {
         "id": 1,
@@ -2462,6 +2482,10 @@
     "id": 88,
     "category": "signs",
     "question": "What does a sign warning of a fire truck entrance tell you to do?",
+    "image": {
+      "name": "sign-fire-truck-entrance",
+      "description": "Yellow diamond with a fire truck coming onto the road from the right"
+    },
     "options": [
       {
         "id": 1,
@@ -2487,6 +2511,10 @@
     "id": 89,
     "category": "signs",
     "question": "What do signs marking a school bus loading zone mean?",
+    "image": {
+      "name": "sign-school-bus-loading",
+      "description": "White sign reading school bus loading zone, with an arrow pointing right"
+    },
     "options": [
       {
         "id": 1,
@@ -2512,6 +2540,10 @@
     "id": 90,
     "category": "signs",
     "question": "What does a sign showing water across the road warn of?",
+    "image": {
+      "name": "sign-water-over-road",
+      "description": "Yellow diamond with wavy lines of water crossing a road"
+    },
     "options": [
       {
         "id": 1,
@@ -2537,6 +2569,10 @@
     "id": 91,
     "category": "signs",
     "question": "What does the 'long commercial vehicle' placard on the back of a truck tell you?",
+    "image": {
+      "name": "sign-long-vehicle",
+      "description": "Yellow placard showing a truck pulling two trailers, above the word long between two arrows"
+    },
     "options": [
       {
         "id": 1,
@@ -2562,6 +2598,10 @@
     "id": 92,
     "category": "signs",
     "question": "What should you do where a sign says slower traffic must keep right?",
+    "image": {
+      "name": "sign-slower-traffic",
+      "description": "White sign reading slower traffic keep right"
+    },
     "options": [
       {
         "id": 1,
@@ -3045,6 +3085,10 @@
     "id": 111,
     "category": "rules",
     "question": "Who goes first at an all-way stop when vehicles arrive at different times?",
+    "image": {
+      "name": "sign-all-way-stop",
+      "description": "Intersection seen from above with a stop sign on every corner, and two cars stopped on different roads"
+    },
     "options": [
       {
         "id": 1,
@@ -3120,6 +3164,10 @@
     "id": 114,
     "category": "rules",
     "question": "Traffic is blocking the intersection ahead and your light is green. You are going straight. What should you do?",
+    "image": {
+      "name": "sign-blocked-intersection",
+      "description": "Intersection seen from above with a line of cars stopped in the middle of it, a green light, and a car waiting before the intersection"
+    },
     "options": [
       {
         "id": 1,
@@ -3253,6 +3301,10 @@
     "id": 119,
     "category": "rules",
     "question": "What does a flashing yellow light mean?",
+    "image": {
+      "name": "sign-flashing-yellow",
+      "description": "Traffic signal with the yellow light flashing"
+    },
     "options": [
       {
         "id": 1,
@@ -3278,6 +3330,10 @@
     "id": 120,
     "category": "rules",
     "question": "What does a flashing green light let you do?",
+    "image": {
+      "name": "sign-flashing-green",
+      "description": "Traffic signal with the green light flashing"
+    },
     "options": [
       {
         "id": 1,
@@ -3419,6 +3475,10 @@
     "id": 125,
     "category": "rules",
     "question": "How much space must you leave when passing a cyclist, where practical?",
+    "image": {
+      "name": "sign-passing-cyclist",
+      "description": "Two-lane road seen from above with a cyclist near the right edge and a car moving out to pass"
+    },
     "options": [
       {
         "id": 1,
@@ -3531,6 +3591,10 @@
     "id": 129,
     "category": "rules",
     "question": "How close to a fire hydrant may you park?",
+    "image": {
+      "name": "sign-fire-hydrant",
+      "description": "Street seen from above with a fire hydrant on the sidewalk, parked cars along the curb, and a car looking for a space"
+    },
     "options": [
       {
         "id": 1,
@@ -3581,6 +3645,10 @@
     "id": 131,
     "category": "rules",
     "question": "How should you turn your front wheels when parking facing downhill?",
+    "image": {
+      "name": "sign-parked-downhill",
+      "description": "Car parked facing down a steep hill beside the curb, seen from the side"
+    },
     "options": [
       {
         "id": 1,
@@ -3889,6 +3957,10 @@
     "id": 143,
     "category": "rules",
     "question": "What do flashing blue lights on a snow plow warn you of?",
+    "image": {
+      "name": "sign-snow-plow",
+      "description": "Snowy road seen from above with a snow plow showing flashing blue lights, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -4397,6 +4469,10 @@
     "id": 163,
     "category": "rules",
     "question": "A train has passed, but the crossing lights are still flashing. What should you do?",
+    "image": {
+      "name": "sign-crossing-lights",
+      "description": "Railway crossing sign above two flashing red lights on a post"
+    },
     "options": [
       {
         "id": 1,
@@ -4497,6 +4573,10 @@
     "id": 167,
     "category": "rules",
     "question": "Your right wheels drop off the edge of the pavement. What should you do?",
+    "image": {
+      "name": "sign-wheels-off-edge",
+      "description": "Road seen from above with a car whose right wheels have dropped onto the gravel shoulder"
+    },
     "options": [
       {
         "id": 1,
@@ -5055,6 +5135,10 @@
     "id": 189,
     "category": "rules",
     "question": "A truck ahead signals right but swings left first. What should you do?",
+    "image": {
+      "name": "sign-truck-wide-turn",
+      "description": "Road seen from above with a large truck signalling right while it swings left before a side road, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -5080,6 +5164,10 @@
     "id": 190,
     "category": "rules",
     "question": "How can you tell that a truck driver probably cannot see you?",
+    "image": {
+      "name": "sign-behind-truck",
+      "description": "Road seen from above with a car following close behind a large truck"
+    },
     "options": [
       {
         "id": 1,
@@ -5680,6 +5768,10 @@
     "id": 214,
     "category": "rules",
     "question": "On which side do you normally pass a streetcar on a two-way road?",
+    "image": {
+      "name": "sign-pass-streetcar",
+      "description": "Two-way road seen from above with a moving streetcar on tracks in your direction, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -5780,6 +5872,10 @@
     "id": 218,
     "category": "rules",
     "question": "How much of the lane does a motorcycle have the right to use?",
+    "image": {
+      "name": "sign-motorcycle-lane",
+      "description": "Two lanes seen from above with a motorcycle in the middle of the right lane, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -5805,6 +5901,10 @@
     "id": 219,
     "category": "rules",
     "question": "You approach a horse-drawn vehicle. What should you do?",
+    "image": {
+      "name": "sign-horse-buggy",
+      "description": "Two-lane road seen from above with a horse-drawn buggy near the right edge, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -5859,6 +5959,10 @@
     "id": 221,
     "category": "rules",
     "question": "A private vehicle behind you shows a flashing green light. Who is probably driving?",
+    "image": {
+      "name": "sign-green-light-car",
+      "description": "Road seen from above with a car behind yours showing a flashing green light"
+    },
     "options": [
       {
         "id": 1,
@@ -5884,6 +5988,10 @@
     "id": 222,
     "category": "rules",
     "question": "A school crossing guard is in the road. When may you drive on?",
+    "image": {
+      "name": "sign-crossing-guard",
+      "description": "Road seen from above with a crossing guard holding a stop sign in the crosswalk, children crossing, and a car stopped before it"
+    },
     "options": [
       {
         "id": 1,
@@ -5938,6 +6046,10 @@
     "id": 224,
     "category": "rules",
     "question": "The light turns green while people are still crossing in front of you. What should you do?",
+    "image": {
+      "name": "sign-crossing-at-green",
+      "description": "Intersection seen from above with a green light, people still crossing in front of a waiting car"
+    },
     "options": [
       {
         "id": 1,
@@ -6046,6 +6158,10 @@
     "id": 228,
     "category": "rules",
     "question": "Who may use the carpool (HOV) lane on a provincial highway?",
+    "image": {
+      "name": "sign-hov-lane",
+      "description": "Three lanes seen from above with white diamond shapes painted in the left lane"
+    },
     "options": [
       {
         "id": 1,
@@ -6146,6 +6262,10 @@
     "id": 232,
     "category": "rules",
     "question": "An oncoming vehicle's bright headlights are dazzling you at night. Where should you look?",
+    "image": {
+      "name": "sign-night-glare",
+      "description": "Road at night seen from above with an oncoming car shining bright headlights toward your car"
+    },
     "options": [
       {
         "id": 1,
@@ -6221,6 +6341,10 @@
     "id": 235,
     "category": "rules",
     "question": "A large animal is standing on the road ahead. What should you do?",
+    "image": {
+      "name": "sign-moose",
+      "description": "Moose standing on the road ahead of a car, seen from the side"
+    },
     "options": [
       {
         "id": 1,
@@ -6804,6 +6928,10 @@
     "id": 258,
     "category": "rules",
     "question": "What must you not use a two-way left-turn lane for?",
+    "image": {
+      "name": "sign-two-way-left-turn",
+      "description": "Road seen from above with a centre lane between solid and broken yellow lines, and left-turn arrows painted in both directions"
+    },
     "options": [
       {
         "id": 1,

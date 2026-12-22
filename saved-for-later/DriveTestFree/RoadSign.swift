@@ -13,6 +13,9 @@ enum RoadSign: String, Codable, CaseIterable, Identifiable {
     case uncontrolledIntersection, transitSignal, pedestrianHand, yellowArrow, bikeBox, sharrow, laneEnding
     case schoolBusBehind, schoolBusFront, schoolBusMedian, pedestrianCrossover, streetcarStop, busBay, yellowLight, flashingRed, darkSignal
     case solidLineLeft, brokenLineLeft, roundaboutEntry, railwayGate, emergencyBehind, stoppedEmergency, workZoneLane
+    case chevronGroup, noStopping, snowmobileRoute, liftBridge, exitNumber, fireTruckEntrance, schoolBusLoading, waterOverRoad, longVehicle, slowerTraffic
+    case flashingYellow, flashingGreen, crossingLights, allWayStop, blockedIntersection, passingCyclist, fireHydrant, parkedDownhill, snowPlow, wheelsOffEdge
+    case truckWideTurn, behindTruck, passStreetcar, motorcycleLane, horseBuggy, greenLightCar, crossingGuard, crossingAtGreen, hovLane, nightGlare, moose, twoWayLeftTurn
 
     var id: String { rawValue }
 
@@ -114,6 +117,38 @@ enum RoadSign: String, Codable, CaseIterable, Identifiable {
         case .emergencyBehind: "Road seen from above with an ambulance with flashing lights coming up behind a car"
         case .stoppedEmergency: "Two-lane road seen from above with a police car stopped on the shoulder with flashing lights, and a car approaching in the right lane"
         case .workZoneLane: "Two-lane road seen from above with cones closing the right lane, a car stopped behind the cones, and a car coming the other way"
+        case .chevronGroup: "Three yellow signs on posts, each with a black arrowhead shape pointing right"
+        case .noStopping: "White sign with a stop sign shape in a red circle with a line through it, above arrows pointing left and right"
+        case .snowmobileRoute: "Snowmobile inside a green circle"
+        case .liftBridge: "Yellow diamond with one section of a bridge raised above water"
+        case .exitNumber: "Green freeway sign with a road name, a town and a distance, and a small number tab at the top right"
+        case .fireTruckEntrance: "Yellow diamond with a fire truck coming onto the road from the right"
+        case .schoolBusLoading: "White sign reading school bus loading zone, with an arrow pointing right"
+        case .waterOverRoad: "Yellow diamond with wavy lines of water crossing a road"
+        case .longVehicle: "Yellow placard showing a truck pulling two trailers, above the word long between two arrows"
+        case .slowerTraffic: "White sign reading slower traffic keep right"
+        case .flashingYellow: "Traffic signal with the yellow light flashing"
+        case .flashingGreen: "Traffic signal with the green light flashing"
+        case .crossingLights: "Railway crossing sign above two flashing red lights on a post"
+        case .allWayStop: "Intersection seen from above with a stop sign on every corner, and two cars stopped on different roads"
+        case .blockedIntersection: "Intersection seen from above with a line of cars stopped in the middle of it, a green light, and a car waiting before the intersection"
+        case .passingCyclist: "Two-lane road seen from above with a cyclist near the right edge and a car moving out to pass"
+        case .fireHydrant: "Street seen from above with a fire hydrant on the sidewalk, parked cars along the curb, and a car looking for a space"
+        case .parkedDownhill: "Car parked facing down a steep hill beside the curb, seen from the side"
+        case .snowPlow: "Snowy road seen from above with a snow plow showing flashing blue lights, and a car behind it"
+        case .wheelsOffEdge: "Road seen from above with a car whose right wheels have dropped onto the gravel shoulder"
+        case .truckWideTurn: "Road seen from above with a large truck signalling right while it swings left before a side road, and a car behind it"
+        case .behindTruck: "Road seen from above with a car following close behind a large truck"
+        case .passStreetcar: "Two-way road seen from above with a moving streetcar on tracks in your direction, and a car behind it"
+        case .motorcycleLane: "Two lanes seen from above with a motorcycle in the middle of the right lane, and a car behind it"
+        case .horseBuggy: "Two-lane road seen from above with a horse-drawn buggy near the right edge, and a car behind it"
+        case .greenLightCar: "Road seen from above with a car behind yours showing a flashing green light"
+        case .crossingGuard: "Road seen from above with a crossing guard holding a stop sign in the crosswalk, children crossing, and a car stopped before it"
+        case .crossingAtGreen: "Intersection seen from above with a green light, people still crossing in front of a waiting car"
+        case .hovLane: "Three lanes seen from above with white diamond shapes painted in the left lane"
+        case .nightGlare: "Road at night seen from above with an oncoming car shining bright headlights toward your car"
+        case .moose: "Moose standing on the road ahead of a car, seen from the side"
+        case .twoWayLeftTurn: "Road seen from above with a centre lane between solid and broken yellow lines, and left-turn arrows painted in both directions"
         }
     }
 }
@@ -764,6 +799,330 @@ private struct RoadSignFace: View {
                 TopCar(color: .signBlue).position(x: 130, y: 166)
                 TopCar(color: .signRed).rotationEffect(.degrees(180)).position(x: 70, y: 70)
             }
+        case .chevronGroup:
+            ZStack {
+                ForEach([36.0, 100.0, 164.0], id: \.self) { x in
+                    Rectangle().fill(Color(white: 0.4)).frame(width: 6, height: 80).position(x: x, y: 148)
+                    RoadSignFace(sign: .chevron).frame(width: 200, height: 200).scaleEffect(0.36).position(x: x, y: 84)
+                }
+            }.frame(width: 200, height: 200)
+        case .noStopping:
+            Plate(width: 168) {
+                ZStack {
+                    Octagon().fill(.black).frame(width: 64, height: 64)
+                    Octagon().stroke(.white, lineWidth: 2.5).frame(width: 55, height: 55)
+                    Rectangle().fill(Color.signRed).frame(width: 110, height: 11).rotationEffect(.degrees(45))
+                    Circle().stroke(Color.signRed, lineWidth: 12).frame(width: 112)
+                }.offset(y: -16)
+                HStack(spacing: 44) {
+                    Image(systemName: "arrow.left"); Image(systemName: "arrow.right")
+                }.font(.system(size: 26, weight: .heavy)).offset(y: 64)
+            }
+        case .snowmobileRoute:
+            Plate {
+                Circle().stroke(Color.signGreen, lineWidth: 14).frame(width: 142)
+                Snowmobile().scaleEffect(0.78)
+            }
+        case .liftBridge:
+            Diamond {
+                Lines { p in
+                    p.move(to: CGPoint(x: 62, y: 128))
+                    for i in 0..<6 { let x = 62 + CGFloat(i) * 13; p.addQuadCurve(to: CGPoint(x: x + 13, y: 128), control: CGPoint(x: x + 6.5, y: i % 2 == 0 ? 120 : 136)) }
+                }.stroke(style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                Rectangle().frame(width: 26, height: 9).position(x: 67, y: 104)
+                Rectangle().frame(width: 8, height: 16).position(x: 74, y: 114)
+                Rectangle().frame(width: 26, height: 9).position(x: 133, y: 104)
+                Rectangle().frame(width: 8, height: 16).position(x: 126, y: 114)
+                Lines { p in
+                    // a truss span tilted up from its left end
+                    p.move(to: CGPoint(x: 80, y: 100)); p.addLine(to: CGPoint(x: 128, y: 78))
+                    p.move(to: CGPoint(x: 86, y: 86)); p.addLine(to: CGPoint(x: 122, y: 69))
+                    p.move(to: CGPoint(x: 80, y: 100)); p.addLine(to: CGPoint(x: 86, y: 86))
+                    p.addLine(to: CGPoint(x: 96, y: 95)); p.addLine(to: CGPoint(x: 104, y: 78))
+                    p.addLine(to: CGPoint(x: 112, y: 86)); p.addLine(to: CGPoint(x: 122, y: 69)); p.addLine(to: CGPoint(x: 128, y: 78))
+                }.stroke(style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            }
+        case .exitNumber:
+            ZStack {
+                RoundedRectangle(cornerRadius: 6).fill(Color.signGreen).frame(width: 62, height: 32).position(x: 158, y: 54)
+                RoundedRectangle(cornerRadius: 4).stroke(.white, lineWidth: 2).frame(width: 54, height: 24).position(x: 158, y: 54)
+                Text("52").font(.system(size: 20, weight: .bold)).foregroundStyle(.white).position(x: 158, y: 54)
+                RoundedRectangle(cornerRadius: 8).fill(Color.signGreen).frame(width: 192, height: 108).position(x: 100, y: 124)
+                RoundedRectangle(cornerRadius: 6).stroke(.white, lineWidth: 2.5).frame(width: 182, height: 98).position(x: 100, y: 124)
+                VStack(spacing: 1) {
+                    Text("King St.").font(.system(size: 30, weight: .bold))
+                    Text("Newtown").font(.system(size: 21, weight: .semibold))
+                    Text("1 km").font(.system(size: 16, weight: .semibold))
+                }.foregroundStyle(.white).position(x: 100, y: 124)
+            }.frame(width: 200, height: 200)
+        case .fireTruckEntrance:
+            Diamond {
+                Lines { p in
+                    p.move(to: CGPoint(x: 64, y: 72)); p.addLine(to: CGPoint(x: 64, y: 128))
+                    p.move(to: CGPoint(x: 78, y: 62)); p.addLine(to: CGPoint(x: 78, y: 86)); p.addLine(to: CGPoint(x: 88, y: 86))
+                    p.move(to: CGPoint(x: 78, y: 138)); p.addLine(to: CGPoint(x: 78, y: 114)); p.addLine(to: CGPoint(x: 88, y: 114))
+                }.stroke(style: StrokeStyle(lineWidth: 5))
+                FireTruck().position(x: 130, y: 100)
+            }
+        case .schoolBusLoading:
+            Plate(width: 136) {
+                VStack(spacing: 0) {
+                    ForEach(["SCHOOL", "BUS", "LOADING", "ZONE"], id: \.self) { Text($0).font(.system(size: 28, weight: .heavy).width(.condensed)) }
+                    Image(systemName: "arrow.right").font(.system(size: 32, weight: .heavy)).padding(.top, 4)
+                }
+            }
+        case .waterOverRoad:
+            Diamond {
+                ForEach([72.0, 128.0], id: \.self) { y in
+                    Rectangle().frame(width: 30, height: 30).position(x: 100, y: y)
+                    Rectangle().fill(Color.signYellow).frame(width: 4, height: 14).position(x: 100, y: y)
+                }
+                Lines { p in
+                    for y in [92.0, 104.0] {
+                        p.move(to: CGPoint(x: 58, y: y))
+                        for i in 0..<7 { let x = 58 + CGFloat(i) * 12; p.addQuadCurve(to: CGPoint(x: x + 12, y: y), control: CGPoint(x: x + 6, y: i % 2 == 0 ? y - 7 : y + 7)) }
+                    }
+                }.stroke(style: StrokeStyle(lineWidth: 4, lineCap: .round))
+            }
+        case .longVehicle:
+            ZStack {
+                RoundedRectangle(cornerRadius: 5).fill(Color.signYellow).frame(width: 194, height: 66)
+                RoundedRectangle(cornerRadius: 3).stroke(.black, lineWidth: 2).frame(width: 186, height: 58)
+                UnevenRoundedRectangle(topLeadingRadius: 5, bottomLeadingRadius: 1, bottomTrailingRadius: 1, topTrailingRadius: 1)
+                    .frame(width: 18, height: 20).position(x: 22, y: 95)
+                Rectangle().frame(width: 72, height: 24).position(x: 70, y: 92)
+                Rectangle().frame(width: 72, height: 24).position(x: 150, y: 92)
+                Rectangle().frame(width: 92, height: 3).position(x: 76, y: 104)
+                ForEach([22.0, 46.0, 56.0, 96.0, 124.0, 134.0, 176.0], id: \.self) { x in Circle().frame(width: 9).position(x: x, y: 107) }
+                Lines { p in
+                    p.move(to: CGPoint(x: 14, y: 120)); p.addLine(to: CGPoint(x: 186, y: 120))
+                    p.move(to: CGPoint(x: 20, y: 116)); p.addLine(to: CGPoint(x: 14, y: 120)); p.addLine(to: CGPoint(x: 20, y: 124))
+                    p.move(to: CGPoint(x: 180, y: 116)); p.addLine(to: CGPoint(x: 186, y: 120)); p.addLine(to: CGPoint(x: 180, y: 124))
+                }.stroke(style: StrokeStyle(lineWidth: 1.5))
+                Text("LONG").font(.system(size: 11, weight: .heavy)).padding(.horizontal, 4).background(Color.signYellow).position(x: 100, y: 120)
+            }.frame(width: 200, height: 200)
+        case .slowerTraffic:
+            Plate(width: 132) {
+                VStack(spacing: 0) {
+                    ForEach(["SLOWER", "TRAFFIC", "KEEP", "RIGHT"], id: \.self) { Text($0).font(.system(size: 33, weight: .heavy).width(.condensed)) }
+                }
+            }
+        case .flashingYellow:
+            SignalHead(count: 3) { i in if i == 1 { LitLens(color: .signYellow, flashing: true) } }
+        case .flashingGreen:
+            SignalHead(count: 3) { i in if i == 2 { LitLens(color: .signalGreen, flashing: true) } }
+        case .crossingLights:
+            ZStack {
+                Rectangle().fill(Color(white: 0.35)).frame(width: 8, height: 118).position(x: 100, y: 138)
+                RoadSignFace(sign: .railway).frame(width: 200, height: 200).scaleEffect(0.4).position(x: 100, y: 46)
+                Rectangle().fill(.black).frame(width: 116, height: 10).position(x: 100, y: 120)
+                ForEach([56.0, 144.0], id: \.self) { x in
+                    Circle().fill(.black).frame(width: 52).position(x: x, y: 120)
+                    LitLens(color: .signRed, flashing: true).scaleEffect(0.72).position(x: x, y: 120)
+                }
+            }.frame(width: 200, height: 200)
+        case .allWayStop:
+            RoadScene {
+                Crossroads()
+                ForEach([(117.0, 136.0, 0.0), (83.0, 64.0, 0.0), (64.0, 117.0, 90.0), (136.0, 83.0, 90.0)], id: \.0) { s in
+                    Rectangle().fill(.white).frame(width: 30, height: 4).rotationEffect(.degrees(s.2)).position(x: s.0, y: s.1)
+                }
+                ForEach(Array([(150.0, 150.0), (50.0, 50.0), (50.0, 150.0), (150.0, 50.0)].enumerated()), id: \.offset) { _, p in StopMark().position(x: p.0, y: p.1) }
+                TopCar(color: .signBlue).position(x: 117, y: 166)
+                TopCar(color: .signRed).rotationEffect(.degrees(90)).position(x: 34, y: 117)
+            }
+        case .blockedIntersection:
+            RoadScene {
+                Crossroads()
+                Rectangle().fill(.white).frame(width: 30, height: 4).position(x: 117, y: 138)
+                TopCar(color: Color(white: 0.85)).position(x: 117, y: 100)
+                TopCar(color: .signRed).position(x: 117, y: 40)
+                TopCar(color: .signBlue).position(x: 117, y: 172)
+                MiniSignal(lit: 2).position(x: 154, y: 160)
+            }
+        case .passingCyclist:
+            RoadScene {
+                TwoWayRoad()
+                TopCyclist().position(x: 148, y: 70)
+                TopCar(color: .signBlue).rotationEffect(.degrees(-10)).position(x: 116, y: 136)
+            }
+        case .fireHydrant:
+            RoadScene {
+                Rectangle().fill(Color.road).frame(width: 150, height: 200).position(x: 75, y: 100)
+                Rectangle().fill(Color(white: 0.8)).frame(width: 50, height: 200).position(x: 175, y: 100)
+                Rectangle().fill(Color(white: 0.62)).frame(width: 4, height: 200).position(x: 151, y: 100)
+                ForEach([-4.0, 4.0], id: \.self) { x in Rectangle().fill(Color.signYellow).frame(width: 3, height: 200).position(x: 40 + x, y: 100) }
+                TopCar(color: Color(white: 0.85)).position(x: 130, y: 26)
+                TopCar(color: .signRed).position(x: 130, y: 176)
+                Hydrant().position(x: 166, y: 100)
+                TopCar(color: .signBlue).position(x: 92, y: 128)
+            }
+        case .parkedDownhill:
+            RoadScene {
+                Polyline([(0, 96), (200, 186), (200, 200), (0, 200)]).fill(Color.grass)
+                Lines { p in p.move(to: CGPoint(x: -10, y: 82)); p.addLine(to: CGPoint(x: 210, y: 181)) }
+                    .stroke(Color.road, lineWidth: 18)
+                Lines { p in p.move(to: CGPoint(x: -10, y: 93)); p.addLine(to: CGPoint(x: 210, y: 192)) }
+                    .stroke(Color(white: 0.75), lineWidth: 6)
+                Image(systemName: "car.side.fill").font(.system(size: 76)).foregroundStyle(Color.signBlue)
+                    .scaleEffect(x: -1).rotationEffect(.degrees(24.2)).position(x: 104, y: 117)
+            }
+        case .snowPlow:
+            RoadScene {
+                TwoWayRoad()
+                ForEach([28.0, 172.0], id: \.self) { x in Rectangle().fill(.white).frame(width: 34, height: 200).position(x: x, y: 100) }
+                ForEach(Array(SnowSpray.points.enumerated()), id: \.offset) { _, p in Circle().fill(.white).frame(width: p.2).position(x: p.0, y: p.1) }
+                TopPlow().position(x: 128, y: 74)
+                TopCar(color: .signBlue).position(x: 130, y: 172)
+            }
+        case .wheelsOffEdge:
+            RoadScene {
+                Rectangle().fill(Color.grass).frame(width: 196, height: 200)
+                Rectangle().fill(Color(red: 0.66, green: 0.6, blue: 0.5)).frame(width: 36, height: 200).position(x: 168, y: 100)
+                ForEach(0..<46) { i in
+                    Circle().fill(Color(red: 0.45, green: 0.4, blue: 0.33)).frame(width: CGFloat(3 + i % 3))
+                        .position(x: 152 + CGFloat((i * 37) % 32), y: CGFloat((i * 53) % 200))
+                }
+                Rectangle().fill(Color.road).frame(width: 120, height: 200).position(x: 90, y: 100)
+                Rectangle().fill(.white).frame(width: 3, height: 200).position(x: 147, y: 100)
+                Rectangle().fill(.white).frame(width: 3, height: 200).position(x: 33, y: 100)
+                ForEach([-4.0, 4.0], id: \.self) { x in Rectangle().fill(Color.signYellow).frame(width: 3, height: 200).position(x: 90 + x, y: 100) }
+                TopCar(color: .signBlue).position(x: 150, y: 112)
+            }
+        case .truckWideTurn:
+            RoadScene {
+                TwoWayRoad()
+                Rectangle().fill(Color.road).frame(width: 50, height: 60).position(x: 184, y: 46)
+                Rectangle().fill(Color.road).frame(width: 6, height: 60).position(x: 158, y: 46)
+                TopTruck(rightSignal: true).rotationEffect(.degrees(-14)).position(x: 108, y: 92)
+                TopCar(color: .signBlue).position(x: 136, y: 176)
+            }
+        case .behindTruck:
+            RoadScene {
+                TwoWayRoad()
+                TopTruck().position(x: 130, y: 70)
+                TopCar(color: .signBlue).position(x: 130, y: 160)
+                TopCar(color: .signRed).rotationEffect(.degrees(180)).position(x: 70, y: 150)
+            }
+        case .passStreetcar:
+            RoadScene {
+                Rectangle().fill(Color.road).frame(width: 184, height: 200)
+                ForEach([-3.0, 3.0], id: \.self) { x in Rectangle().fill(Color.signYellow).frame(width: 3, height: 200).position(x: 100 + x, y: 100) }
+                Lines { p in
+                    for x in [52.0, 148.0] { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: 200)) }
+                }.stroke(.white, style: StrokeStyle(lineWidth: 3, dash: [14, 10]))
+                Lines { p in
+                    for x in [114.0, 134.0] { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: 200)) }
+                }.stroke(Color(white: 0.72), lineWidth: 3)
+                Streetcar().scaleEffect(0.72).position(x: 124, y: 70)
+                TopCar(color: .signBlue).position(x: 124, y: 172)
+                TopCar(color: .signRed).rotationEffect(.degrees(180)).position(x: 76, y: 120)
+            }
+        case .motorcycleLane:
+            RoadScene {
+                Rectangle().fill(Color.road).frame(width: 130, height: 200)
+                Rectangle().fill(.white).frame(width: 4, height: 200).offset(x: -61)
+                Rectangle().fill(.white).frame(width: 4, height: 200).offset(x: 61)
+                Lines { p in p.move(to: CGPoint(x: 98, y: 0)); p.addLine(to: CGPoint(x: 98, y: 200)) }
+                    .stroke(.white, style: StrokeStyle(lineWidth: 4, dash: [16, 12]))
+                TopMotorcycle().position(x: 131, y: 76)
+                TopCar(color: .signBlue).position(x: 131, y: 166)
+                TopCar(color: .signRed).position(x: 66, y: 120)
+            }
+        case .horseBuggy:
+            RoadScene {
+                TwoWayRoad()
+                Buggy().position(x: 140, y: 74)
+                TopCar(color: .signBlue).position(x: 128, y: 170)
+            }
+        case .greenLightCar:
+            RoadScene {
+                TwoWayRoad()
+                TopCar(color: .signBlue).position(x: 130, y: 62)
+                ZStack {
+                    TopCar(color: Color(white: 0.85))
+                    Capsule().fill(Color.signalGreen).frame(width: 16, height: 6).shadow(color: .signalGreen, radius: 5).shadow(color: .signalGreen, radius: 3).offset(y: -2)
+                    ForEach(0..<6) { i in
+                        Capsule().fill(Color.signalGreen).frame(width: 3, height: 7).offset(y: -15).rotationEffect(.degrees(Double(i) * 60)).offset(y: -2)
+                    }
+                }.position(x: 130, y: 150)
+            }
+        case .crossingGuard:
+            RoadScene {
+                TwoWayRoad()
+                Rectangle().fill(.white).frame(width: 120, height: 4).position(x: 100, y: 46)
+                Rectangle().fill(.white).frame(width: 120, height: 4).position(x: 100, y: 98)
+                Image(systemName: "figure.walk").font(.system(size: 24, weight: .bold)).position(x: 64, y: 72)
+                Image(systemName: "figure.walk").font(.system(size: 24, weight: .bold)).position(x: 84, y: 66)
+                Image(systemName: "figure.stand").font(.system(size: 34, weight: .bold)).foregroundStyle(Color.signOrange).position(x: 118, y: 72)
+                Rectangle().fill(Color(white: 0.3)).frame(width: 3, height: 20).position(x: 134, y: 72)
+                StopMark(size: 20).position(x: 134, y: 58)
+                TopCar(color: .signBlue).position(x: 130, y: 146)
+            }
+        case .crossingAtGreen:
+            RoadScene {
+                Crossroads()
+                ForEach(0..<5) { i in Rectangle().fill(.white).frame(width: 8, height: 22).position(x: 74 + CGFloat(i) * 13, y: 148) }
+                Image(systemName: "figure.walk").font(.system(size: 26, weight: .bold)).position(x: 110, y: 145)
+                Image(systemName: "figure.walk").font(.system(size: 26, weight: .bold)).position(x: 88, y: 150)
+                TopCar(color: .signBlue).position(x: 117, y: 190)
+                MiniSignal(lit: 2).position(x: 154, y: 168)
+            }
+        case .hovLane:
+            RoadScene {
+                Rectangle().fill(Color.road).frame(width: 170, height: 200)
+                Rectangle().fill(.white).frame(width: 4, height: 200).offset(x: -82)
+                Rectangle().fill(.white).frame(width: 4, height: 200).offset(x: 82)
+                ForEach([-29.0, -23.0], id: \.self) { x in
+                    Lines { p in p.move(to: CGPoint(x: 100 + x, y: 0)); p.addLine(to: CGPoint(x: 100 + x, y: 200)) }
+                        .stroke(.white, style: StrokeStyle(lineWidth: 3, dash: [16, 12]))
+                }
+                Lines { p in p.move(to: CGPoint(x: 128, y: 0)); p.addLine(to: CGPoint(x: 128, y: 200)) }
+                    .stroke(.white, style: StrokeStyle(lineWidth: 3, dash: [16, 12]))
+                ForEach([46.0, 156.0], id: \.self) { y in
+                    Lines { p in
+                        p.move(to: CGPoint(x: 46, y: y - 26)); p.addLine(to: CGPoint(x: 56, y: y))
+                        p.addLine(to: CGPoint(x: 46, y: y + 26)); p.addLine(to: CGPoint(x: 36, y: y)); p.closeSubpath()
+                    }.stroke(.white, lineWidth: 4)
+                }
+                TopCar(color: Color(white: 0.85)).position(x: 46, y: 100)
+                TopCar(color: .signBlue).position(x: 100, y: 140)
+                TopCar(color: .signRed).position(x: 154, y: 64)
+            }
+        case .nightGlare:
+            RoadScene {
+                TwoWayRoad()
+                Rectangle().fill(Color(red: 0.02, green: 0.04, blue: 0.12).opacity(0.72)).frame(width: 200, height: 200)
+                Polyline([(58, 78), (82, 78), (118, 200), (22, 200)])
+                    .fill(LinearGradient(colors: [Color(red: 1, green: 0.97, blue: 0.8).opacity(0.85), .clear], startPoint: .top, endPoint: .bottom))
+                TopCar(color: .signRed).rotationEffect(.degrees(180)).position(x: 70, y: 50)
+                ForEach([60.0, 80.0], id: \.self) { x in
+                    Circle().fill(.white).frame(width: 9).shadow(color: .white, radius: 6).shadow(color: .yellow, radius: 10).position(x: x, y: 76)
+                }
+                TopCar(color: .signBlue).position(x: 130, y: 150)
+            }
+        case .moose:
+            RoadScene {
+                Rectangle().fill(Color.grass).frame(width: 200, height: 66).position(x: 100, y: 167)
+                Rectangle().fill(Color.road).frame(width: 200, height: 26).position(x: 100, y: 152)
+                Moose().position(x: 130, y: 100)
+                Image(systemName: "car.side.fill").font(.system(size: 54)).foregroundStyle(Color.signBlue)
+                    .scaleEffect(x: -1).position(x: 36, y: 132)
+            }
+        case .twoWayLeftTurn:
+            RoadScene {
+                Rectangle().fill(Color.road).frame(width: 176, height: 200)
+                Rectangle().fill(.white).frame(width: 3, height: 200).offset(x: -86)
+                Rectangle().fill(.white).frame(width: 3, height: 200).offset(x: 86)
+                ForEach([71.0, 129.0], id: \.self) { x in Rectangle().fill(Color.signYellow).frame(width: 3, height: 200).position(x: x, y: 100) }
+                Lines { p in
+                    for x in [77.0, 123.0] { p.move(to: CGPoint(x: x, y: 0)); p.addLine(to: CGPoint(x: x, y: 200)) }
+                }.stroke(Color.signYellow, style: StrokeStyle(lineWidth: 3, dash: [14, 10]))
+                Image(systemName: "arrow.turn.up.left").font(.system(size: 30, weight: .bold)).foregroundStyle(.white).position(x: 100, y: 150)
+                Image(systemName: "arrow.turn.up.left").font(.system(size: 30, weight: .bold)).foregroundStyle(.white).rotationEffect(.degrees(180)).position(x: 100, y: 50)
+                TopCar(color: .signBlue).position(x: 156, y: 150)
+                TopCar(color: .signRed).rotationEffect(.degrees(180)).position(x: 44, y: 60)
+            }
         }
     }
 }
@@ -1090,6 +1449,203 @@ private struct Deer: View {
     }
 }
 
+/// A snowmobile seen from the side, facing right.
+private struct Snowmobile: View {
+    var body: some View {
+        ZStack {
+            Polyline([(50, 114), (58, 94), (96, 90), (108, 72), (124, 72), (120, 90), (148, 98), (156, 114)])
+            Polyline([(118, 74), (130, 56), (136, 60), (127, 76)])
+            RoundedRectangle(cornerRadius: 8).frame(width: 74, height: 16).position(x: 84, y: 122)
+            Lines { p in
+                p.move(to: CGPoint(x: 52, y: 138)); p.addLine(to: CGPoint(x: 140, y: 138))
+                p.addQuadCurve(to: CGPoint(x: 160, y: 124), control: CGPoint(x: 158, y: 138))
+                p.move(to: CGPoint(x: 140, y: 112)); p.addLine(to: CGPoint(x: 140, y: 138))
+            }.stroke(style: StrokeStyle(lineWidth: 6, lineCap: .round, lineJoin: .round))
+        }.frame(width: 200, height: 200)
+    }
+}
+
+/// A fire truck seen from the side, facing left.
+private struct FireTruck: View {
+    var body: some View {
+        ZStack {
+            UnevenRoundedRectangle(topLeadingRadius: 7, bottomLeadingRadius: 2, bottomTrailingRadius: 0, topTrailingRadius: 2)
+                .frame(width: 18, height: 22).position(x: 10, y: 23)
+            Rectangle().frame(width: 46, height: 16).position(x: 42, y: 26)
+            RoundedRectangle(cornerRadius: 2).fill(Color.signYellow).frame(width: 8, height: 7).position(x: 8, y: 19)
+            Lines { p in
+                for y in [6.0, 12.0] { p.move(to: CGPoint(x: 20, y: y)); p.addLine(to: CGPoint(x: 66, y: y)) }
+                for x in stride(from: 24.0, through: 64.0, by: 6) { p.move(to: CGPoint(x: x, y: 6)); p.addLine(to: CGPoint(x: x, y: 12)) }
+                p.move(to: CGPoint(x: 30, y: 12)); p.addLine(to: CGPoint(x: 30, y: 18))
+                p.move(to: CGPoint(x: 58, y: 12)); p.addLine(to: CGPoint(x: 58, y: 18))
+            }.stroke(style: StrokeStyle(lineWidth: 2))
+            ForEach([12.0, 52.0], id: \.self) { x in
+                Circle().frame(width: 12).overlay(Circle().fill(Color.signYellow).frame(width: 4)).position(x: x, y: 35)
+            }
+            Circle().fill(Color.signRed).frame(width: 7).shadow(color: .signRed, radius: 3).position(x: 9, y: 9)
+        }.frame(width: 70, height: 42)
+    }
+}
+
+/// Two roads crossing, seen from above, with broken centre lines.
+private struct Crossroads: View {
+    var body: some View {
+        ZStack {
+            Rectangle().fill(Color.road).frame(width: 70, height: 200)
+            Rectangle().fill(Color.road).frame(width: 200, height: 70)
+            Lines { p in
+                for (a, b) in [((100.0, 0.0), (100.0, 60.0)), ((100.0, 140.0), (100.0, 200.0)), ((0.0, 100.0), (60.0, 100.0)), ((140.0, 100.0), (200.0, 100.0))] {
+                    p.move(to: CGPoint(x: a.0, y: a.1)); p.addLine(to: CGPoint(x: b.0, y: b.1))
+                }
+            }.stroke(.white, style: StrokeStyle(lineWidth: 3, dash: [12, 9]))
+        }.frame(width: 200, height: 200)
+    }
+}
+
+/// A small stop sign for road scenes.
+private struct StopMark: View {
+    var size: CGFloat = 22
+    var body: some View {
+        ZStack {
+            Octagon().fill(.white).frame(width: size, height: size)
+            Octagon().fill(Color.signRed).frame(width: size * 0.8, height: size * 0.8)
+        }
+    }
+}
+
+/// A small traffic signal for road scenes; lit is 0 for red, 1 for yellow, 2 for green.
+private struct MiniSignal: View {
+    let lit: Int
+    var body: some View {
+        VStack(spacing: 3) {
+            ForEach(0..<3, id: \.self) { i in
+                let c: Color = [Color.signRed, .signYellow, .signalGreen][i]
+                Circle().fill(i == lit ? c : Color(white: 0.3)).frame(width: 10).shadow(color: i == lit ? c : .clear, radius: 3)
+            }
+        }
+        .padding(3).background(.black, in: RoundedRectangle(cornerRadius: 4))
+    }
+}
+
+/// A cyclist seen from above, riding up.
+private struct TopCyclist: View {
+    var body: some View {
+        ZStack {
+            Capsule().fill(.black).frame(width: 5, height: 44)
+            Rectangle().fill(.black).frame(width: 22, height: 3).offset(y: -13)
+            Ellipse().fill(Color.signRed).frame(width: 24, height: 12)
+            Circle().fill(Color(white: 0.2)).frame(width: 11).offset(y: -3)
+        }
+    }
+}
+
+private struct TopMotorcycle: View {
+    var body: some View {
+        ZStack {
+            Capsule().fill(.black).frame(width: 10, height: 44)
+            Rectangle().fill(.black).frame(width: 24, height: 3).offset(y: -13)
+            Ellipse().fill(Color(white: 0.35)).frame(width: 22, height: 13).offset(y: 2)
+            Circle().fill(Color.signRed).frame(width: 13).offset(y: -1)
+        }
+    }
+}
+
+/// A fire hydrant seen from above.
+private struct Hydrant: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 2).fill(Color.signRed).frame(width: 28, height: 7)
+            Circle().fill(Color.signRed).frame(width: 20)
+            Circle().fill(Color(red: 0.55, green: 0.03, blue: 0.08)).frame(width: 10)
+        }
+    }
+}
+
+private enum SnowSpray {
+    /// Snow thrown off a plow blade, as (x, y, size).
+    static let points: [(CGFloat, CGFloat, CGFloat)] = [(156, 34, 10), (164, 46, 8), (152, 22, 7), (168, 30, 6), (160, 58, 6), (148, 46, 6)]
+}
+
+/// A snow plow seen from above, facing up, with flashing blue lights.
+private struct TopPlow: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 6).fill(Color.signOrange).frame(width: 36, height: 74)
+            RoundedRectangle(cornerRadius: 6).stroke(.black.opacity(0.45), lineWidth: 2).frame(width: 36, height: 74)
+            RoundedRectangle(cornerRadius: 3).fill(Color(white: 0.2)).frame(width: 28, height: 10).offset(y: -22)
+            Rectangle().fill(Color(white: 0.55)).frame(width: 62, height: 8).rotationEffect(.degrees(-14)).offset(y: -46)
+            ForEach([-12.0, 12.0], id: \.self) { x in
+                Circle().fill(Color(red: 0.1, green: 0.4, blue: 1)).frame(width: 10).shadow(color: .blue, radius: 5).offset(x: x, y: -10)
+            }
+        }
+    }
+}
+
+/// A truck with a trailer seen from above, facing up.
+private struct TopTruck: View {
+    var rightSignal = false
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 5).fill(Color(white: 0.93)).frame(width: 40, height: 88).offset(y: 14)
+            RoundedRectangle(cornerRadius: 5).stroke(.black.opacity(0.45), lineWidth: 2).frame(width: 40, height: 88).offset(y: 14)
+            RoundedRectangle(cornerRadius: 6).fill(Color.signRed).frame(width: 34, height: 26).offset(y: -44)
+            RoundedRectangle(cornerRadius: 3).fill(Color(white: 0.2)).frame(width: 26, height: 7).offset(y: -50)
+            ForEach([-21.0, 21.0], id: \.self) { x in Rectangle().fill(.black).frame(width: 6, height: 4).offset(x: x, y: -42) }
+            if rightSignal {
+                ForEach([-54.0, 55.0], id: \.self) { y in
+                    Circle().fill(Color.signOrange).frame(width: 9).shadow(color: .signOrange, radius: 4).offset(x: 15, y: y)
+                }
+            }
+        }
+    }
+}
+
+/// A horse pulling a buggy, seen from above, with a slow-moving vehicle sign on the back.
+private struct Buggy: View {
+    var body: some View {
+        ZStack {
+            let brown = Color(red: 0.45, green: 0.3, blue: 0.18)
+            ForEach([-8.0, 8.0], id: \.self) { x in Rectangle().fill(brown).frame(width: 2, height: 22).offset(x: x, y: -18) }
+            Ellipse().fill(brown).frame(width: 14, height: 34).offset(y: -38)
+            Ellipse().fill(brown).frame(width: 9, height: 16).offset(y: -60)
+            RoundedRectangle(cornerRadius: 4).fill(.black).frame(width: 30, height: 42).offset(y: 10)
+            ZStack {
+                Triangle().fill(Color.signRed).frame(width: 18, height: 15)
+                Triangle().fill(Color.signOrange).frame(width: 10, height: 8).offset(y: 2.5)
+            }.offset(y: 38)
+        }
+    }
+}
+
+/// A moose standing, seen from the side, facing left.
+private struct Moose: View {
+    var body: some View {
+        ZStack {
+            Ellipse().frame(width: 66, height: 34).position(x: 72, y: 50)
+            Ellipse().frame(width: 32, height: 22).position(x: 56, y: 38)
+            Lines { p in p.move(to: CGPoint(x: 52, y: 44)); p.addLine(to: CGPoint(x: 36, y: 54)) }
+                .stroke(style: StrokeStyle(lineWidth: 18, lineCap: .round))
+            Ellipse().frame(width: 34, height: 16).rotationEffect(.degrees(-32)).position(x: 26, y: 62)
+            // flat antlers spreading out from the top of the head
+            Ellipse().frame(width: 28, height: 11).rotationEffect(.degrees(22)).position(x: 22, y: 38)
+            Ellipse().frame(width: 28, height: 11).rotationEffect(.degrees(-22)).position(x: 52, y: 38)
+            Lines { p in
+                p.move(to: CGPoint(x: 36, y: 50)); p.addLine(to: CGPoint(x: 30, y: 42))
+                p.move(to: CGPoint(x: 38, y: 50)); p.addLine(to: CGPoint(x: 44, y: 42))
+                p.move(to: CGPoint(x: 34, y: 66)); p.addLine(to: CGPoint(x: 35, y: 78))
+                p.move(to: CGPoint(x: 104, y: 44)); p.addLine(to: CGPoint(x: 110, y: 50))
+            }.stroke(style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            Lines { p in
+                for (a, b) in [((52.0, 60.0), (48.0, 102.0)), ((62.0, 62.0), (64.0, 102.0)), ((88.0, 62.0), (86.0, 102.0)), ((98.0, 58.0), (100.0, 102.0))] {
+                    p.move(to: CGPoint(x: a.0, y: a.1)); p.addLine(to: CGPoint(x: b.0, y: b.1))
+                }
+            }.stroke(style: StrokeStyle(lineWidth: 7, lineCap: .round))
+        }
+        .foregroundStyle(Color(red: 0.33, green: 0.22, blue: 0.14))
+        .frame(width: 120, height: 110)
+    }
+}
+
 // MARK: - Shapes
 
 private struct Lines: Shape {
@@ -1251,4 +1807,5 @@ extension Color {
     static let road = Color(white: 0.45)
     static let grass = Color(red: 0.42, green: 0.68, blue: 0.36)
     static let schoolBus = Color(red: 0.98, green: 0.71, blue: 0.0)
+    static let signalGreen = Color(red: 0.15, green: 0.8, blue: 0.45)
 }

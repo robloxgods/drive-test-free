@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "sign-long-vehicle.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
