@@ -28,7 +28,7 @@ struct HomeView: View {
             case .review: "bookmarked saved quiz practice practise again"
             case .log: "logs history recent past answered correct incorrect wrong right"
             case .bookmarks: "saved list favourites favorites"
-            case .settings: "appearance light dark mode text size color colour theme app icon social contacts x twitter discord help legal report issue problem terms service privacy policy data management preferences options accessibility expandable images zoom vibrations haptics"
+            case .settings: "appearance light dark mode text size color colour theme app icon social contacts x twitter discord github help legal report issue problem terms service privacy policy data management preferences options accessibility expandable images zoom vibrations haptics"
             case .tutorial: "help guide how to tour walkthrough learn"
             case .reset: "clear my data delete erase remove logged questions bookmarks"
             }

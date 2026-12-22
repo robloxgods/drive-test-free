@@ -72,10 +72,11 @@ extension View {
     func appTextSize() -> some View { modifier(AppTextSize()) }
 }
 
-/// Links for the Social contacts section. Leave a link nil until it is ready: its button then does nothing.
+/// Links for the Social contacts section.
 enum SocialLinks {
-    static let x: URL? = nil
-    static let discord: URL? = nil
+    static let x = URL(string: "https://x.com/G1DrivingExamON")!
+    static let discord = URL(string: "https://discord.gg/QsCCnba3pb")!
+    static let github = URL(string: "https://github.com/robloxgods/drive-test-free")!
 }
 
 enum AppIconChoice: String, CaseIterable, Identifiable {
@@ -107,7 +108,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
 /// The rows in Settings, and the words the search bar finds each one by.
 private enum SettingsRow {
-    case mode, textSize, color, icon, lockedMode, customOutcome, showTime, haptics, expandImages, x, discord, report, terms, privacy, clear, erase
+    case mode, textSize, color, icon, lockedMode, customOutcome, showTime, haptics, expandImages, x, discord, github, report, terms, privacy, clear, erase
 
     var words: String {
         switch self {
@@ -122,6 +123,7 @@ private enum SettingsRow {
         case .expandImages: "Accessibility expandable images expand image picture photo sign zoom full screen bigger"
         case .x: "Social contacts follow us on X twitter"
         case .discord: "Social contacts join our Discord chat"
+        case .github: "Social contacts view on GitHub git hub source code open"
         case .report: "Help and legal report an issue problem bug mistake email contact support"
         case .terms: "Help and legal terms of service conditions"
         case .privacy: "Help and legal privacy policy"
@@ -188,14 +190,14 @@ struct SettingsView: View {
                 if shows(.mode, .textSize, .color, .icon) { appearanceSection }
                 if shows(.lockedMode, .customOutcome, .showTime) { examSection }
                 if shows(.haptics, .expandImages) { accessibilitySection }
-                if shows(.x, .discord) { socialSection }
+                if shows(.x, .discord, .github) { socialSection }
                 if shows(.report, .terms, .privacy) { helpSection }
                 if shows(.clear, .erase) { dataSection }
                 if !Search.isActive(query) {
                     Section {} footer: {
                         Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
                     }
-                } else if !shows(.mode, .textSize, .color, .icon, .lockedMode, .customOutcome, .showTime, .haptics, .expandImages, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
+                } else if !shows(.mode, .textSize, .color, .icon, .lockedMode, .customOutcome, .showTime, .haptics, .expandImages, .x, .discord, .github, .report, .terms, .privacy, .clear, .erase) {
                     Section { NoResults().listRowBackground(Color.clear) }
                 }
             }
@@ -394,16 +396,20 @@ struct SettingsView: View {
 
     private var socialSection: some View {
         Section {
-            // These do nothing until the links in SocialLinks are filled in.
             Group {
                 if shows(.x) {
-                    Button { Haptics.tap(); SocialLinks.x.map { openURL($0) } } label: {
+                    Button { Haptics.tap(); openURL(SocialLinks.x) } label: {
                         Label { Text("Follow us on X") } icon: { Text("𝕏").fontWeight(.bold) }
                     }
                 }
                 if shows(.discord) {
-                    Button { Haptics.tap(); SocialLinks.discord.map { openURL($0) } } label: {
+                    Button { Haptics.tap(); openURL(SocialLinks.discord) } label: {
                         Label("Join our Discord", systemImage: "bubble.left.and.bubble.right")
+                    }
+                }
+                if shows(.github) {
+                    Button { Haptics.tap(); openURL(SocialLinks.github) } label: {
+                        Label("View on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                     }
                 }
             }
