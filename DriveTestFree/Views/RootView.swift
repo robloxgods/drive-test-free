@@ -16,23 +16,17 @@ enum Tab: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    /// The places in the sidebar or tab bar, in order. The Mac has no Home page, and shows
-    /// Questions and Bookmarks in the sidebar where iPhone and iPad show them inside Study.
+    /// The places in the sidebar or tab bar, in order. The Mac shows Questions
+    /// and Bookmarks in the sidebar where iPhone and iPad show them inside Study.
     static var menu: [Tab] {
         #if os(macOS)
-        [.study, .questions, .exam, .review, .log, .bookmarks]
+        [.home, .study, .questions, .exam, .review, .log, .bookmarks]
         #else
         [.home, .study, .exam, .review, .log]
         #endif
     }
 
-    static var start: Tab {
-        #if os(macOS)
-        .study
-        #else
-        .home
-        #endif
-    }
+    static let start = Tab.home
 }
 
 struct RootView: View {

@@ -441,7 +441,7 @@ struct SettingsView: View {
         Section("Help and legal") {
             #if os(macOS)
             // The Mac has no Home page, so the tutorial lives here.
-            NavigationLink { TutorialView() } label: { Label("Tutorial", systemImage: "graduationcap") }
+            NavigationLink { TutorialView(inSettings: true) } label: { Label("Tutorial", systemImage: "graduationcap") }
             #endif
             if shows(.report) { ReportButton { Label("Report an issue", systemImage: "flag").foregroundStyle(Color.wrong) } }
             if shows(.terms) { NavigationLink { LegalView(title: "Terms of Service", file: "terms").onAppear { Haptics.tap() } } label: { Label("Terms of Service", systemImage: "doc.text") } }

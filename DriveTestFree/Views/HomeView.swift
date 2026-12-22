@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The first page on iPhone and iPad: the app's name, a search bar and a button for each place.
+/// The first page: the app's name and a button for each place. iPhone and iPad also have a search bar and Reset.
 struct HomeView: View {
     enum Place { case study, questions, exam, review, log, bookmarks, settings }
 
@@ -36,7 +36,13 @@ struct HomeView: View {
         }
     }
 
-    private var found: [Item] { Item.allCases.filter { Search.matches(query, $0.words) } }
+    private var found: [Item] {
+        #if os(macOS)
+        Item.allCases.filter { $0 != .reset }
+        #else
+        Item.allCases.filter { Search.matches(query, $0.words) }
+        #endif
+    }
 
     var body: some View {
         ScrollView {
@@ -45,6 +51,12 @@ struct HomeView: View {
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
 
+                #if os(macOS)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
+                    ForEach(found, id: \.self) { button($0) }
+                }
+                .padding(.top, 8)
+                #else
                 SearchField(prompt: "Search", text: $query)
                     .background(Color.panel, in: Capsule())
                     .overlay(Capsule().stroke(Color.hairline, lineWidth: 1))
@@ -52,6 +64,7 @@ struct HomeView: View {
 
                 ForEach(found, id: \.self) { button($0) }
                 if found.isEmpty { NoResults() }
+                #endif
             }
             .readingWidth().padding(.vertical, 20)
         }

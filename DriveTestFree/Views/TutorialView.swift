@@ -17,9 +17,11 @@ extension TutorialStep {
                      text: "This tour shows you everything the app can do. Use Next and Back, or the left and right arrow keys, to move through it. Click Open on a step to go straight to that feature."),
         TutorialStep(symbol: "sidebar.left", title: "The sidebar",
                      text: "Use the sidebar on the left to move around the app.",
-                     points: ["Study, Questions, Exam, Review, Log and Bookmarks each have their own page",
+                     points: ["Home, Study, Questions, Exam, Review, Log and Bookmarks each have their own page",
                               "Settings is at the bottom of the sidebar",
                               "Click the sidebar button at the top to hide or show it"]),
+        TutorialStep(symbol: "house", title: "Home",
+                     text: "The Home page has a button for every part of the app. It’s the first page you see when you open the app."),
         TutorialStep(symbol: "book", title: "Study",
                      text: "Answer practice questions one at a time. Pick an answer to see right away whether it’s correct, with a short explanation.",
                      points: ["Press 1, 2, 3 or 4 to pick an answer",
@@ -75,7 +77,7 @@ extension TutorialStep {
                               "Find this tutorial, the terms and the privacy policy under Help and legal"],
                      place: .settings),
         TutorialStep(symbol: "checkmark.seal", title: "You’re all set",
-                     text: "Good luck on your G1 test! You can come back to this tutorial any time from Settings, under Help and legal."),
+                     text: "Good luck on your G1 test! You can come back to this tutorial any time from the Home page, or from Settings, under Help and legal."),
     ]
     #else
     static let all: [TutorialStep] = [
@@ -164,6 +166,8 @@ extension EnvironmentValues {
 
 /// Walks through the app's features one card at a time.
 struct TutorialView: View {
+    /// Whether it was opened inside Settings, as it can be on the Mac.
+    var inSettings = false
     @Environment(AppModel.self) private var model
     @Environment(\.openPlace) private var openPlace
     @Environment(\.dismiss) private var dismiss
@@ -236,12 +240,7 @@ struct TutorialView: View {
     }
 
     @ViewBuilder private func openButton(_ place: HomeView.Place, title: String) -> some View {
-        #if os(macOS)
-        // On the Mac the tutorial is inside Settings, so this step goes back there.
-        let label = place == .settings ? "Back to Settings" : "Open \(title)"
-        #else
-        let label = "Open \(title)"
-        #endif
+        let label = inSettings && place == .settings ? "Back to Settings" : "Open \(title)"
         // Leaving for another page would end up behind the exam, so wait until it's over.
         let locked = model.isTakingExam && lockedMode && place != .settings
         VStack(spacing: 6) {
@@ -254,12 +253,12 @@ struct TutorialView: View {
     }
 
     private func go(_ place: HomeView.Place) {
-        #if os(macOS)
-        if place == .settings { dismiss() } else { openPlace(place) }
-        #else
-        // Settings opens on top, so keep the tutorial underneath to come back to.
-        if place != .settings { dismiss() }
-        openPlace(place)
-        #endif
+        if inSettings {
+            if place == .settings { dismiss() } else { openPlace(place) }
+        } else {
+            // Settings opens on top, so keep the tutorial underneath to come back to.
+            if place != .settings { dismiss() }
+            openPlace(place)
+        }
     }
 }
