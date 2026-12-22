@@ -100,6 +100,8 @@ struct ReviewView: View {
                                        description: Text("Bookmark a question in Study or Exam and it will come up here."))
             }
         }
+        // Fill the page, so the background covers it all when only the empty message shows.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.page).navigationTitle("Review bookmarked").inlineTitle()
         .onAppear { if model.reviewQuestion.map({ !model.isBookmarked($0) }) ?? true { model.nextReviewQuestion() } }
     }

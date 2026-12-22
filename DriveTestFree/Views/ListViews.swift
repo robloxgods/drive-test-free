@@ -4,6 +4,7 @@ struct LogView: View {
     @Environment(AppModel.self) private var model
     @State private var filter: LogEntry.Kind?
     @State private var opened: Question?
+    @State private var showClearOptions = false
 
     var body: some View {
         let entries = model.log.filter { filter == nil || $0.kind == filter }
@@ -34,6 +35,23 @@ struct LogView: View {
         }
         .background(Color.page).navigationTitle("Question log").inlineTitle()
         .navigationDestination(item: $opened) { QuestionDetail(question: $0) }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { showClearOptions = true } label: {
+                    // A white minus on a red circle. iOS tints the symbol's own colours green, and the
+                    // Mac toolbar drops palette colours, so each uses the way that works there.
+                    Label { Text("Clear logged data") } icon: {
+                        #if os(iOS)
+                        Image(systemName: "minus.circle.fill").symbolRenderingMode(.palette).foregroundStyle(.white, .red)
+                        #else
+                        Image(systemName: "minus.circle.fill").symbolRenderingMode(.multicolor)
+                        #endif
+                    }
+                }
+                .help("Clear logged data")
+            }
+        }
+        .clearDataAlerts(isPresented: $showClearOptions)
     }
 
     private func detail(_ entry: LogEntry) -> String {
@@ -48,6 +66,76 @@ struct LogView: View {
         case .wrong: ("xmark.circle.fill", .wrong)
         case .bookmarked: ("bookmark.fill", .accentColor)
         }
+    }
+}
+
+/// The clear options, the check before clearing, and the message when there is nothing to clear.
+/// Used by the button on the Log page and the one in Settings.
+private struct ClearDataAlerts: ViewModifier {
+    @Binding var isPresented: Bool
+    @Environment(AppModel.self) private var model
+    @State private var clearing: AppModel.ClearChoice?
+    @State private var nothingToClear: AppModel.ClearChoice?
+    @State private var cleared: AppModel.ClearChoice?
+
+    private var hasData: Bool { model.canClear(.everything) }
+
+    private func showing(_ empty: Bool) -> Binding<Bool> {
+        Binding { isPresented && hasData != empty } set: { if !$0 { isPresented = false } }
+    }
+
+    func body(content: Content) -> some View {
+        // Kept in the background so their text colour changes nothing else.
+        content.background { alerts }
+    }
+
+    private var alerts: some View {
+        Color.clear
+        // An alert rather than a confirmation dialog, which hides Cancel when it shows as a popover.
+        .alert("Clear logged data", isPresented: showing(false)) {
+            ForEach(AppModel.ClearChoice.allCases) { choice in
+                Button(choice.button, role: .destructive) {
+                    // Wait for this alert to close before showing the next one.
+                    DispatchQueue.main.async {
+                        if model.canClear(choice) { clearing = choice } else { nothingToClear = choice }
+                    }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        }
+        .alert("No logged data to clear", isPresented: showing(true)) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("There are no logged questions or bookmarks.")
+        }
+        .alert(nothingToClear == .bookmarks ? "No bookmarks to clear" : "No logged questions to clear",
+               isPresented: Binding { nothingToClear != nil } set: { if !$0 { nothingToClear = nil } }) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(nothingToClear == .bookmarks ? "There are no bookmarks." : "There are no logged questions apart from bookmarks.")
+        }
+        .alert("Are you sure?", isPresented: Binding { clearing != nil } set: { if !$0 { clearing = nil } }, presenting: clearing) { choice in
+            Button("Cancel", role: .cancel) {}
+            Button("Confirm", role: .destructive) {
+                model.clear(choice)
+                DispatchQueue.main.async { cleared = choice }
+            }
+        } message: { choice in
+            Text("This will clear all logged data from \(choice.target). This action cannot be undone.")
+        }
+        .alert(cleared?.done.title ?? "", isPresented: Binding { cleared != nil } set: { if !$0 { cleared = nil } }, presenting: cleared) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { choice in
+            Text(choice.done.message)
+        }
+        // Cancel and OK take the normal text colour: white in Dark appearance, black in Light.
+        .tint(.primary)
+    }
+}
+
+extension View {
+    func clearDataAlerts(isPresented: Binding<Bool>) -> some View {
+        modifier(ClearDataAlerts(isPresented: isPresented))
     }
 }
 

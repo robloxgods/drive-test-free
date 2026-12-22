@@ -98,6 +98,7 @@ struct SettingsView: View {
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @Environment(\.openURL) private var openURL
     @State private var iconFailed = false
+    @State private var showClearData = false
     /// The icon list starts closed every time Settings opens.
     @State private var showIcons = false
 
@@ -208,11 +209,17 @@ struct SettingsView: View {
                     NavigationLink { LegalView(title: "Terms of Service", file: "terms") } label: { Label("Terms of Service", systemImage: "doc.text") }
                     NavigationLink { LegalView(title: "Privacy Policy", file: "privacy") } label: { Label("Privacy Policy", systemImage: "hand.raised") }
                 }
+                Section("Data management") {
+                    Button { showClearData = true } label: {
+                        Label("Clear my Data", systemImage: "minus.circle").foregroundStyle(Color.wrong)
+                    }
+                }
                 Section {} footer: {
                     Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
                 }
             }
             .formStyle(.grouped)
+            .clearDataAlerts(isPresented: $showClearData)
             .navigationTitle("Settings").inlineTitle()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .alert("The icon couldn’t be changed", isPresented: $iconFailed) { Button("OK", role: .cancel) {} }

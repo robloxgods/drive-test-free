@@ -139,6 +139,51 @@ final class AppModel {
 
     // MARK: Log
 
+    /// What the clear button on the Log page can remove.
+    enum ClearChoice: CaseIterable, Identifiable {
+        case answers, bookmarks, everything
+        var id: Self { self }
+        var button: String {
+            switch self { case .answers: "Clear Logged Questions"; case .bookmarks: "Clear Bookmarked"; case .everything: "Clear All Logged Data" }
+        }
+        /// Finishes "This will clear all logged data from …".
+        var target: String {
+            switch self { case .answers: "logged questions"; case .bookmarks: "bookmarks"; case .everything: "logged questions and bookmarks" }
+        }
+        /// The message after clearing.
+        var done: (title: String, message: String) {
+            switch self {
+            case .answers: ("Logged questions cleared", "Your logged questions have been cleared. Your bookmarks were kept.")
+            case .bookmarks: ("Bookmarks cleared", "Your bookmarks have been cleared. Your logged questions were kept.")
+            case .everything: ("All logged data cleared", "Your logged questions and bookmarks have been cleared.")
+            }
+        }
+    }
+
+    /// True when the choice would remove something.
+    func canClear(_ choice: ClearChoice) -> Bool {
+        switch choice {
+        case .answers: log.contains { $0.kind != .bookmarked }
+        case .bookmarks: !bookmarks.isEmpty || log.contains { $0.kind == .bookmarked }
+        case .everything: !bookmarks.isEmpty || !log.isEmpty
+        }
+    }
+
+    /// Logged questions are the right and wrong answers in the log. Bookmarks go with their own log entries.
+    func clear(_ choice: ClearChoice) {
+        switch choice {
+        case .answers: log.removeAll { $0.kind != .bookmarked }
+        case .bookmarks: bookmarks = [:]; log.removeAll { $0.kind == .bookmarked }
+        case .everything: bookmarks = [:]; log = []
+        }
+        if choice != .answers {
+            reviewDeck = []
+            reviewQuestion = nil
+            reviewAnswer = nil
+        }
+        save()
+    }
+
     private func record(_ question: Question, answer: Int, source: LogEntry.Source) {
         add([LogEntry(questionID: question.id, kind: answer == question.correctOptionId ? .right : .wrong, source: source, date: .now)])
         save()
