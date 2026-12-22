@@ -92,7 +92,11 @@ struct RootView: View {
             #else
             .navigationSplitViewColumnWidth(min: 210, ideal: 230)
             #endif
+            #if os(iOS)
+            .navigationTitle("G1 Drive Exam") // shorter: the longer name is cut off on smaller iPads
+            #else
             .navigationTitle("G1 Driving Exam")
+            #endif
             .safeAreaInset(edge: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Button { showSettings = true } label: { side("Settings") { Image(systemName: "gearshape") } }

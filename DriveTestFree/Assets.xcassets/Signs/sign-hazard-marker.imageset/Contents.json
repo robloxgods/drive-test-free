@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "sign-hazard-marker.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

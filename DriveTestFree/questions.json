@@ -1955,6 +1955,10 @@
     "id": 69,
     "category": "signs",
     "question": "A sign is covered in snow, but you can see that it has eight sides. What must you do?",
+    "image": {
+      "name": "sign-snowy-stop",
+      "description": "Red eight-sided sign mostly covered in snow"
+    },
     "options": [
       {
         "id": 1,
@@ -1980,6 +1984,10 @@
     "id": 70,
     "category": "signs",
     "question": "What does a number posted under a curve warning sign show?",
+    "image": {
+      "name": "sign-curve-advisory",
+      "description": "Yellow diamond with an arrow curving to the right, above a yellow tab reading 40 km/h"
+    },
     "options": [
       {
         "id": 1,
@@ -2055,6 +2063,10 @@
     "id": 73,
     "category": "signs",
     "question": "What does a community safety zone sign tell you?",
+    "image": {
+      "name": "sign-community-safety-zone",
+      "description": "White sign reading community safety zone"
+    },
     "options": [
       {
         "id": 1,
@@ -2080,6 +2092,10 @@
     "id": 74,
     "category": "signs",
     "question": "A sign warns of a hidden school bus stop. What should you expect?",
+    "image": {
+      "name": "sign-school-bus-ahead",
+      "description": "Yellow diamond with a school bus"
+    },
     "options": [
       {
         "id": 1,
@@ -2105,6 +2121,10 @@
     "id": 75,
     "category": "signs",
     "question": "What does a deer crossing sign tell you to do?",
+    "image": {
+      "name": "sign-deer-crossing",
+      "description": "Yellow diamond with a leaping deer"
+    },
     "options": [
       {
         "id": 1,
@@ -2205,6 +2225,10 @@
     "id": 79,
     "category": "signs",
     "question": "What do large flashing arrows in a construction zone tell you?",
+    "image": {
+      "name": "sign-arrow-board",
+      "description": "Black board with a large arrow of yellow lights pointing right"
+    },
     "options": [
       {
         "id": 1,
@@ -2305,6 +2329,10 @@
     "id": 83,
     "category": "signs",
     "question": "What does a 'share the road' sign ask you to do?",
+    "image": {
+      "name": "sign-share-the-road",
+      "description": "Yellow diamond with a bicycle and a car, above a yellow tab reading share the road"
+    },
     "options": [
       {
         "id": 1,
@@ -2330,6 +2358,10 @@
     "id": 84,
     "category": "signs",
     "question": "A marker with downward-sloping lines stands close to the road. What do the lines show?",
+    "image": {
+      "name": "sign-hazard-marker",
+      "description": "Tall marker with yellow and black stripes sloping down to the right"
+    },
     "options": [
       {
         "id": 1,
@@ -2555,6 +2587,10 @@
     "id": 93,
     "category": "signs",
     "question": "Yellow lights are flashing on a school zone speed limit sign. What must you do?",
+    "image": {
+      "name": "sign-school-zone-speed",
+      "description": "White sign reading school zone, maximum 40, when flashing, with two yellow lights"
+    },
     "options": [
       {
         "id": 1,
@@ -2980,6 +3016,10 @@
     "id": 110,
     "category": "rules",
     "question": "Two vehicles reach an intersection without signs or lights at the same time. Who goes first?",
+    "image": {
+      "name": "sign-uncontrolled-intersection",
+      "description": "Intersection seen from above with no signs or lights, and two cars arriving on different roads"
+    },
     "options": [
       {
         "id": 1,
@@ -3155,6 +3195,10 @@
     "id": 117,
     "category": "rules",
     "question": "The light turns yellow as you approach. What should you do?",
+    "image": {
+      "name": "sign-yellow-light",
+      "description": "Traffic signal showing a yellow light"
+    },
     "options": [
       {
         "id": 1,
@@ -3180,6 +3224,10 @@
     "id": 118,
     "category": "rules",
     "question": "What must you do at a flashing red light?",
+    "image": {
+      "name": "sign-flashing-red",
+      "description": "Traffic signal with the red light flashing"
+    },
     "options": [
       {
         "id": 1,
@@ -3255,6 +3303,10 @@
     "id": 121,
     "category": "rules",
     "question": "The traffic lights are not working because of a power failure. How should you treat the intersection?",
+    "image": {
+      "name": "sign-dark-signal",
+      "description": "Traffic signal with all of its lights off"
+    },
     "options": [
       {
         "id": 1,
@@ -3280,6 +3332,10 @@
     "id": 122,
     "category": "rules",
     "question": "How far back must you stop behind a school bus with flashing red lights?",
+    "image": {
+      "name": "sign-school-bus-behind",
+      "description": "Road seen from above with a stopped school bus showing red lights and its stop arm, and a car behind it"
+    },
     "options": [
       {
         "id": 1,
@@ -3305,6 +3361,10 @@
     "id": 123,
     "category": "rules",
     "question": "You are approaching a school bus from the front on a road without a median. Its red lights are flashing. What must you do?",
+    "image": {
+      "name": "sign-school-bus-front",
+      "description": "Two-lane road seen from above with a stopped school bus showing red lights, and a car coming toward it in the other lane"
+    },
     "options": [
       {
         "id": 1,
@@ -3330,6 +3390,10 @@
     "id": 124,
     "category": "rules",
     "question": "A school bus with flashing red lights is stopped on a road with a median strip. Who must stop?",
+    "image": {
+      "name": "sign-school-bus-median",
+      "description": "Divided road seen from above with a grass median, a stopped school bus showing red lights, a car behind the bus, and a car on the other side of the median"
+    },
     "options": [
       {
         "id": 1,
@@ -3380,6 +3444,10 @@
     "id": 126,
     "category": "rules",
     "question": "When may you drive on after stopping for someone at a pedestrian crossover?",
+    "image": {
+      "name": "sign-pedestrian-crossover",
+      "description": "Road seen from above with a pedestrian crossover marked by white lines and X markings, a person crossing, and a car stopped before it"
+    },
     "options": [
       {
         "id": 1,
@@ -3405,6 +3473,10 @@
     "id": 127,
     "category": "rules",
     "question": "How far behind a stopped streetcar's rear doors must you stay when there is no passenger island?",
+    "image": {
+      "name": "sign-streetcar-stop",
+      "description": "Road seen from above with a stopped streetcar, people walking from its doors to the curb, and a car in the lane beside it"
+    },
     "options": [
       {
         "id": 1,
@@ -3430,6 +3502,10 @@
     "id": 128,
     "category": "rules",
     "question": "A city bus in a bus bay signals left, ready to rejoin traffic. You are in the lane beside it. What must you do?",
+    "image": {
+      "name": "sign-bus-bay",
+      "description": "Road seen from above with a bus in a bus bay signalling left, and a car in the lane beside it"
+    },
     "options": [
       {
         "id": 1,
@@ -3555,6 +3631,10 @@
     "id": 133,
     "category": "rules",
     "question": "What does a solid line at the left of your lane mean?",
+    "image": {
+      "name": "sign-solid-line-left",
+      "description": "Two-lane road seen from above, with the centre line solid on the side of your car and broken on the other side"
+    },
     "options": [
       {
         "id": 1,
@@ -3730,6 +3810,10 @@
     "id": 140,
     "category": "rules",
     "question": "An emergency vehicle approaches with its lights flashing or siren sounding. What must you do?",
+    "image": {
+      "name": "sign-emergency-behind",
+      "description": "Road seen from above with an ambulance with flashing lights coming up behind a car"
+    },
     "options": [
       {
         "id": 1,
@@ -4180,6 +4264,10 @@
     "id": 158,
     "category": "rules",
     "question": "Who has the right-of-way at a roundabout?",
+    "image": {
+      "name": "sign-roundabout-entry",
+      "description": "Roundabout seen from above with one car driving in the circle and another car waiting to enter"
+    },
     "options": [
       {
         "id": 1,
@@ -4280,6 +4368,10 @@
     "id": 162,
     "category": "rules",
     "question": "A train is coming. How far from the nearest rail or gate must you stop?",
+    "image": {
+      "name": "sign-railway-gate",
+      "description": "Railway crossing seen from above with the gates down, a train on the tracks, and a car stopped back from the crossing"
+    },
     "options": [
       {
         "id": 1,
@@ -4905,6 +4997,10 @@
     "id": 187,
     "category": "rules",
     "question": "What does a white vertical bar on a traffic signal mean?",
+    "image": {
+      "name": "sign-transit-signal",
+      "description": "Traffic signal showing a white vertical bar"
+    },
     "options": [
       {
         "id": 1,
@@ -4930,6 +5026,10 @@
     "id": 188,
     "category": "rules",
     "question": "What does a bike box painted at an intersection mean for drivers?",
+    "image": {
+      "name": "sign-bike-box",
+      "description": "Lane seen from above with a green box showing a bicycle in front of a stop line, and a car behind the line"
+    },
     "options": [
       {
         "id": 1,
@@ -5730,6 +5830,10 @@
     "id": 220,
     "category": "rules",
     "question": "What must you do when approaching a stopped emergency vehicle with its lights flashing?",
+    "image": {
+      "name": "sign-stopped-emergency",
+      "description": "Two-lane road seen from above with a police car stopped on the shoulder with flashing lights, and a car approaching in the right lane"
+    },
     "options": [
       {
         "id": 1,
@@ -5805,6 +5909,10 @@
     "id": 223,
     "category": "rules",
     "question": "What does a flashing or steady hand on a pedestrian signal mean?",
+    "image": {
+      "name": "sign-pedestrian-hand",
+      "description": "Pedestrian signal showing an orange raised hand"
+    },
     "options": [
       {
         "id": 1,
@@ -5880,6 +5988,10 @@
     "id": 226,
     "category": "rules",
     "question": "What does a broken line on the left side of your lane mean?",
+    "image": {
+      "name": "sign-broken-line-left",
+      "description": "Two-lane road seen from above, with the centre line broken on the side of your car and solid on the other side"
+    },
     "options": [
       {
         "id": 1,
@@ -5905,6 +6017,10 @@
     "id": 227,
     "category": "rules",
     "question": "What do wide, closely spaced broken lines on your left usually mean?",
+    "image": {
+      "name": "sign-lane-ending",
+      "description": "Two lanes seen from above, split by a wide line of short, closely spaced dashes, with a car in the right lane"
+    },
     "options": [
       {
         "id": 1,
@@ -6505,6 +6621,10 @@
     "id": 251,
     "category": "rules",
     "question": "What does a bicycle symbol with two chevrons painted on the lane mean?",
+    "image": {
+      "name": "sign-sharrow",
+      "description": "Lane seen from above with a white bicycle and two chevrons painted on it"
+    },
     "options": [
       {
         "id": 1,
@@ -6630,6 +6750,10 @@
     "id": 256,
     "category": "rules",
     "question": "The left-turn green arrow changes to a yellow arrow before you start your turn. What should you do?",
+    "image": {
+      "name": "sign-yellow-arrow",
+      "description": "Traffic signal showing a yellow left-turn arrow"
+    },
     "options": [
       {
         "id": 1,
@@ -7055,6 +7179,10 @@
     "id": 273,
     "category": "rules",
     "question": "Road work blocks your lane and no one is directing traffic. What should you do?",
+    "image": {
+      "name": "sign-work-zone-lane",
+      "description": "Two-lane road seen from above with cones closing the right lane, a car stopped behind the cones, and a car coming the other way"
+    },
     "options": [
       {
         "id": 1,
