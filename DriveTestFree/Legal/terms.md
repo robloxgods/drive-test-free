@@ -1,6 +1,6 @@
 # Terms of Service
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 These terms apply to Ontario G1 Driving Exam (the "app"). By using the app, you agree to them. If you do not agree, please do not use the app.
 
@@ -26,11 +26,17 @@ You may use the app for your own personal study. You may not use it to break the
 
 ## Your progress
 
-Your bookmarks, question log and exam results are stored on your device. We do not keep a copy, so we cannot recover them if you delete the app or lose your device.
+Your bookmarks, question log and exam results are stored on your device. We do not keep a copy, so we cannot recover them if you clear them, delete the app or lose your device.
+
+## Clearing your data and settings
+
+The app lets you clear your logged questions, your bookmarks or both, and erase all settings. The Privacy Policy explains what each option removes and what it keeps.
+
+These actions are permanent. The app asks you to confirm first, and after that they cannot be undone. You are responsible for checking your choice before you confirm. We are not able to bring back anything you clear.
 
 ## Links and email
 
-The app may open other apps or websites, such as your email app. Those services have their own terms, and we are not responsible for them.
+The app may open other apps or websites, such as your email app or our X, Discord and GitHub pages. Those services have their own terms, and we are not responsible for them.
 
 ## No warranty
 
