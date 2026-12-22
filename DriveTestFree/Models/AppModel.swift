@@ -201,7 +201,7 @@ final class AppModel {
 
     // MARK: Exam
 
-    /// True from the start of an exam until its results. The app hides its menu meanwhile.
+    /// True from the start of an exam until its results. The app hides its menu meanwhile, if locked mode is on.
     var isTakingExam: Bool { exam.map { !$0.isFinished } ?? false }
 
     /// Submits the current section. When the exam finishes, its answers go into the log.

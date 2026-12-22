@@ -18,11 +18,13 @@ struct Exam: Codable, Equatable {
     struct Score: Equatable {
         let right: Int
         let total: Int
+        var passes: Bool { right >= Exam.passMark(total) }
         var percent: Int { total == 0 ? 0 : Int((Double(right) / Double(total) * 100).rounded()) }
     }
 
     static let officialCount = 20
-    static let officialPass = 16
+    /// The fewest right answers that pass a section: 80%, so 16 of 20 in the official exam.
+    static func passMark(_ total: Int) -> Int { (total * 4 + 4) / 5 }
 
     let mode: Mode
     let started: Date
@@ -88,9 +90,9 @@ struct Exam: Codable, Equatable {
         return Score(right: scores.reduce(0) { $0 + $1.right }, total: scores.reduce(0) { $0 + $1.total })
     }
 
-    /// Only an official exam has an outcome. Each section must reach the pass mark on its own.
-    func passed(bank: QuestionBank) -> Bool? {
-        guard mode == .official, isFinished else { return nil }
-        return sections.allSatisfy { score($0, bank: bank).right >= Self.officialPass }
+    /// Each section must reach the pass mark on its own. A custom exam has no outcome unless asked for.
+    func passed(bank: QuestionBank, gradingCustom: Bool = false) -> Bool? {
+        guard mode == .official || gradingCustom, isFinished else { return nil }
+        return sections.allSatisfy { score($0, bank: bank).passes }
     }
 }

@@ -41,6 +41,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
+    @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var width
     #endif
@@ -56,9 +57,9 @@ struct RootView: View {
     var body: some View {
         Group {
             if isCompact {
-                tabs // ExamView hides the tab bar during an exam.
-            } else if model.isTakingExam {
-                // The sidebar is hidden during an exam, so Settings moves to the top bar.
+                tabs // ExamView hides the tab bar during an exam in locked mode.
+            } else if model.isTakingExam && lockedMode {
+                // The sidebar is hidden during an exam in locked mode, so Settings moves to the top bar.
                 NavigationStack { ExamView().toolbar { settingsToolbarItem } }
             } else {
                 sidebar

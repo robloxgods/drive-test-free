@@ -14,7 +14,7 @@ A free practice app for the Ontario G1 knowledge test, for **iPhone, iPad and Ma
   - *Official exam*: 20 rules questions, then 20 sign questions, like the real G1 test. You need 16 correct in each section to pass.
   - *Custom exam*: choose how many rules and sign questions to answer.
   - A timer, a question strip, and "Save for later" to mark questions to come back to.
-  - The menu is hidden during an exam so you can't wander off, and the red power button ends an exam without grading it.
+  - *Locked mode* (on by default) hides the menu and locks most settings during an exam. The red power button ends an exam without grading it.
 - **Shuffled answers**: the four choices appear in a new order each time, so you learn the answer rather than its position.
 - **Bookmarks and Review bookmarked**: save questions and go over them again.
 - **Question log**: your last correct and incorrect answers, which you can filter.
@@ -24,6 +24,7 @@ A free practice app for the Ontario G1 knowledge test, for **iPhone, iPad and Ma
   - Text size 1–5 (iPhone and iPad).
   - Color theme: red, orange, yellow, green, blue, purple, white, or your own color.
   - Nine app icons to choose from.
+  - Exam options: Locked mode, pass or fail for custom exams, and showing the stopwatch.
   - Report an issue by email.
   - Terms of Service and Privacy Policy.
 - Your progress is saved on your device and nowhere else.

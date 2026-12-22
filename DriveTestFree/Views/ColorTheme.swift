@@ -36,11 +36,11 @@ struct RGB: Equatable {
     }
 
     /// This colour, moved towards `end` only as far as needed to be seen on `background`.
-    func readable(on background: RGB, towards end: RGB) -> RGB {
+    func readable(on background: RGB, towards end: RGB, contrast: Double = 3) -> RGB {
         for step in 0...20 {
             let t = Double(step) / 20
             let mixed = RGB(red + (end.red - red) * t, green + (end.green - green) * t, blue + (end.blue - blue) * t)
-            if mixed.contrast(with: background) >= 3 { return mixed }
+            if mixed.contrast(with: background) >= contrast { return mixed }
         }
         return end
     }
@@ -85,6 +85,8 @@ struct ThemeColors {
     let accent: Color
     /// For text on top of `accent`.
     let onAccent: Color
+    /// For a switch that is on. Its knob is white, so very light colours are darkened a little.
+    let toggle: Color
     /// Yellow marks saved questions in an exam. A theme close to yellow needs another sign for it.
     let resemblesSaved: Bool
 
@@ -96,6 +98,8 @@ struct ThemeColors {
         }
         accent = .adaptive(light: colors.light.parts, dark: colors.dark.parts)
         onAccent = .adaptive(light: text(on: colors.light).parts, dark: text(on: colors.dark).parts)
+        func track(_ color: RGB) -> RGB { color.readable(on: RGB(1, 1, 1), towards: RGB(0, 0, 0), contrast: 1.8) }
+        toggle = .adaptive(light: track(colors.light).parts, dark: track(colors.dark).parts)
         resemblesSaved = [.yellow, .orange, .custom].contains(theme)
     }
 }

@@ -49,7 +49,8 @@ extension TutorialStep {
                               "Click Save to mark a question you want to come back to",
                               "Submit each section when you’re done. You can’t go back to it after",
                               "The red power button ends the exam without grading it",
-                              "Settings stays available, but the color theme, app icon, social links and Erase all Settings are turned off until you finish"]),
+                              "Most settings are locked until you finish",
+                              "To keep the menu and settings available, turn off Locked mode under Exam options in Settings before you start"]),
         TutorialStep(symbol: "rectangle.stack", title: "Review",
                      text: "Quiz yourself on the questions you’ve bookmarked, so you can practise the ones you find hardest.",
                      points: ["Answer them just like in Study",
@@ -67,6 +68,7 @@ extension TutorialStep {
                      text: "Open Settings from the bottom of the sidebar, or press Command-comma.",
                      points: ["Choose System, Light or Dark appearance",
                               "Pick a color theme, or make your own with Custom",
+                              "Under Exam options, choose Locked mode, pass or fail for custom exams, and whether the stopwatch shows",
                               "Pick a different app icon for the Dock",
                               "Follow us on X or join our Discord",
                               "Find this tutorial, the terms and the privacy policy under Help and legal"],
@@ -115,7 +117,8 @@ extension TutorialStep {
                               "Tap Save to mark a question you want to come back to",
                               "Submit each section when you’re done. You can’t go back to it after",
                               "The red power button ends the exam without grading it",
-                              "Settings stays available, but the color theme, app icon, social links and Erase all Settings are turned off until you finish"]),
+                              "Most settings are locked until you finish",
+                              "To keep the menu and settings available, turn off Locked mode under Exam options in Settings before you start"]),
         TutorialStep(symbol: "rectangle.stack", title: "Review",
                      text: "Quiz yourself on the questions you’ve bookmarked, so you can practise the ones you find hardest.",
                      points: ["Answer them just like in Study",
@@ -133,6 +136,7 @@ extension TutorialStep {
                      text: "Tap the gear to open Settings. Use the search bar at the top to find a setting.",
                      points: ["Choose System, Light or Dark appearance",
                               "Pick a color theme, or make your own with Custom",
+                              "Under Exam options, choose Locked mode, pass or fail for custom exams, and whether the stopwatch shows",
                               "Make the text bigger or smaller",
                               "Pick a different app icon for your Home Screen",
                               "Follow us on X or join our Discord",
@@ -162,6 +166,7 @@ struct TutorialView: View {
     @Environment(\.openPlace) private var openPlace
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
+    @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
     @State private var index = 0
 
     private let steps = TutorialStep.all
@@ -236,7 +241,7 @@ struct TutorialView: View {
         let label = "Open \(title)"
         #endif
         // Leaving for another page would end up behind the exam, so wait until it's over.
-        let locked = model.isTakingExam && place != .settings
+        let locked = model.isTakingExam && lockedMode && place != .settings
         VStack(spacing: 6) {
             Button { go(place) } label: { Label(label, systemImage: "arrow.up.forward.app") }
                 .buttonStyle(MainButtonStyle(prominent: false))

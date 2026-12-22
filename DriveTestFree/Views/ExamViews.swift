@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ExamView: View {
     @Environment(AppModel.self) private var model
+    @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
 
     var body: some View {
         Group {
@@ -11,7 +12,7 @@ struct ExamView: View {
         }
         .background(Color.page).navigationTitle("Exam").inlineTitle()
         #if os(iOS)
-        .toolbar(model.isTakingExam ? .hidden : .visible, for: .tabBar)
+        .toolbar(model.isTakingExam && lockedMode ? .hidden : .visible, for: .tabBar)
         #endif
     }
 }
@@ -28,9 +29,7 @@ private struct ExamStart: View {
     @AppStorage("customRulesText") private var rules = "10"
     @AppStorage("customSignsText") private var signs = "10"
     @State private var error: String?
-    @State private var showOfficialInfo = false
     @FocusState private var isTyping: Bool
-    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollView {
@@ -38,12 +37,9 @@ private struct ExamStart: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 2) {
                         Text("Official exam").font(.title.bold())
-                        Button { showOfficialInfo = true } label: {
-                            Image(systemName: "info.circle").font(.title3).foregroundStyle(theme.accent)
-                                .frame(width: 44, height: 44).contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain).padding(.vertical, -6)
-                        .accessibilityLabel("About the official exam").help("About the official exam")
+                        InfoButton(title: "Official exam",
+                                   message: "This exam follows the official test format, but it is not officially from the Government of Ontario.")
+                            .font(.title3)
                     }
                     Text("20 rules questions, then 20 sign questions, like the real G1 test. You need at least 16 correct in each section to pass.")
                         .fixedSize(horizontal: false, vertical: true)
@@ -75,14 +71,6 @@ private struct ExamStart: View {
         .alert("The exam can’t start yet", isPresented: Binding { error != nil } set: { if !$0 { error = nil } }) {
             Button("OK", role: .cancel) {}
         } message: { Text(error ?? "") }
-        .background {
-            // In the background so its text colour changes nothing else.
-            Color.clear
-                .alert("Official exam", isPresented: $showOfficialInfo) { Button("OK", role: .cancel) {} } message: {
-                    Text("This exam follows the official test format, but it is not officially from the Government of Ontario.")
-                }
-                .tint(.primary)
-        }
     }
 
     private func startCustom() {
@@ -140,6 +128,7 @@ private struct CountField: View {
 private struct ExamRunner: View {
     let exam: Exam
     @Environment(AppModel.self) private var model
+    @AppStorage(ExamOptions.showTimeKey) private var showTime = ExamOptions.showTimeDefault
     @State private var askUnanswered = false
     @State private var askSubmitAnyway = false
     @State private var askSubmit = false
@@ -164,9 +153,11 @@ private struct ExamRunner: View {
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                     Spacer()
-                    TimelineView(.periodic(from: exam.started, by: 1)) { context in
-                        Label(clock(exam.elapsed(at: context.date)), systemImage: "stopwatch")
-                            .font(.title3.monospacedDigit().weight(.semibold))
+                    if showTime {
+                        TimelineView(.periodic(from: exam.started, by: 1)) { context in
+                            Label(clock(exam.elapsed(at: context.date)), systemImage: "stopwatch")
+                                .font(.title3.monospacedDigit().weight(.semibold))
+                        }
                     }
                     Button { askLeave = true } label: {
                         Image(systemName: "power").font(.title3.weight(.bold)).foregroundStyle(Color.wrong)
@@ -275,29 +266,39 @@ private struct QuestionStrip: View {
 private struct ExamResults: View {
     let exam: Exam
     @Environment(AppModel.self) private var model
+    @AppStorage(ExamOptions.customOutcomeKey) private var customOutcome = ExamOptions.customOutcomeDefault
     @State private var opened: Question?
+
+    private var isGraded: Bool { exam.mode == .official || customOutcome }
 
     var body: some View {
         let bank = model.bank, total = exam.total(bank: bank)
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 VStack(alignment: .leading, spacing: 8) {
-                    if let passed = exam.passed(bank: bank) {
-                        Label(passed ? "Passed" : "Not passed", systemImage: passed ? "checkmark.seal.fill" : "xmark.seal.fill")
-                            .font(.title.bold()).foregroundStyle(passed ? Color.right : Color.wrong)
+                    if let passed = exam.passed(bank: bank, gradingCustom: customOutcome) {
+                        HStack(spacing: 2) {
+                            Label(passed ? "Passed" : "Not passed", systemImage: passed ? "checkmark.seal.fill" : "xmark.seal.fill")
+                                .font(.title.bold()).foregroundStyle(passed ? Color.right : Color.wrong)
+                            if exam.mode == .custom {
+                                InfoButton(title: "Custom exam outcome",
+                                           message: "This result is graded only on percentage and is not like the real exam. You need at least 80% in each category to pass.")
+                                    .font(.title3)
+                            }
+                        }
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 14) {
                         Text("\(total.percent)%").font(.system(size: 72, weight: .bold)).minimumScaleFactor(0.6).lineLimit(1)
                         Text("\(total.right) of \(total.total) correct").font(.title3)
                     }
                     Label("Time \(clock(exam.elapsed()))", systemImage: "stopwatch").foregroundStyle(.secondary)
-                    if exam.mode == .custom {
-                        Text("Test outcome is only available on Official Exam mode").font(.footnote).foregroundStyle(.secondary)
+                    if !isGraded {
+                        Text("Turn on Custom Exam Outcome in Settings to see if you passed.").font(.footnote).foregroundStyle(.secondary)
                     }
                 }
                 VStack(spacing: 18) {
                     ForEach(exam.sections, id: \.category) { section in
-                        ScoreBar(title: section.category.title, score: exam.score(section, bank: bank), official: exam.mode == .official)
+                        ScoreBar(title: section.category.title, score: exam.score(section, bank: bank), isGraded: isGraded)
                     }
                 }
                 .padding(18).background(Color.panel, in: RoundedRectangle(cornerRadius: 16))
@@ -341,11 +342,12 @@ private struct ExamResults: View {
 private struct ScoreBar: View {
     let title: String
     let score: Exam.Score
-    let official: Bool
+    /// Whether to show if the section passed.
+    let isGraded: Bool
     @Environment(\.theme) private var theme
 
     var body: some View {
-        let ok = !official || score.right >= Exam.officialPass
+        let ok = !isGraded || score.passes
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title).font(.headline)
@@ -356,11 +358,11 @@ private struct ScoreBar: View {
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.hairline)
-                    Capsule().fill(!official ? theme.accent : ok ? Color.right : Color.wrong)
+                    Capsule().fill(!isGraded ? theme.accent : ok ? Color.right : Color.wrong)
                         .frame(width: proxy.size.width * CGFloat(score.right) / CGFloat(max(score.total, 1)))
                 }
             }.frame(height: 10)
-            if official { Text(ok ? "Section passed" : "Needs at least \(Exam.officialPass) correct").font(.subheadline).foregroundStyle(.secondary) }
+            if isGraded { Text(ok ? "Section passed" : "Needs at least \(Exam.passMark(score.total)) correct").font(.subheadline).foregroundStyle(.secondary) }
         }
         .accessibilityElement(children: .combine)
     }

@@ -107,14 +107,17 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
 /// The rows in Settings, and the words the search bar finds each one by.
 private enum SettingsRow {
-    case mode, textSize, color, icon, x, discord, report, terms, privacy, clear, erase
+    case mode, textSize, color, icon, lockedMode, customOutcome, showTime, x, discord, report, terms, privacy, clear, erase
 
     var words: String {
         switch self {
         case .mode: "Appearance light or dark mode system night"
         case .textSize: "Appearance text size font bigger larger smaller"
         case .color: "Appearance color colour theme custom accent red orange yellow green blue purple white black"
-        case .icon: "Change app icon icons logo " + AppIconChoice.allCases.map(\.title).joined(separator: " ")
+        case .icon: "Appearance change app icon icons logo " + AppIconChoice.allCases.map(\.title).joined(separator: " ")
+        case .lockedMode: "Exam options locked mode lock menu test"
+        case .customOutcome: "Exam options custom exam outcome pass fail result grade"
+        case .showTime: "Exam options show time stopwatch timer clock"
         case .x: "Social contacts follow us on X twitter"
         case .discord: "Social contacts join our Discord chat"
         case .report: "Help and legal report an issue problem bug mistake email contact support"
@@ -134,11 +137,16 @@ struct SettingsView: View {
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(ColorTheme.key) private var colorTheme = ColorTheme.standard
     @AppStorage(ColorTheme.customKey) private var customColor = ColorTheme.standardCustom
+    @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
+    @AppStorage(ExamOptions.customOutcomeKey) private var customOutcome = ExamOptions.customOutcomeDefault
+    @AppStorage(ExamOptions.showTimeKey) private var showTime = ExamOptions.showTimeDefault
     @Environment(\.openURL) private var openURL
     @Environment(\.colorScheme) private var colorScheme
     /// Read so the page follows a change to the device's light or dark mode when the app comes back.
     @Environment(\.scenePhase) private var scenePhase
     @State private var query = ""
+    /// Most settings are locked during an exam, unless locked mode is off. Exam options always are.
+    private var isLocked: Bool { model.isTakingExam && lockedMode }
     private var theme: ThemeColors { ThemeColors(colorTheme, custom: customColor) }
     @State private var iconFailed = false
     @State private var showClearData = false
@@ -166,8 +174,8 @@ struct SettingsView: View {
                 #if os(iOS)
                 Section { SearchField(prompt: "Search settings", text: $query).listRowInsets(EdgeInsets()) }
                 #endif
-                if shows(.mode, .textSize, .color) { appearanceSection }
-                if shows(.icon) { iconSection }
+                if shows(.mode, .textSize, .color, .icon) { appearanceSection }
+                if shows(.lockedMode, .customOutcome, .showTime) { examSection }
                 if shows(.x, .discord) { socialSection }
                 if shows(.report, .terms, .privacy) { helpSection }
                 if shows(.clear, .erase) { dataSection }
@@ -175,7 +183,7 @@ struct SettingsView: View {
                     Section {} footer: {
                         Text("Unofficial study aid. Not connected with DriveTest or the Government of Ontario.")
                     }
-                } else if !shows(.mode, .textSize, .color, .icon, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
+                } else if !shows(.mode, .textSize, .color, .icon, .lockedMode, .customOutcome, .showTime, .x, .discord, .report, .terms, .privacy, .clear, .erase) {
                     Section { NoResults().listRowBackground(Color.clear) }
                 }
             }
@@ -224,15 +232,22 @@ struct SettingsView: View {
             }
             #endif
             if shows(.color) {
-                colorGrid.lockedDuringExam(model.isTakingExam)
+                colorGrid.lockedDuringExam(isLocked)
                 if colorTheme == .custom {
                     ColorPicker("Custom color", selection: Binding { (RGB(hex: customColor) ?? RGB(0, 0, 0)).color } set: { customColor = RGB($0).hex },
                                 supportsOpacity: false)
-                        .lockedDuringExam(model.isTakingExam)
+                        .lockedDuringExam(isLocked)
                 }
             }
+            if shows(.icon) { iconRow }
         } header: { Text("Appearance") } footer: {
-            if shows(.color) && model.isTakingExam { Text("Available after your exam.") }
+            if shows(.color, .icon) && isLocked {
+                Text("Available after your exam.")
+            } else if shows(.icon) {
+                #if os(macOS)
+                Text("On a Mac, changing the app icon changes the Dock icon while the app is open.")
+                #endif
+            }
         }
     }
 
@@ -275,24 +290,23 @@ struct SettingsView: View {
         }
     }
 
-    private var iconSection: some View {
-        Section {
-            if model.isTakingExam {
-                // During an exam: the same row, greyed out, with nothing to open. A disabled dropdown
-                // in an iOS list still opens, so it isn't used here.
-                HStack(spacing: 12) {
-                    #if os(macOS)
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    #endif
-                    iconRowLabel
-                    Spacer(minLength: 0)
-                    #if os(iOS)
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    #endif
-                }
-                .greyedOut(true)
-                .accessibilityElement(children: .combine).accessibilityHint("Available after your exam")
-            } else {
+    @ViewBuilder private var iconRow: some View {
+        if isLocked {
+            // During an exam: the same row, greyed out, with nothing to open. A disabled dropdown
+            // in an iOS list still opens, so it isn't used here.
+            HStack(spacing: 12) {
+                #if os(macOS)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                #endif
+                iconRowLabel
+                Spacer(minLength: 0)
+                #if os(iOS)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                #endif
+            }
+            .greyedOut(true)
+            .accessibilityElement(children: .combine).accessibilityHint("Available after your exam")
+        } else {
             DisclosureGroup(isExpanded: $showIcons) {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 14) {
                     ForEach(AppIconChoice.allCases) { choice in
@@ -315,15 +329,32 @@ struct SettingsView: View {
                 }.padding(.vertical, 8)
             } label: { iconRowLabel }
             // No modifiers on the dropdown itself: iOS stops opening a dropdown in a list once it is wrapped.
+        }
+    }
+
+    private let lockedModeInfo = "Locked mode prevents access to resources during the test to simulate a testing environment."
+
+    private var examSection: some View {
+        Section {
+            // Off limits during any exam, even when locked mode is off.
+            Group {
+                if shows(.lockedMode) {
+                    Toggle(isOn: $lockedMode) {
+                        HStack(spacing: 0) {
+                            Text("Locked mode")
+                            InfoButton(title: "Locked mode", message: lockedModeInfo)
+                        }
+                    }
+                    // VoiceOver reads the row as one switch, so it needs the explanation here too.
+                    .accessibilityHint(lockedModeInfo)
+                }
+                if shows(.customOutcome) { Toggle("Custom Exam Outcome", isOn: $customOutcome) }
+                if shows(.showTime) { Toggle("Show Time", isOn: $showTime) }
             }
-        } header: { Text("App icon") } footer: {
-            if model.isTakingExam {
-                Text("Available after your exam.")
-            } else {
-                #if os(macOS)
-                Text("On a Mac, this changes the Dock icon while the app is open.")
-                #endif
-            }
+            .toggleStyle(.switch).tint(theme.toggle)
+            .lockedDuringExam(model.isTakingExam)
+        } header: { Text("Exam options") } footer: {
+            if model.isTakingExam { Text("Available after your exam.") }
         }
     }
 
@@ -342,9 +373,9 @@ struct SettingsView: View {
                     }
                 }
             }
-            .lockedDuringExam(model.isTakingExam)
+            .lockedDuringExam(isLocked)
         } header: { Text("Social contacts") } footer: {
-            if model.isTakingExam { Text("Available after your exam.") }
+            if isLocked { Text("Available after your exam.") }
         }
     }
 
@@ -359,10 +390,10 @@ struct SettingsView: View {
                 Button { showEraseSettings = true } label: {
                     Label("Erase all Settings", systemImage: "trash").foregroundStyle(Color.wrong)
                 }
-                .lockedDuringExam(model.isTakingExam)
+                .lockedDuringExam(isLocked)
             }
         } header: { Text("Data management") } footer: {
-            if shows(.erase) && model.isTakingExam { Text("Available after your exam.") }
+            if shows(.erase) && isLocked { Text("Available after your exam.") }
         }
     }
 
@@ -380,19 +411,31 @@ struct SettingsView: View {
 }
 
 /// The check before setting everything in Settings back to its default, and the messages after it.
+/// Exam options can't change during an exam, so they are left alone while one is running.
 private struct EraseSettingsAlerts: ViewModifier {
     @Binding var isPresented: Bool
+    @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system
     @AppStorage("appIcon") private var icon = AppIconChoice.standard
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(ColorTheme.key) private var colorTheme = ColorTheme.standard
     @AppStorage(ColorTheme.customKey) private var customColor = ColorTheme.standardCustom
+    @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
+    @AppStorage(ExamOptions.customOutcomeKey) private var customOutcome = ExamOptions.customOutcomeDefault
+    @AppStorage(ExamOptions.showTimeKey) private var showTime = ExamOptions.showTimeDefault
     @State private var erased = false
     @State private var iconFailed = false
+
+    private var keepsExamOptions: Bool { model.isTakingExam }
+
+    private var examOptionsAreDefault: Bool {
+        lockedMode == ExamOptions.lockedDefault && customOutcome == ExamOptions.customOutcomeDefault && showTime == ExamOptions.showTimeDefault
+    }
 
     private var isDefault: Bool {
         appearance == .system && icon == .standard && textSize == TextSize.standard
             && colorTheme == ColorTheme.standard && customColor == ColorTheme.standardCustom
+            && (keepsExamOptions || examOptionsAreDefault)
     }
 
     private func showing(_ whenDefault: Bool) -> Binding<Bool> {
@@ -408,16 +451,24 @@ private struct EraseSettingsAlerts: ViewModifier {
                     // Wait for this alert to close before changing anything or showing the next one.
                     Button("Confirm", role: .destructive) { DispatchQueue.main.async { erase() } }
                 } message: {
-                    Text("This will clear all settings and reset them to their default settings. This action cannot be undone.")
+                    Text("This will clear all settings\(keepsExamOptions ? " except Exam options" : "") and reset them to their default settings. This action cannot be undone.")
                 }
                 .alert("Nothing to reset", isPresented: showing(true)) { Button("OK", role: .cancel) {} } message: {
-                    Text("All settings are already at their default settings.")
+                    if keepsExamOptions && !examOptionsAreDefault {
+                        Text("All settings except Exam options are already at their default settings. Exam options can’t be reset because an exam is active.")
+                    } else {
+                        Text("All settings are already at their default settings.")
+                    }
                 }
                 .alert("Settings successfully cleared", isPresented: $erased) { Button("OK", role: .cancel) {} } message: {
-                    Text("All settings have been reset to their default settings.")
+                    if keepsExamOptions {
+                        Text("All settings except Exam options have been reset to their default settings, because an exam is active.")
+                    } else {
+                        Text("All settings have been reset to their default settings.")
+                    }
                 }
                 .alert("The app icon couldn’t be reset", isPresented: $iconFailed) { Button("OK", role: .cancel) {} } message: {
-                    Text("All other settings have been reset to their default settings.")
+                    Text("All other settings\(keepsExamOptions ? " except Exam options" : "") have been reset to their default settings.")
                 }
                 .tint(.primary)
         }
@@ -428,6 +479,11 @@ private struct EraseSettingsAlerts: ViewModifier {
         textSize = TextSize.standard
         colorTheme = ColorTheme.standard
         customColor = ColorTheme.standardCustom
+        if !keepsExamOptions {
+            lockedMode = ExamOptions.lockedDefault
+            customOutcome = ExamOptions.customOutcomeDefault
+            showTime = ExamOptions.showTimeDefault
+        }
         Task {
             // Let light or dark mode finish changing, so the next message opens in the right one.
             try? await Task.sleep(for: .milliseconds(500))
