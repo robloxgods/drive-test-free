@@ -7,6 +7,8 @@ extension Color {
     static let hairline = adaptive(light: (0.82, 0.85, 0.83), dark: (0.27, 0.31, 0.29))
     static let right = adaptive(light: (0.0, 0.48, 0.29), dark: (0.36, 0.83, 0.58))
     static let wrong = adaptive(light: (0.75, 0.10, 0.13), dark: (1.0, 0.52, 0.50))
+    /// The numbered boxes drawn on the tutorial's screenshots, and the matching numbers beside them.
+    static let marker = Color(red: 0.04, green: 0.42, blue: 1)
     static let saved = adaptive(light: (0.98, 0.72, 0.05), dark: (1.0, 0.77, 0.20))
 
     static func adaptive(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
