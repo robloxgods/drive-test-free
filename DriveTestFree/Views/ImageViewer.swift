@@ -88,20 +88,39 @@ private struct ZoomableImage: UIViewRepresentable {
     func updateUIView(_ view: UIView, context: Context) {}
 }
 
+/// The X is drawn here rather than set as the button's image, because on an older
+/// version of iPadOS the image didn't show in dark mode.
 private final class CloseButton: UIButton {
-    override func didMoveToSuperview() {
-        super.didMoveToSuperview()
-        setImage(UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .bold)), for: .normal)
-        tintColor = .label
+    private let cross = CAShapeLayer()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
         backgroundColor = UIColor(Color.page)
         layer.cornerRadius = 22
         layer.borderWidth = 1
+        cross.fillColor = nil
+        cross.lineWidth = 2.8
+        cross.lineCap = .round
+        layer.addSublayer(cross)
         accessibilityLabel = "Close image"
+        registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (button: CloseButton, _) in button.setNeedsLayout() }
     }
+
+    required init?(coder: NSCoder) { nil }
+
+    override var isHighlighted: Bool { didSet { cross.opacity = isHighlighted ? 0.4 : 1 } }
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        // Set here because a layer's colour doesn't follow light and dark mode by itself.
+        let arm = bounds.insetBy(dx: bounds.width / 2 - 7.2, dy: bounds.height / 2 - 7.2)
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: arm.minX, y: arm.minY))
+        path.addLine(to: CGPoint(x: arm.maxX, y: arm.maxY))
+        path.move(to: CGPoint(x: arm.maxX, y: arm.minY))
+        path.addLine(to: CGPoint(x: arm.minX, y: arm.maxY))
+        cross.path = path.cgPath
+        // Set here because a layer's colours don't follow light and dark mode by themselves.
+        cross.strokeColor = UIColor.label.resolvedColor(with: traitCollection).cgColor
         layer.borderColor = UIColor(Color.hairline).resolvedColor(with: traitCollection).cgColor
     }
 }
