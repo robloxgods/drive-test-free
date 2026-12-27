@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Whether the terms have been agreed to. Erase all Settings leaves this alone, so the welcome message
-/// never comes back once Agree has been pressed.
+/// never comes back once Agree & Continue has been pressed.
 enum Agreement {
     static let key = "agreedToTerms"
 }
@@ -12,7 +12,7 @@ extension View {
         let popup = WelcomePopup(offersTutorial: offersTutorial, onAgree: onAgree, openTutorial: openTutorial)
         #if os(macOS)
         // A sheet, so it also covers the toolbar and can't be clicked past.
-        return sheet(isPresented: .constant(isPresented)) { popup.appTheme().interactiveDismissDisabled() }
+        return sheet(isPresented: .constant(isPresented)) { popup.appTheme().interactiveDismissDisabled().background(AllowsQuitting()) }
         #else
         return disabled(isPresented).accessibilityHidden(isPresented)
             .overlay {
@@ -30,13 +30,12 @@ extension View {
     }
 }
 
-/// The welcome message, the check before declining, and the tutorial offer. System alerts can't give
+/// The welcome message and the tutorial offer. System alerts can't give
 /// each button its own colour, so these are drawn here to look like one.
 private struct WelcomePopup: View {
     @Binding var offersTutorial: Bool
     let onAgree: () -> Void
     let openTutorial: () -> Void
-    @State private var isDeclining = false
     @State private var page: Page?
     @AppStorage("appearance") private var appearance = Appearance.system
 
@@ -59,7 +58,7 @@ private struct WelcomePopup: View {
             }
             .appTheme().preferredColorScheme(appearance.sheetScheme).appTextSize()
             #if os(macOS)
-            .frame(width: 480, height: 540)
+            .frame(width: 480, height: 540).background(AllowsQuitting())
             #endif
         }
         #if os(macOS)
@@ -73,18 +72,11 @@ private struct WelcomePopup: View {
                 button("OK") { offersTutorial = false; openTutorial() }.keyboardShortcut(.defaultAction)
                 button("Skip") { offersTutorial = false }.keyboardShortcut(.cancelAction)
             }
-        } else if isDeclining {
-            message("Are you sure you want to decline?") {
-                button("Cancel") { isDeclining = false }.keyboardShortcut(.cancelAction)
-                // Nothing is lost by stopping here: progress and settings are saved as they change.
-                button("Confirm", .wrong) { exit(0) }
-            }
         } else {
             message("Welcome", "Thank you for downloading our app! By using the app you agree with the Terms of Service and Privacy Policy.") {
                 button("Terms of Service") { page = .terms }
                 button("Privacy Policy") { page = .privacy }
-                button("Agree", .right, action: onAgree)
-                button("Decline", .wrong) { isDeclining = true }
+                button("Agree & Continue", .right, action: onAgree)
             }
         }
     }
@@ -123,3 +115,18 @@ private struct PopupButtonStyle: ButtonStyle {
         #endif
     }
 }
+
+#if os(macOS)
+/// A sheet normally stops the app from quitting. This lets people who don't agree to the terms quit as usual.
+private struct AllowsQuitting: NSViewRepresentable {
+    final class Finder: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            window?.preventsApplicationTerminationWhenModal = false
+        }
+    }
+
+    func makeNSView(context: Context) -> Finder { Finder() }
+    func updateNSView(_ view: Finder, context: Context) {}
+}
+#endif
