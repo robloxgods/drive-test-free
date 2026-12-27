@@ -7,12 +7,12 @@ enum ExpandableImages {
 }
 
 private struct ExpandImageKey: EnvironmentKey {
-    static let defaultValue: (Question.Picture) -> Void = { _ in }
+    static let defaultValue = SharedAction<Question.Picture>()
 }
 
 extension EnvironmentValues {
     /// Shows a picture over the whole app, from anywhere below RootView.
-    var expandImage: (Question.Picture) -> Void {
+    var expandImage: SharedAction<Question.Picture> {
         get { self[ExpandImageKey.self] }
         set { self[ExpandImageKey.self] = newValue }
     }

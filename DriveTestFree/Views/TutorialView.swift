@@ -208,13 +208,27 @@ struct TutorialStep: Identifiable {
     #endif
 }
 
+/// Something RootView does for the pages below it. RootView makes its actions again each time it updates, and
+/// closures never count as equal, so passing them on directly redraws those pages and RootView in turn without
+/// end, which freezes the iPad app. These count as equal, because the new one does the same as the old one.
+struct SharedAction<Value>: Equatable {
+    private let run: ((Value) -> Void)?
+
+    /// Does nothing without a closure.
+    init(_ run: ((Value) -> Void)? = nil) { self.run = run }
+
+    func callAsFunction(_ value: Value) { run?(value) }
+
+    static func == (a: Self, b: Self) -> Bool { (a.run == nil) == (b.run == nil) }
+}
+
 /// Goes to a place in the app, from anywhere below RootView.
 private struct OpenPlaceKey: EnvironmentKey {
-    static let defaultValue: (HomeView.Place) -> Void = { _ in }
+    static let defaultValue = SharedAction<HomeView.Place>()
 }
 
 extension EnvironmentValues {
-    var openPlace: (HomeView.Place) -> Void {
+    var openPlace: SharedAction<HomeView.Place> {
         get { self[OpenPlaceKey.self] }
         set { self[OpenPlaceKey.self] = newValue }
     }
@@ -222,11 +236,13 @@ extension EnvironmentValues {
 
 /// Walks through the app's features one card at a time.
 struct TutorialView: View {
-    /// Whether it was opened inside Settings, as it can be on the Mac.
+    /// Whether it was opened inside Settings.
     var inSettings = false
+    /// Goes back to the page before. The dismiss action isn't read here, because it changes whenever the iPad's
+    /// sidebar layout updates, which would redraw this page and update the layout again without end.
+    let close: () -> Void
     @Environment(AppModel.self) private var model
     @Environment(\.openPlace) private var openPlace
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     @Environment(\.expandImage) private var expandImage
     @AppStorage(ExamOptions.lockedKey) private var lockedMode = ExamOptions.lockedDefault
@@ -292,7 +308,7 @@ struct TutorialView: View {
                         .buttonStyle(MainButtonStyle(prominent: false))
                         .disabled(index == 0)
                         .keyboardShortcut(.leftArrow, modifiers: [])
-                    Button { Haptics.tap(); if isLast { dismiss() } else { index += 1 } } label: {
+                    Button { Haptics.tap(); if isLast { close() } else { index += 1 } } label: {
                         HStack(spacing: 8) {
                             Text(isLast ? "Finish" : "Next")
                             if !isLast { Image(systemName: "chevron.right").accessibilityHidden(true) }
@@ -337,13 +353,20 @@ struct TutorialView: View {
 
     private func go(_ place: HomeView.Place) {
         if inSettings {
-            if place == .settings { dismiss() } else { openPlace(place) }
+            if place == .settings { close() } else { openPlace(place) }
         } else {
             // Settings opens on top, so keep the tutorial underneath to come back to.
-            if place != .settings { dismiss() }
+            if place != .settings { close() }
             openPlace(place)
         }
     }
+}
+
+/// The tutorial inside Settings, as it can be on the Mac.
+struct SettingsTutorial: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View { TutorialView(inSettings: true) { dismiss() } }
 }
 
 private extension Question.Picture {

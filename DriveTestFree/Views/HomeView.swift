@@ -72,7 +72,7 @@ struct HomeView: View {
         }
         .scrollDismissesKeyboard(.immediately)
         .clearDataAlerts(isPresented: $showClearData)
-        .navigationDestination(isPresented: $showTutorial) { TutorialView() }
+        .navigationDestination(isPresented: $showTutorial) { TutorialView { showTutorial = false } }
         .onChange(of: startsTutorial, initial: true) { _, starts in if starts { startsTutorial = false; showTutorial = true } }
         .background(Color.page).navigationTitle("Home").inlineTitle()
     }

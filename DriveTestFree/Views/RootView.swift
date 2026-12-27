@@ -88,9 +88,9 @@ struct RootView: View {
             .appTheme()
             .preferredColorScheme(appearance.scheme)
             .appTextSize()
-            .environment(\.openPlace, open)
-            .environment(\.expandImage) { expanded = $0 }
-            .sheet(isPresented: $showSettings) { SettingsView().environment(model).environment(\.openPlace, open) }
+            .environment(\.openPlace, SharedAction(open))
+            .environment(\.expandImage, SharedAction { expanded = $0 })
+            .sheet(isPresented: $showSettings) { SettingsView().environment(model).environment(\.openPlace, SharedAction(open)) }
             .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in if expanded == nil && !isWelcoming { showSettings = true } }
             #if os(macOS)
             .task { _ = await icon.apply() }
